@@ -5,10 +5,10 @@ import { Trophy } from "lucide-react";
 import PackageCard from "@/components/PackageCard";
 
 export default function PackagesClientPage({ initialPackages }: { initialPackages: any[] }) {
-  const [activeTab, setActiveTab] = useState<"all" | "won" | "lost" | "pending">("all");
+  // خليك على التصنيف الافتراضي "قيد الانتظار"
+  const [activeTab, setActiveTab] = useState<"won" | "lost" | "pending">("pending");
 
   const filteredPackages = initialPackages.filter(pkg => {
-    if (activeTab === "all") return true;
     return pkg.result_status === activeTab;
   });
 
@@ -19,18 +19,20 @@ export default function PackagesClientPage({ initialPackages }: { initialPackage
         <h1 className="text-3xl font-bold">البكجات الرياضية</h1>
       </div>
 
+      {/* التبويبات الثلاثة */}
       <div className="flex flex-wrap gap-2 mb-8 border-b border-border pb-4">
         {[
-          { id: "all", label: "جميع البكجات" },
+          { id: "pending", label: "قيد الانتظار" },
           { id: "won", label: "رابح" },
           { id: "lost", label: "خاسر" },
-          { id: "pending", label: "قيد الانتظار" },
         ].map(tab => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id as any)}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
-              activeTab === tab.id ? "bg-primary text-white" : "bg-card text-gray-400 hover:text-white border border-border hover:border-primary/50"
+              activeTab === tab.id 
+                ? "bg-primary text-white" 
+                : "bg-card text-gray-400 hover:text-white border border-border hover:border-primary/50"
             }`}
           >
             {tab.label}
