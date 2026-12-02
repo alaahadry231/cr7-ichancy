@@ -4,6 +4,71 @@ import { sql } from "@/lib/db";
 import { packageSchema } from "@/lib/validators";
 import { revalidatePath } from "next/cache";
 
+// دالة مساعدة لإرسال أو تعديل الرسالة في القناة
+async function syncWithTelegram(pkg: any, action: "create" | "update_status") {
+  // نستخدم توكن بوت القناة الجديد
+  const botToken = process.env.TELEGRAM_CHANNEL_BOT_TOKEN;
+  const channelId = process.env.TELEGRAM_CHANNEL_ID;
+  
+  if (!botToken || !channelId) {
+    console.warn("Telegram Channel Bot Token or Channel ID is missing");
+    return;
+  }
+
+  const statusMap = { won: "🟢 رابح", lost: "🔴 خاسر", pending: "🟡 قيد الانتظار" };
+  const statusText = statusMap[pkg.result_status as keyof typeof statusMap] || "قيد الانتظار";
+  
+  const messageText = `
+🏆 **${pkg.name}**
+📊 الريت: ${pkg.rate}
+🔢 عدد الخيارات: ${pkg.options_count}
+🔑 الكود: \`${pkg.code}\`
+📌 الحالة: ${statusText}
+  `;
+
+  const inlineKeyboard = {
+    inline_keyboard: [
+      [{ text: "🖼️ عرض صور البكج", url: "https://cr7-ichancy.vercel.app/packages" }]
+    ]
+  };
+
+  try {
+    if (action === "create") {
+      const res = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          chat_id: channelId,
+          text: messageText,
+          parse_mode: "Markdown",
+          reply_markup: inlineKeyboard,
+        }),
+      });
+      const data = await res.json();
+      
+      if (data.ok && data.result) {
+        await sql`UPDATE packages SET telegram_message_id = ${data.result.message_id} WHERE id = ${pkg.id}`;
+      }
+    } else if (action === "update_status") {
+      if (pkg.telegram_message_id) {
+        await fetch(`https://api.telegram.org/bot${botToken}/editMessageText`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: channelId,
+            message_id: pkg.telegram_message_id,
+            text: messageText,
+            parse_mode: "Markdown",
+            reply_markup: inlineKeyboard,
+          }),
+        });
+      }
+    }
+  } catch (error) {
+    console.error("Telegram Sync Error:", error);
+  }
+}
+
 export async function createPackage(formData: any) {
   const result = packageSchema.safeParse(formData);
   if (!result.success) return { error: result.error.issues[0].message };
@@ -24,6 +89,10 @@ export async function createPackage(formData: any) {
         VALUES (${packageId}, ${image_urls[i]}, ${i})
       `;
     }
+
+    // إرسال البكج للقناة بعد الحفظ
+    const createdPkg = await sql`SELECT * FROM packages WHERE id = ${packageId}`;
+    await syncWithTelegram(createdPkg[0], "create");
 
     revalidatePath("/admin/packages");
     revalidatePath("/packages");
@@ -82,6 +151,13 @@ export async function updatePackageStatus(id: number, status: "pending" | "won" 
       SET result_status = ${status}, updated_at = NOW()
       WHERE id = ${id}
     `;
+    
+    // جلب البكج بعد التحديث عشان نعدل الرسالة في القناة
+    const updatedPkg = await sql`SELECT * FROM packages WHERE id = ${id}`;
+    if (updatedPkg[0]) {
+      await syncWithTelegram(updatedPkg[0], "update_status");
+    }
+
     revalidatePath("/admin/packages");
     revalidatePath("/packages");
     return { success: true };
