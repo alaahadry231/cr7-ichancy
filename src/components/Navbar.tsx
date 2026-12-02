@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Trophy, Bot, Home } from "lucide-react";
+import { Trophy, Bot, Home, Send, Users, User } from "lucide-react";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -11,6 +11,7 @@ export default function Navbar() {
     { href: "/", label: "الرئيسية", icon: Home },
     { href: "/packages", label: "البكجات الرياضية", icon: Trophy },
     { href: "/bots", label: "البوتات", icon: Bot },
+    { href: "/about", label: "من نحن", icon: User },
   ];
 
   return (
@@ -44,11 +45,21 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* زر لوحة التحكم (مخفي في الجوال حالياً) */}
-        <div className="hidden md:block">
+        {/* أيقونات التواصل + زر لوحة التحكم */}
+        <div className="flex items-center gap-3">
+          <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="قناة التلغرام">
+            <Send size={20} />
+          </a>
+          <a href="https://t.me/group_cr7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="كروب التلغرام">
+            <Users size={20} />
+          </a>
+          <a href="https://t.me/AlFares7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="حساب المطور">
+            <User size={20} />
+          </a>
+          
           <Link 
             href="/admin" 
-            className="text-xs text-gray-500 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary"
+            className="hidden md:block text-xs text-gray-500 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2"
           >
             لوحة التحكم
           </Link>

@@ -1,25 +1,51 @@
 import Link from "next/link";
+import { Send, Users, User } from "lucide-react";
 
 export default function Footer() {
   return (
     <footer className="border-t border-border bg-background/80 mt-auto">
       <div className="container mx-auto px-4 py-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="text-center md:text-right">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+          
+          {/* معلومات الموقع */}
+          <div>
             <span className="text-xl font-cairo font-extrabold text-primary">
               CR7 <span className="text-foreground">ICHANCY</span>
             </span>
-            <p className="text-gray-500 text-sm mt-2">منصتك الأولى للبكجات الرياضية والبوتات المعتمدة.</p>
+            <p className="text-gray-500 text-sm mt-3 leading-relaxed">
+              منصتك الأولى للبكجات الرياضية والبوتات المعتمدة. اكتشف، جرب، واربح معنا!
+            </p>
           </div>
           
-          <div className="flex items-center gap-6 text-sm text-gray-400">
-            <Link href="/" className="hover:text-primary transition-colors">الرئيسية</Link>
-            <Link href="/packages" className="hover:text-primary transition-colors">البكجات</Link>
-            <Link href="/bots" className="hover:text-primary transition-colors">البوتات</Link>
+          {/* روابط سريعة */}
+          <div>
+            <h3 className="text-white font-bold mb-4">روابط سريعة</h3>
+            <ul className="space-y-2 text-sm text-gray-400">
+              <li><Link href="/" className="hover:text-primary transition-colors">الرئيسية</Link></li>
+              <li><Link href="/packages" className="hover:text-primary transition-colors">البكجات الرياضية</Link></li>
+              <li><Link href="/bots" className="hover:text-primary transition-colors">البوتات</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">من نحن</Link></li>
+            </ul>
+          </div>
+
+          {/* التواصل */}
+          <div>
+            <h3 className="text-white font-bold mb-4">تواصل معنا</h3>
+            <div className="flex gap-4">
+              <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="قناة التلغرام">
+                <Send size={18} />
+              </a>
+              <a href="https://t.me/group_cr7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="كروب التلغرام">
+                <Users size={18} />
+              </a>
+              <a href="https://t.me/AlFares7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="حساب المطور">
+                <User size={18} />
+              </a>
+            </div>
           </div>
         </div>
         
-        <div className="border-t border-border mt-6 pt-4 text-center text-xs text-gray-500">
+        <div className="border-t border-border pt-6 text-center text-xs text-gray-500">
           © 2026 CR7 ICHANCY. جميع الحقوق محفوظة.
         </div>
       </div>
