@@ -6,4 +6,5 @@ export const packageSchema = z.object({
   code: z.string().min(1, "كود البكج مطلوب"),
   options_count: z.coerce.number().int().min(1, "عدد الخيارات يجب أن يكون 1 على الأقل"),
   image_urls: z.array(z.string().url("رابط الصورة غير صالح")).min(1, "يجب إضافة صورة واحدة على الأقل"),
+  result_status: z.enum(["pending", "won", "lost"]).optional(),
 });
