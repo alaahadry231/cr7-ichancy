@@ -6,7 +6,6 @@ import { revalidatePath } from "next/cache";
 
 // دالة مساعدة لإرسال أو تعديل الرسالة في القناة
 async function syncWithTelegram(pkg: any, action: "create" | "update_status") {
-  // نستخدم توكن بوت القناة الجديد
   const botToken = process.env.TELEGRAM_CHANNEL_BOT_TOKEN;
   const channelId = process.env.TELEGRAM_CHANNEL_ID;
   
@@ -90,7 +89,6 @@ export async function createPackage(formData: any) {
       `;
     }
 
-    // إرسال البكج للقناة بعد الحفظ
     const createdPkg = await sql`SELECT * FROM packages WHERE id = ${packageId}`;
     await syncWithTelegram(createdPkg[0], "create");
 
@@ -135,11 +133,40 @@ export async function updatePackage(id: number, formData: any) {
 
 export async function deletePackage(id: number) {
   try {
+    // 1. نجيب البكج عشان نعرف رقم رسالته في تلغرام
+    const pkgToDelete = await sql`SELECT telegram_message_id FROM packages WHERE id = ${id}`;
+    const messageId = pkgToDelete[0]?.telegram_message_id;
+
+    // 2. إذا في رسالة مرتبطة، نحذفها من القناة
+    if (messageId) {
+      const botToken = process.env.TELEGRAM_CHANNEL_BOT_TOKEN;
+      const channelId = process.env.TELEGRAM_CHANNEL_ID;
+      
+      if (botToken && channelId) {
+        try {
+          await fetch(`https://api.telegram.org/bot${botToken}/deleteMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              chat_id: channelId,
+              message_id: messageId,
+            }),
+          });
+        } catch (tgError) {
+          console.error("Failed to delete message from Telegram:", tgError);
+          // ما نوقف العملية إذا فشل الحذف من تلغرام
+        }
+      }
+    }
+
+    // 3. نحذف البكج من قاعدة البيانات
     await sql`DELETE FROM packages WHERE id = ${id}`;
+    
     revalidatePath("/admin/packages");
     revalidatePath("/packages");
     return { success: true };
   } catch (error) {
+    console.error("DELETE PACKAGE ERROR:", error);
     return { error: "حدث خطأ أثناء حذف البكج." };
   }
 }
@@ -152,7 +179,6 @@ export async function updatePackageStatus(id: number, status: "pending" | "won" 
       WHERE id = ${id}
     `;
     
-    // جلب البكج بعد التحديث عشان نعدل الرسالة في القناة
     const updatedPkg = await sql`SELECT * FROM packages WHERE id = ${id}`;
     if (updatedPkg[0]) {
       await syncWithTelegram(updatedPkg[0], "update_status");
