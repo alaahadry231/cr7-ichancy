@@ -25,6 +25,7 @@ export default function EditBotForm({ params }: { params: Promise<{ id: string }
     name: "",
     image_url: "",
     telegram_url: "",
+    description: "",
     category_ids: [] as number[],
     is_verified: false,
     status: "published" as "published" | "hidden",
@@ -40,6 +41,7 @@ export default function EditBotForm({ params }: { params: Promise<{ id: string }
             name: data.bot.name,
             image_url: data.bot.image_url || "",
             telegram_url: data.bot.telegram_url,
+            description: data.bot.description || "",
             category_ids: data.bot.categories.map((c: any) => c.id),
             is_verified: data.bot.is_verified,
             status: data.bot.status,
@@ -122,6 +124,16 @@ export default function EditBotForm({ params }: { params: Promise<{ id: string }
             value={formData.telegram_url}
             onChange={(e) => setFormData({ ...formData, telegram_url: e.target.value })}
             className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-400 mb-1">تفاصيل البوت (اختياري)</label>
+          <textarea
+            rows={3}
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary resize-none"
           />
         </div>
 

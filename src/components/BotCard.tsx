@@ -38,6 +38,13 @@ export default function BotCard({ bot }: { bot: any }) {
           </p>
         </div>
       </div>
+
+      {/* عرض التفاصيل إذا كانت موجودة */}
+      {bot.description && (
+        <p className="text-sm text-gray-400 mb-4 line-clamp-2" title={bot.description}>
+          {bot.description}
+        </p>
+      )}
       
       <a 
         href={bot.telegram_url}

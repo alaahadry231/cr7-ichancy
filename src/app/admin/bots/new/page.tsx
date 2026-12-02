@@ -21,6 +21,7 @@ export default function NewBotPage() {
     name: "",
     image_url: "",
     telegram_url: "",
+    description: "",
     category_ids: [] as number[],
     is_verified: false,
     status: "published" as "published" | "hidden",
@@ -103,6 +104,17 @@ export default function NewBotPage() {
             onChange={(e) => setFormData({ ...formData, telegram_url: e.target.value })}
             className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary"
             placeholder="https://t.me/username"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-400 mb-1">تفاصيل البوت (اختياري)</label>
+          <textarea
+            rows={3}
+            value={formData.description}
+            onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+            className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary resize-none"
+            placeholder="اكتب وصفاً أو تفاصيل إضافية عن البوت..."
           />
         </div>
 

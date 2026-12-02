@@ -8,30 +8,28 @@ const botSchema = z.object({
   name: z.string().min(2, "اسم البوت مطلوب"),
   image_url: z.string().url("رابط الصورة غير صالح").or(z.literal("")),
   telegram_url: z.string().url("رابط التلغرام غير صالح"),
+  description: z.string().optional(),
   category_ids: z.array(z.number()).min(1, "يجب اختيار تصنيف واحد على الأقل"),
   is_verified: z.boolean().default(false),
   status: z.enum(["published", "hidden"]).default("published"),
 });
 
 export async function createBot(formData: any) {
-  // 1. التحقق من البيانات
   const result = botSchema.safeParse(formData);
   if (!result.success) {
     return { error: result.error.issues[0].message };
   }
 
-  const { name, image_url, telegram_url, category_ids, is_verified, status } = result.data;
+  const { name, image_url, telegram_url, description, category_ids, is_verified, status } = result.data;
 
   try {
-    // 2. إدخال البوت في قاعدة البيانات
     const newBot = await sql`
-      INSERT INTO bots (name, image_url, telegram_url, is_verified, status)
-      VALUES (${name}, ${image_url || null}, ${telegram_url}, ${is_verified}, ${status})
+      INSERT INTO bots (name, image_url, telegram_url, description, is_verified, status)
+      VALUES (${name}, ${image_url || null}, ${telegram_url}, ${description || null}, ${is_verified}, ${status})
       RETURNING id
     `;
     const botId = newBot[0].id;
 
-    // 3. ربط البوت بالتصنيفات (Many-to-Many)
     for (const catId of category_ids) {
       await sql`
         INSERT INTO bot_categories (bot_id, category_id)
@@ -39,10 +37,8 @@ export async function createBot(formData: any) {
       `;
     }
 
-    // 4. تحديث الصفحات
     revalidatePath("/admin/bots");
     revalidatePath("/bots");
-    
     return { success: true };
   } catch (error) {
     console.error("CREATE BOT ERROR:", error);
@@ -56,25 +52,23 @@ export async function updateBot(id: number, formData: any) {
     return { error: result.error.issues[0].message };
   }
 
-  const { name, image_url, telegram_url, category_ids, is_verified, status } = result.data;
+  const { name, image_url, telegram_url, description, category_ids, is_verified, status } = result.data;
 
   try {
-    // تحديث بيانات البوت
     await sql`
       UPDATE bots 
       SET name = ${name}, 
           image_url = ${image_url || null}, 
           telegram_url = ${telegram_url}, 
+          description = ${description || null},
           is_verified = ${is_verified}, 
           status = ${status},
           updated_at = NOW()
       WHERE id = ${id}
     `;
 
-    // مسح التصنيفات القديمة
     await sql`DELETE FROM bot_categories WHERE bot_id = ${id}`;
 
-    // إضافة التصنيفات الجديدة
     for (const catId of category_ids) {
       await sql`
         INSERT INTO bot_categories (bot_id, category_id)

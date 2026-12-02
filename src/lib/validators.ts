@@ -8,3 +8,13 @@ export const packageSchema = z.object({
   image_urls: z.array(z.string().url("رابط الصورة غير صالح")).min(1, "يجب إضافة صورة واحدة على الأقل"),
   result_status: z.enum(["pending", "won", "lost"]).optional(),
 });
+
+export const botSchema = z.object({
+  name: z.string().min(2, "اسم البوت مطلوب"),
+  image_url: z.string().url("رابط الصورة غير صالح").or(z.literal("")),
+  telegram_url: z.string().url("رابط التلغرام غير صالح"),
+  description: z.string().optional(),
+  category_ids: z.array(z.number()).min(1, "يجب اختيار تصنيف واحد على الأقل"),
+  is_verified: z.boolean().default(false),
+  status: z.enum(["published", "hidden"]).default("published"),
+});

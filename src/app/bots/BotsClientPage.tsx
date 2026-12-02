@@ -31,7 +31,7 @@ export default function BotsClientPage({ initialBots }: { initialBots: any[] }) 
         {tabs.map(tab => (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id as any)}
+            onClick={() => setActiveTab(tab.id as "lira" | "dollar" | "bonus")}
             className={`px-4 py-2 rounded-lg font-medium transition-colors ${
               activeTab === tab.id
                 ? "bg-primary text-white"
