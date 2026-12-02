@@ -1,26 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #05050f; /* أسود كحلي داكن جداً */
+  --foreground: #f8fafc; /* أبيض مائل للرمادي */
+  --primary: #2563eb; /* أزرق أساسي */
+  --primary-hover: #1d4ed8;
+  --card-bg: #111127;
+  --card-border: #2e2e4a;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-card: var(--card-bg);
+  --color-border: var(--card-border);
+  --font-cairo: var(--font-cairo);
+  --font-tajawal: var(--font-tajawal);
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-tajawal), sans-serif;
+  direction: rtl; /* اتجاه من اليمين لليسار */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-cairo), sans-serif;
+  font-weight: bold;
+}
+
+/* تحسين شكل شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
