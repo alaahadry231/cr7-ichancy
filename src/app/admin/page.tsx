@@ -1,13 +1,12 @@
 export const instant = false;
 
-import { Package, Bot, ShieldCheck, EyeOff, Tags } from "lucide-react";
+import { Package, Bot, ShieldCheck, EyeOff, Tags, Bell } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "@/components/admin/LogoutButton";
 import { getPackageStats } from "@/lib/queries/packages";
 import { getBotStats } from "@/lib/queries/bots";
 
 export default async function AdminDashboard() {
-  // جلب الإحصائيات من قاعدة البيانات
   const pkgStats = await getPackageStats();
   const botStats = await getBotStats();
 
@@ -82,13 +81,20 @@ export default async function AdminDashboard() {
           <Bot size={32} className="text-gray-500 group-hover:text-primary transition-colors" />
         </Link>
 
-        {/* البطاقة الجديدة للتصنيفات */}
-        <Link href="/admin/categories" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group md:col-span-2">
+        <Link href="/admin/categories" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group">
           <div>
             <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">إدارة التصنيفات</h3>
             <p className="text-gray-400 text-sm">عرض البوتات المتواجدة في كل تصنيف</p>
           </div>
           <Tags size={32} className="text-gray-500 group-hover:text-primary transition-colors" />
+        </Link>
+
+        <Link href="/admin/notifications" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group">
+          <div>
+            <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">إدارة الإشعارات</h3>
+            <p className="text-gray-400 text-sm">إرسال إشعارات تظهر للزوار في الهيدر</p>
+          </div>
+          <Bell size={32} className="text-gray-500 group-hover:text-primary transition-colors" />
         </Link>
       </div>
     </div>

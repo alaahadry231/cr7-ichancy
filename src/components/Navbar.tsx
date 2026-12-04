@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Trophy, Bot, Home, Send, Users, User } from "lucide-react";
+import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -45,8 +46,11 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* أيقونات التواصل + زر لوحة التحكم */}
+        {/* أيقونات التواصل + الإشعارات + زر لوحة التحكم */}
         <div className="flex items-center gap-3">
+          {/* الجرس */}
+          <NotificationBell />
+
           <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="قناة التلغرام">
             <Send size={20} />
           </a>
