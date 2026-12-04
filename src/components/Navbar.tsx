@@ -1,12 +1,14 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Trophy, Bot, Home, Send, Users, User } from "lucide-react";
+import { Trophy, Bot, Home, Send, Users, User, Menu, X } from "lucide-react";
 import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const links = [
     { href: "/", label: "الرئيسية", icon: Home },
@@ -15,18 +17,24 @@ export default function Navbar() {
     { href: "/about", label: "من نحن", icon: User },
   ];
 
+  const socialLinks = [
+    { href: "https://t.me/ichancycr7", icon: Send, label: "قناة التلغرام" },
+    { href: "https://t.me/group_cr7", icon: Users, label: "كروب التلغرام" },
+    { href: "https://t.me/AlFares7", icon: User, label: "حساب المطور" },
+  ];
+
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         
         {/* الشعار */}
-        <Link href="/" className="flex items-center gap-2">
-          <span className="text-2xl font-cairo font-extrabold text-primary">
+        <Link href="/" className="flex items-center gap-2 z-50">
+          <span className="text-xl md:text-2xl font-cairo font-extrabold text-primary">
             CR7 <span className="text-foreground">ICHANCY</span>
           </span>
         </Link>
 
-        {/* روابط التنقل */}
+        {/* روابط التنقل - للكمبيوتر */}
         <nav className="hidden md:flex items-center gap-6">
           {links.map((link) => {
             const Icon = link.icon;
@@ -46,29 +54,75 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* أيقونات التواصل + الإشعارات + زر لوحة التحكم */}
-        <div className="flex items-center gap-3">
-          {/* الجرس */}
+        {/* أيقونات التواصل والإشعارات - للكمبيوتر */}
+        <div className="hidden md:flex items-center gap-3">
           <NotificationBell />
-
-          <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="قناة التلغرام">
-            <Send size={20} />
-          </a>
-          <a href="https://t.me/group_cr7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="كروب التلغرام">
-            <Users size={20} />
-          </a>
-          <a href="https://t.me/AlFares7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title="حساب المطور">
-            <User size={20} />
-          </a>
-          
-          <Link 
-            href="/admin" 
-            className="hidden md:block text-xs text-gray-500 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2"
-          >
+          {socialLinks.map((social, idx) => {
+            const Icon = social.icon;
+            return (
+              <a key={idx} href={social.href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title={social.label}>
+                <Icon size={20} />
+              </a>
+            );
+          })}
+          <Link href="/admin" className="text-xs text-gray-500 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2">
             لوحة التحكم
           </Link>
         </div>
+
+        {/* أزرار الموبايل */}
+        <div className="flex md:hidden items-center gap-3">
+          <NotificationBell />
+          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white p-1">
+            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </div>
+
+      {/* القائمة الجانبية للموبايل */}
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-16 bg-background z-40 border-t border-border overflow-y-auto">
+          <div className="p-4 space-y-2">
+            {links.map((link) => {
+              const Icon = link.icon;
+              const isActive = pathname === link.href;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
+                    isActive ? "bg-primary/10 text-primary" : "text-gray-300 hover:bg-card"
+                  }`}
+                >
+                  <Icon size={20} />
+                  <span className="font-medium">{link.label}</span>
+                </Link>
+              );
+            })}
+
+            <div className="border-t border-border pt-4 mt-4">
+              <p className="text-sm text-gray-500 mb-3 px-3">تواصل معنا</p>
+              <div className="flex gap-2 px-3">
+                {socialLinks.map((social, idx) => {
+                  const Icon = social.icon;
+                  return (
+                    <a key={idx} href={social.href} target="_blank" rel="noopener noreferrer" className="flex-1 bg-card border border-border rounded-lg py-3 flex items-center justify-center text-gray-400 hover:text-primary transition-colors">
+                      <Icon size={20} />
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="pt-4 px-3">
+              <Link href="/admin" onClick={() => setIsMobileMenuOpen(false)} className="block text-center bg-card border border-border text-gray-400 py-3 rounded-lg hover:text-primary transition-colors">
+                لوحة التحكم
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

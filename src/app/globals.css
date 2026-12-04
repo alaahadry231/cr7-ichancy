@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05050f; /* أسود كحلي داكن جداً */
-  --foreground: #f8fafc; /* أبيض مائل للرمادي */
-  --primary: #2563eb; /* أزرق أساسي */
+  --background: #05050f;
+  --foreground: #f8fafc;
+  --primary: #2563eb;
   --primary-hover: #1d4ed8;
   --card-bg: #111127;
   --card-border: #2e2e4a;
@@ -24,7 +24,8 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-tajawal), sans-serif;
-  direction: rtl; /* اتجاه من اليمين لليسار */
+  direction: rtl;
+  overflow-x: hidden; /* لمنع السكرول الأفقي */
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -34,15 +35,32 @@ h1, h2, h3, h4, h5, h6 {
 
 /* تحسين شكل شريط التمرير */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
   background: var(--card-border);
-  border-radius: 4px;
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--primary);
+}
+
+/* التجاوب مع شاشات الموبايل */
+@media (max-width: 768px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+  
+  /* جعل الأزرار أسهل للمس */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
