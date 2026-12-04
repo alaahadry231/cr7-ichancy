@@ -2,7 +2,7 @@ import { sql } from "@/lib/db";
 
 export async function getActiveNotifications(limit = 5) {
   const result = await sql`
-    SELECT n.*, b.name as bot_name 
+    SELECT n.*, b.name as bot_name, b.telegram_url as bot_telegram_url
     FROM notifications n
     LEFT JOIN bots b ON n.bot_id = b.id
     WHERE n.is_active = true

@@ -15,7 +15,6 @@ export default function NotificationBell() {
       .then(data => {
         setNotifications(data.notifications || []);
         
-        // التحقق من المقروءة عبر localStorage
         const lastRead = localStorage.getItem("notifications_last_read");
         const now = Date.now().toString();
         
@@ -42,7 +41,6 @@ export default function NotificationBell() {
   const handleOpen = () => {
     setIsOpen(!isOpen);
     if (!isOpen) {
-      // علامة مقروءة
       localStorage.setItem("notifications_last_read", Date.now().toString());
       setHasUnread(false);
     }
@@ -74,12 +72,20 @@ export default function NotificationBell() {
                 <div key={notif.id} className="p-4 border-b border-border last:border-0 hover:bg-background/50 transition-colors">
                   <h4 className="font-bold text-white text-sm mb-1">{notif.title}</h4>
                   <p className="text-gray-400 text-xs mb-2">{notif.message}</p>
-                  {notif.bot_id && notif.bot_name && (
-                    <a href={`/bots`} className="text-xs text-primary flex items-center gap-1 hover:underline">
+                  
+                  {/* زر الانتقال للبوت (إذا كان الإشعار مرتبط ببوت) */}
+                  {notif.bot_id && notif.bot_telegram_url && (
+                    <a 
+                      href={notif.bot_telegram_url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors font-medium mt-1"
+                    >
                       الانتقال إلى البوت
                       <ExternalLink size={12} />
                     </a>
                   )}
+                  
                   <span className="block text-[10px] text-gray-600 mt-2">
                     {new Date(notif.created_at).toLocaleDateString('ar-EG')}
                   </span>
