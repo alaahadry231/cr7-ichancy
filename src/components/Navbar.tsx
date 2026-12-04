@@ -24,11 +24,11 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-[100] w-full border-b border-border bg-background/80 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         
         {/* الشعار */}
-        <Link href="/" className="flex items-center gap-2 z-50">
+        <Link href="/" className="flex items-center gap-2 z-50" onClick={() => setIsMobileMenuOpen(false)}>
           <span className="text-xl md:text-2xl font-cairo font-extrabold text-primary">
             CR7 <span className="text-foreground">ICHANCY</span>
           </span>
@@ -73,15 +73,18 @@ export default function Navbar() {
         {/* أزرار الموبايل */}
         <div className="flex md:hidden items-center gap-3">
           <NotificationBell />
-          <button onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} className="text-white p-1">
+          <button 
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+            className="text-white p-1 z-50 relative"
+          >
             {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
 
-      {/* القائمة الجانبية للموبايل */}
+      {/* القائمة الجانبية للموبايل - استخدمنا absolute بدل fixed */}
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-16 bg-background z-40 border-t border-border overflow-y-auto">
+        <div className="md:hidden absolute top-16 right-0 w-full h-[calc(100vh-4rem)] bg-background z-50 border-t border-border overflow-y-auto">
           <div className="p-4 space-y-2">
             {links.map((link) => {
               const Icon = link.icon;
