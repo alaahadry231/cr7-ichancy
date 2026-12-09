@@ -31,8 +31,8 @@ export default async function AdminPackagesPage() {
       ) : (
         <>
           {/* عرض الجدول على الكمبيوتر */}
-          <div className="hidden md:block bg-card border border-border rounded-xl overflow-hidden">
-            <table className="w-full text-right">
+          <div className="hidden md:block bg-card border border-border rounded-xl overflow-x-auto">
+            <table className="w-full text-right min-w-[700px]">
               <thead className="bg-background/50 border-b border-border">
                 <tr>
                   <th className="p-4 text-gray-400 font-medium">اسم البكج</th>

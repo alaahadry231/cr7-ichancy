@@ -86,7 +86,7 @@ export default function Navbar() {
 
       {/* القائمة الجانبية للموبايل */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-16 right-0 w-full h-[calc(100vh-4rem)] bg-background z-50 border-t border-border overflow-y-auto">
+        <div className="md:hidden absolute top-16 right-0 w-full h-[calc(100vh-4rem)] bg-background z-50 border-t border-border overflow-y-auto pb-20">
           <div className="p-4 space-y-2">
             {links.map((link) => {
               const Icon = link.icon;

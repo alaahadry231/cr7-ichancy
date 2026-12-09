@@ -63,16 +63,16 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
       </div>
 
       {/* بطاقة النتيجة المتوقعة */}
-      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-8 mb-6">
+      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 md:p-8 mb-6">
         <div className="flex items-center justify-between gap-4">
           <div className="flex flex-col items-center flex-1">
-            <span className="text-sm text-gray-400 mb-2">{analysis.match.homeTeam}</span>
-            <span className="text-5xl font-bold text-white">{analysis.prediction.predictedHomeScore}</span>
+            <span className="text-xs md:text-sm text-gray-400 mb-2 text-center line-clamp-1">{analysis.match.homeTeam}</span>
+            <span className="text-4xl md:text-5xl font-bold text-white">{analysis.prediction.predictedHomeScore}</span>
           </div>
-          <div className="text-3xl text-gray-500 font-bold">-</div>
+          <div className="text-2xl md:text-3xl text-gray-500 font-bold">-</div>
           <div className="flex flex-col items-center flex-1">
-            <span className="text-sm text-gray-400 mb-2">{analysis.match.awayTeam}</span>
-            <span className="text-5xl font-bold text-white">{analysis.prediction.predictedAwayScore}</span>
+            <span className="text-xs md:text-sm text-gray-400 mb-2 text-center line-clamp-1">{analysis.match.awayTeam}</span>
+            <span className="text-4xl md:text-5xl font-bold text-white">{analysis.prediction.predictedAwayScore}</span>
           </div>
         </div>
         <p className="text-center text-sm text-gray-500 mt-4">النتيجة المتوقعة</p>
@@ -86,7 +86,7 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
             <h3 className="font-bold text-white">{analysis.match.homeTeam}</h3>
           </div>
           <p className="text-sm text-gray-400 mb-1">الأهداف المتوقعة</p>
-          <p className="text-3xl font-bold text-[var(--primary)]">{analysis.prediction.expectedHomeGoals}</p>
+          <p className="text-2xl md:text-3xl font-bold text-[var(--primary)]">{analysis.prediction.expectedHomeGoals}</p>
           <p className="text-xs text-gray-500 mt-2">{analysis.stats.homeMatchesCount} مباراة سابقة</p>
         </div>
 
@@ -96,7 +96,7 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
             <h3 className="font-bold text-white">{analysis.match.awayTeam}</h3>
           </div>
           <p className="text-sm text-gray-400 mb-1">الأهداف المتوقعة</p>
-          <p className="text-3xl font-bold text-[var(--primary)]">{analysis.prediction.expectedAwayGoals}</p>
+          <p className="text-2xl md:text-3xl font-bold text-[var(--primary)]">{analysis.prediction.expectedAwayGoals}</p>
           <p className="text-xs text-gray-500 mt-2">{analysis.stats.awayMatchesCount} مباراة سابقة</p>
         </div>
       </div>

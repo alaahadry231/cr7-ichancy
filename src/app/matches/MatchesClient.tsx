@@ -133,12 +133,12 @@ export default function MatchesClient() {
                       </div>
                     </div>
 
-                    <Link
+                                        <Link
                       href={`/matches/${match.id}/analysis`}
                       onClick={(e) => e.stopPropagation()}
-                      className="flex items-center justify-center gap-1.5 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] text-xs py-1.5 rounded-lg transition-colors mt-3 font-medium"
+                      className="flex items-center justify-center gap-2 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] text-sm md:text-xs py-2 md:py-1.5 rounded-lg transition-colors mt-3 font-medium"
                     >
-                      <BarChart3 size={14} />
+                      <BarChart3 size={16} className="md:w-3.5 md:h-3.5" />
                       تحليل المباراة
                     </Link>
                   </div>
