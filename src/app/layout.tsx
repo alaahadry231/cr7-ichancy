@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer"; // تمت إضافة هذا السطر
+import Footer from "@/components/Footer";
 import { Suspense } from "react";
 
 const cairo = Cairo({
@@ -18,8 +18,8 @@ const tajawal = Tajawal({
 });
 
 export const metadata: Metadata = {
-  title: "CR7 ICHANCY | البكجات الرياضية والبوتات المعتمدة",
-  description: "منصتك الأولى لأفضل البكجات الرياضية والبوتات الموثوقة.",
+  title: "CR7 ICHANCY | البكجات الرياضية، البوتات، وتحليل المباريات",
+  description: "منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي.",
 };
 
 export default function RootLayout({

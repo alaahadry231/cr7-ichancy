@@ -1,7 +1,7 @@
 export const instant = false;
 
 import Link from "next/link";
-import { Trophy, Bot, ArrowLeft, ShieldCheck, ExternalLink } from "lucide-react";
+import { Trophy, Bot, Calendar, BarChart3, ArrowLeft, ShieldCheck, ExternalLink } from "lucide-react";
 import { getLatestPackages } from "@/lib/queries/packages";
 import { getLatestBots } from "@/lib/queries/bots";
 import PackageCard from "@/components/PackageCard";
@@ -20,18 +20,60 @@ export default async function Home() {
           أهلاً بك في <span className="text-primary">CR7 ICHANCY</span>
         </h1>
         <p className="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 font-tajawal leading-relaxed">
-          منصتك الأولى لأفضل البكجات الرياضية الموثوقة وأحدث البوتات المعتمدة. اكتشف، جرب، واربح معنا!
+          منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي. اكتشف، توقع، واربح معنا!
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4">
-          <Link href="/packages" className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-8 py-4 rounded-xl font-bold transition-all transform hover:scale-105">
-            <Trophy size={20} />
-            تصفح البكجات الرياضية
+          <Link href="/matches" className="flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white px-6 py-4 rounded-xl font-bold transition-all transform hover:scale-105">
+            <Calendar size={20} />
+            مباريات اليوم
           </Link>
-          <Link href="/bots" className="flex items-center justify-center gap-2 bg-card hover:bg-card-border text-white border border-border px-8 py-4 rounded-xl font-bold transition-all transform hover:scale-105">
+          <Link href="/packages" className="flex items-center justify-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-4 rounded-xl font-bold transition-all transform hover:scale-105">
+            <Trophy size={20} />
+            تصفح البكجات
+          </Link>
+          <Link href="/bots" className="flex items-center justify-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-4 rounded-xl font-bold transition-all transform hover:scale-105">
             <Bot size={20} />
             استكشف البوتات
           </Link>
+        </div>
+      </section>
+
+      {/* قسم الميزات */}
+      <section className="w-full max-w-6xl mx-auto px-4 py-16">
+        <h2 className="text-2xl md:text-3xl font-bold text-white mb-10 text-center">ليش تختارنا؟</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="bg-card border border-border p-6 rounded-2xl flex flex-col items-center text-center hover:border-primary/50 transition-colors">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+              <Calendar size={28} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">مباريات اليوم</h3>
+            <p className="text-gray-400 text-sm">تابع مباريات اليوم والغد من الدوريات الكبرى، مع النتائج والتوقيت.</p>
+          </div>
+
+          <div className="bg-card border border-border p-6 rounded-2xl flex flex-col items-center text-center hover:border-primary/50 transition-colors">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+              <BarChart3 size={28} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">تحليل بالذكاء الاصطناعي</h3>
+            <p className="text-gray-400 text-sm">احصل على توقع دقيق لنتيجة المباراة، بناءً على أداء الفريقين.</p>
+          </div>
+
+          <div className="bg-card border border-border p-6 rounded-2xl flex flex-col items-center text-center hover:border-primary/50 transition-colors">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+              <Trophy size={28} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">بكجات حصرية</h3>
+            <p className="text-gray-400 text-sm">أفضل البكجات الرياضية بأعلى الريتات وأفضل الخيارات.</p>
+          </div>
+
+          <div className="bg-card border border-border p-6 rounded-2xl flex flex-col items-center text-center hover:border-primary/50 transition-colors">
+            <div className="w-14 h-14 bg-primary/10 rounded-full flex items-center justify-center mb-4 text-primary">
+              <ShieldCheck size={28} />
+            </div>
+            <h3 className="text-xl font-bold mb-2">بوتات موثوقة</h3>
+            <p className="text-gray-400 text-sm">بوتات معتمدة ومفحوصة لضمان أفضل تجربة لك.</p>
+          </div>
         </div>
       </section>
 
