@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Trophy, Bot, Home, Send, Users, User, Menu, X } from "lucide-react";
+import { Trophy, Bot, Home, Send, Users, User, Menu, X, Calendar, CalendarDays } from "lucide-react";
 import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
@@ -12,6 +12,8 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "الرئيسية", icon: Home },
+    { href: "/matches", label: "مباريات اليوم", icon: Calendar },
+    { href: "/matches/tomorrow", label: "مباريات الغد", icon: CalendarDays },
     { href: "/packages", label: "البكجات الرياضية", icon: Trophy },
     { href: "/bots", label: "البوتات", icon: Bot },
     { href: "/about", label: "من نحن", icon: User },
@@ -82,7 +84,7 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* القائمة الجانبية للموبايل - استخدمنا absolute بدل fixed */}
+      {/* القائمة الجانبية للموبايل */}
       {isMobileMenuOpen && (
         <div className="md:hidden absolute top-16 right-0 w-full h-[calc(100vh-4rem)] bg-background z-50 border-t border-border overflow-y-auto">
           <div className="p-4 space-y-2">
