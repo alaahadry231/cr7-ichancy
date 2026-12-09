@@ -121,6 +121,7 @@ export default function MatchesTomorrowClient() {
                         }`}
                       >
                         {match.statusText}
+                        {match.liveMinute && ` • ${match.liveMinute}'`}
                       </span>
                     </div>
 

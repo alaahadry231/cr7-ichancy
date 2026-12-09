@@ -85,7 +85,7 @@ export default function MatchesClient() {
                     rel="noopener noreferrer"
                     className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition-colors"
                   >
-                    <div className="flex items-center justify-between mb-3">
+                                        <div className="flex items-center justify-between mb-3">
                       <span className="text-xs text-gray-400 flex items-center gap-1">
                         <Clock size={12} />
                         {new Date(match.utcDate).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}
@@ -100,6 +100,7 @@ export default function MatchesClient() {
                         }`}
                       >
                         {match.statusText}
+                        {match.liveMinute && ` • ${match.liveMinute}'`}
                       </span>
                     </div>
 
