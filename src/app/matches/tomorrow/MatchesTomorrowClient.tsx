@@ -139,7 +139,13 @@ export default function MatchesTomorrowClient() {
                       </div>
 
                       <div className="flex flex-col items-center px-2">
-                        <span className="text-sm text-gray-500 font-bold">VS</span>
+                        {match.homeScore !== null && match.awayScore !== null ? (
+                          <span className="text-2xl font-bold text-white">
+                            {match.homeScore} - {match.awayScore}
+                          </span>
+                        ) : (
+                          <span className="text-sm text-gray-500 font-bold">VS</span>
+                        )}
                       </div>
 
                       <div className="flex flex-col items-center flex-1">

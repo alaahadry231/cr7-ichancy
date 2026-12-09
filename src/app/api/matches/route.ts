@@ -67,8 +67,8 @@ export async function GET(request: Request) {
             utcDate: match.time,
             status: match.status,
             statusText: match.status_text,
-            homeScore: match.home_score,
-            awayScore: match.away_score,
+                        homeScore: match.home_score ?? match.score?.fulltime?.home ?? match.score?.halftime?.home ?? null,
+            awayScore: match.away_score ?? match.score?.fulltime?.away ?? match.score?.halftime?.away ?? null,
             matchUrl: `https://sportscore.com${match.url}`,
           });
         });

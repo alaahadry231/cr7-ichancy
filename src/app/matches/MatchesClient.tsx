@@ -114,7 +114,7 @@ export default function MatchesClient() {
                       </div>
 
                       <div className="flex flex-col items-center px-2">
-                        {match.status === "finished" && match.homeScore !== null ? (
+                                                {match.homeScore !== null && match.awayScore !== null ? (
                           <span className="text-2xl font-bold text-white">
                             {match.homeScore} - {match.awayScore}
                           </span>
