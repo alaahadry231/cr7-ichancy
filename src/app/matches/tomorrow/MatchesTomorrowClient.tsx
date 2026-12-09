@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Calendar, Clock, Trophy, ArrowRight } from "lucide-react";
+import { Calendar, Clock, Trophy, ArrowRight, BarChart3 } from "lucide-react";
 import Link from "next/link";
 
 export default function MatchesTomorrowClient() {
@@ -96,12 +96,10 @@ export default function MatchesTomorrowClient() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {compMatches.map((match) => (
-                  <Link
+                  <div
                     key={match.id}
-                    href={match.matchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition-colors"
+                    onClick={() => window.open(match.matchUrl, "_blank")}
+                    className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition-colors cursor-pointer"
                   >
                     <div className="flex items-center justify-between mb-3">
                       <span className="text-xs text-gray-400 flex items-center gap-1">
@@ -162,7 +160,16 @@ export default function MatchesTomorrowClient() {
                         <span className="text-xs text-white text-center line-clamp-1">{match.awayTeam}</span>
                       </div>
                     </div>
-                  </Link>
+
+                    <Link
+                      href={`/matches/${match.id}/analysis`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center justify-center gap-1.5 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] text-xs py-1.5 rounded-lg transition-colors mt-3 font-medium"
+                    >
+                      <BarChart3 size={14} />
+                      تحليل المباراة
+                    </Link>
+                  </div>
                 ))}
               </div>
             </div>

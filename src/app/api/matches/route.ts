@@ -57,18 +57,20 @@ export async function GET(request: Request) {
 
         matches.forEach((match: any) => {
           allMatches.push({
-            id: match.url?.split("/").pop() || match.url,
+            id: match.url?.replace(/\/$/, "").split("/").pop() || match.url,
             competitionName: match.competition,
             competitionSlug: match.competition_slug,
             homeTeam: match.home,
             awayTeam: match.away,
+            homeSlug: match.home_slug || null,
+            awaySlug: match.away_slug || null,
             homeCrest: match.home_logo || null,
             awayCrest: match.away_logo || null,
             utcDate: match.time,
             status: match.status,
             statusText: match.status_text,
-                        liveMinute: match.live_minute ?? null,
-                        homeScore: match.home_score ?? match.score?.fulltime?.home ?? match.score?.halftime?.home ?? null,
+            liveMinute: match.live_minute ?? null,
+            homeScore: match.home_score ?? match.score?.fulltime?.home ?? match.score?.halftime?.home ?? null,
             awayScore: match.away_score ?? match.score?.fulltime?.away ?? match.score?.halftime?.away ?? null,
             matchUrl: `https://sportscore.com${match.url}`,
           });

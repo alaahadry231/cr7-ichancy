@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Calendar, Clock, Trophy } from "lucide-react";
+import { Calendar, Clock, Trophy, BarChart3 } from "lucide-react";
+import Link from "next/link";
 
 export default function MatchesClient() {
   const [matches, setMatches] = useState<any[]>([]);
@@ -78,14 +79,12 @@ export default function MatchesClient() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {compMatches.map((match) => (
-                  <a
+                  <div
                     key={match.id}
-                    href={match.matchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition-colors"
+                    onClick={() => window.open(match.matchUrl, "_blank")}
+                    className="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 hover:border-[var(--primary)] transition-colors cursor-pointer"
                   >
-                                        <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center justify-between mb-3">
                       <span className="text-xs text-gray-400 flex items-center gap-1">
                         <Clock size={12} />
                         {new Date(match.utcDate).toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })}
@@ -115,7 +114,7 @@ export default function MatchesClient() {
                       </div>
 
                       <div className="flex flex-col items-center px-2">
-                                                {match.homeScore !== null && match.awayScore !== null ? (
+                        {match.homeScore !== null && match.awayScore !== null ? (
                           <span className="text-2xl font-bold text-white">
                             {match.homeScore} - {match.awayScore}
                           </span>
@@ -133,7 +132,16 @@ export default function MatchesClient() {
                         <span className="text-xs text-white text-center line-clamp-1">{match.awayTeam}</span>
                       </div>
                     </div>
-                  </a>
+
+                    <Link
+                      href={`/matches/${match.id}/analysis`}
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center justify-center gap-1.5 bg-[var(--primary)]/10 hover:bg-[var(--primary)]/20 text-[var(--primary)] text-xs py-1.5 rounded-lg transition-colors mt-3 font-medium"
+                    >
+                      <BarChart3 size={14} />
+                      تحليل المباراة
+                    </Link>
+                  </div>
                 ))}
               </div>
             </div>
