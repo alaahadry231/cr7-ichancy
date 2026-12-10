@@ -22,7 +22,8 @@ export default function TrackedLink({
   target,
   rel,
 }: TrackedLinkProps) {
-  const handleClick = () => {
+  const handleClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
     fetch(`/api/track/${event}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
