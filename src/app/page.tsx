@@ -1,7 +1,7 @@
 export const instant = false;
 
 import Link from "next/link";
-import { Trophy, Bot, Calendar, BarChart3, ArrowLeft, ShieldCheck, ExternalLink } from "lucide-react";
+import { Trophy, Bot, Calendar, BarChart3, ArrowLeft, ShieldCheck, ExternalLink, Send } from "lucide-react";
 import { getLatestPackages } from "@/lib/queries/packages";
 import { getLatestBots } from "@/lib/queries/bots";
 import PackageCard from "@/components/PackageCard";
@@ -136,6 +136,37 @@ export default async function Home() {
             ))}
           </div>
         )}
+      </section>
+
+      {/* قسم الدعوة للتواصل */}
+      <section className="w-full max-w-4xl mx-auto px-4 py-16">
+        <div className="bg-gradient-to-br from-[var(--primary)]/20 via-[var(--card)] to-[var(--card)] border border-[var(--primary)]/30 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--primary)]/20 blur-[100px] rounded-full -z-10" />
+          
+          <Send className="text-[var(--primary)] mx-auto mb-4" size={48} />
+          
+          <h2 className="text-2xl md:text-4xl font-bold text-white mb-4 leading-tight">
+            عندك قناة تلغرام وعم تنزل عليها بكجات؟
+          </h2>
+          <p className="text-gray-300 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+            بدك موقع احترافي متل هالموقع مع إمكانية ربط الموقع بقناة تلغرام؟ 
+            ما عليك غير تتواصل معنا عن طريق تلغرام لتعرف تفاصيل أكتر.
+          </p>
+
+          <a
+            href="https://t.me/AlFares7"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-3 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-[var(--primary)]/20"
+          >
+            <Send size={22} />
+            تواصل معنا على تلغرام
+          </a>
+
+          <p className="text-xs text-gray-500 mt-4">
+            الرد خلال ساعات قليلة إن شاء الله
+          </p>
+        </div>
       </section>
     </div>
   );

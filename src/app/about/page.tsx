@@ -61,6 +61,31 @@ export default function AboutPage() {
           </a>
         </div>
       </div>
+
+      {/* قسم الدعوة للتواصل */}
+      <div className="bg-gradient-to-br from-[var(--primary)]/20 via-[var(--card)] to-[var(--card)] border border-[var(--primary)]/30 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden mt-12">
+        <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--primary)]/20 blur-[100px] rounded-full -z-10" />
+        
+        <Send className="text-[var(--primary)] mx-auto mb-4" size={48} />
+        
+        <h2 className="text-2xl md:text-3xl font-bold text-white mb-4 leading-tight">
+          عندك قناة تلغرام وعم تنزل عليها بكجات؟
+        </h2>
+        <p className="text-gray-300 text-base md:text-lg mb-8 max-w-2xl mx-auto leading-relaxed">
+          بدك موقع احترافي متل هالموقع مع إمكانية ربط الموقع بقناة تلغرام؟ 
+          ما عليك غير تتواصل معنا عن طريق تلغرام لتعرف تفاصيل أكتر.
+        </p>
+
+        <a
+          href="https://t.me/AlFares7"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-3 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-[var(--primary)]/20"
+        >
+          <Send size={22} />
+          تواصل معنا على تلغرام
+        </a>
+      </div>
     </div>
   );
 }
