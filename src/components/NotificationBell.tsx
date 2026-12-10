@@ -16,8 +16,6 @@ export default function NotificationBell() {
         setNotifications(data.notifications || []);
         
         const lastRead = localStorage.getItem("notifications_last_read");
-        const now = Date.now().toString();
-        
         if (data.notifications && data.notifications.length > 0) {
           const latestNotifTime = new Date(data.notifications[0].created_at).getTime();
           if (!lastRead || latestNotifTime > Number(lastRead)) {
@@ -82,6 +80,19 @@ export default function NotificationBell() {
                       className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors font-medium mt-1"
                     >
                       الانتقال إلى البوت
+                      <ExternalLink size={12} />
+                    </a>
+                  )}
+
+                  {/* زر الرابط الخارجي (إذا كان الإشعار مرتبط برابط خارجي) */}
+                  {notif.external_url && (
+                    <a 
+                      href={notif.external_url} 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs bg-primary/10 text-primary hover:bg-primary/20 px-3 py-1.5 rounded-md transition-colors font-medium mt-1"
+                    >
+                      {notif.external_url.includes("t.me") ? "تواصل معنا على تلغرام" : "المزيد"}
                       <ExternalLink size={12} />
                     </a>
                   )}

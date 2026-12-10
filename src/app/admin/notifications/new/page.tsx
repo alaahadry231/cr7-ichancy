@@ -16,6 +16,7 @@ export default function NewNotificationPage() {
     title: "",
     message: "",
     bot_id: "",
+    external_url: "",
   });
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function NewNotificationPage() {
       title: formData.title,
       message: formData.message,
       bot_id: formData.bot_id ? Number(formData.bot_id) : null,
+      external_url: formData.external_url || null,
     });
 
     if (result.error) {
@@ -76,6 +78,20 @@ export default function NewNotificationPage() {
             ))}
           </select>
           <p className="text-xs text-gray-500 mt-1">لو ربطت الإشعار ببوت، رح يظهر زر "الانتقال للبوت" في الإشعار.</p>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-400 mb-1">رابط خارجي (اختياري)</label>
+          <input
+            type="url"
+            value={formData.external_url}
+            onChange={(e) => setFormData({ ...formData, external_url: e.target.value })}
+            className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary"
+            placeholder="https://t.me/AlFares7"
+          />
+          <p className="text-xs text-gray-500 mt-1">
+            إذا حطيت رابط هنا، بيظهر زر في الإشعار يودي لهالرابط (مثلاً محادثة تلغرام).
+          </p>
         </div>
 
         <div className="pt-4 border-t border-border flex justify-end gap-3">
