@@ -1,6 +1,6 @@
 export const instant = false;
 
-import { Package, Bot, ShieldCheck, EyeOff, BarChart3 } from "lucide-react";
+import { Package, Bot, ShieldCheck, EyeOff, BarChart3, Bell } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "@/components/admin/LogoutButton";
 import { getPackageStats } from "@/lib/queries/packages";
@@ -79,6 +79,14 @@ export default async function AdminDashboard() {
             <p className="text-gray-400 text-sm">إضافة، تعديل، وحذف البوتات المعتمدة</p>
           </div>
           <Bot size={32} className="text-gray-500 group-hover:text-primary transition-colors" />
+        </Link>
+
+        <Link href="/admin/notifications" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group">
+          <div>
+            <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">إدارة الإشعارات</h3>
+            <p className="text-gray-400 text-sm">إرسال إشعارات تظهر للزوار في الهيدر</p>
+          </div>
+          <Bell size={32} className="text-gray-500 group-hover:text-primary transition-colors" />
         </Link>
 
         <Link href="/admin/stats" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group">
