@@ -39,6 +39,7 @@ export async function createBot(formData: any) {
 
     revalidatePath("/admin/bots");
     revalidatePath("/bots");
+    revalidatePath("/");
     return { success: true };
   } catch (error) {
     console.error("CREATE BOT ERROR:", error);
@@ -78,6 +79,7 @@ export async function updateBot(id: number, formData: any) {
 
     revalidatePath("/admin/bots");
     revalidatePath("/bots");
+    revalidatePath("/");
     return { success: true };
   } catch (error) {
     console.error("UPDATE BOT ERROR:", error);
@@ -90,8 +92,26 @@ export async function deleteBot(id: number) {
     await sql`DELETE FROM bots WHERE id = ${id}`;
     revalidatePath("/admin/bots");
     revalidatePath("/bots");
+    revalidatePath("/");
     return { success: true };
   } catch (error) {
     return { error: "حدث خطأ أثناء حذف البوت." };
+  }
+}
+
+// ✅ دالة جديدة: تثبيت / إلغاء تثبيت البوت
+export async function toggleBotPin(id: number, isPinned: boolean) {
+  try {
+    await sql`
+      UPDATE bots 
+      SET is_pinned = ${isPinned}, updated_at = NOW()
+      WHERE id = ${id}
+    `;
+    revalidatePath("/admin/bots");
+    revalidatePath("/bots");
+    revalidatePath("/");
+    return { success: true };
+  } catch (error) {
+    return { error: "حدث خطأ أثناء تحديث حالة التثبيت." };
   }
 }

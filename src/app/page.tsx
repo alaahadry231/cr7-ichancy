@@ -3,12 +3,12 @@ export const instant = false;
 import Link from "next/link";
 import { Trophy, Bot, Calendar, BarChart3, ArrowLeft, ShieldCheck, ExternalLink, Send } from "lucide-react";
 import { getLatestPackages } from "@/lib/queries/packages";
-import { getLatestBots } from "@/lib/queries/bots";
+import { getPinnedBots } from "@/lib/queries/bots";
 import PackageCard from "@/components/PackageCard";
 
 export default async function Home() {
   const latestPackages = await getLatestPackages(3);
-  const latestBots = await getLatestBots(3);
+  const pinnedBots = await getPinnedBots(3);
 
   return (
     <div className="flex flex-col items-center justify-center w-full">
@@ -97,20 +97,20 @@ export default async function Home() {
         )}
       </section>
 
-      {/* أحدث البوتات */}
+      {/* البوتات المثبتة */}
       <section className="w-full max-w-6xl mx-auto px-4 py-16">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold text-white border-r-4 border-primary pr-3">أحدث البوتات</h2>
+          <h2 className="text-2xl md:text-3xl font-bold text-white border-r-4 border-primary pr-3">البوتات المميزة</h2>
           <Link href="/bots" className="text-primary hover:text-primary-hover flex items-center gap-1 text-sm font-medium">
             عرض الكل <ArrowLeft size={16} />
           </Link>
         </div>
 
-        {latestBots.length === 0 ? (
-          <p className="text-gray-500">لا توجد بوتات منشورة حالياً.</p>
+        {pinnedBots.length === 0 ? (
+          <p className="text-gray-500">لا توجد بوتات مميزة حالياً.</p>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {latestBots.map((bot: any) => (
+            {pinnedBots.map((bot: any) => (
               <div key={bot.id} className="bg-card border border-border rounded-xl p-5 hover:border-primary/50 transition-colors flex flex-col justify-between h-full">
                 <div className="flex items-center gap-4 mb-4">
                   {bot.image_url ? (

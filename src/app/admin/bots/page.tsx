@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Plus, Bot as BotIcon } from "lucide-react";
 import { getAllBots } from "@/lib/queries/bots";
 import DeleteBotButton from "@/components/admin/DeleteBotButton";
+import PinBotButton from "@/components/admin/PinBotButton";
 
 export default async function AdminBotsPage() {
   const bots = await getAllBots(true);
@@ -72,6 +73,7 @@ export default async function AdminBotsPage() {
                       </span>
                     </td>
                     <td className="p-4 flex items-center gap-3">
+                      <PinBotButton botId={bot.id} isPinned={bot.is_pinned} />
                       <Link href={`/admin/bots/${bot.id}/edit`} className="text-primary hover:text-primary-hover transition-colors font-medium">تعديل</Link>
                       <DeleteBotButton botId={bot.id} />
                     </td>
@@ -117,6 +119,7 @@ export default async function AdminBotsPage() {
                   </div>
                 </div>
                 <div className="flex items-center justify-end gap-4 border-t border-border pt-3">
+                  <PinBotButton botId={bot.id} isPinned={bot.is_pinned} />
                   <Link href={`/admin/bots/${bot.id}/edit`} className="text-primary text-sm font-medium">تعديل</Link>
                   <DeleteBotButton botId={bot.id} />
                 </div>
