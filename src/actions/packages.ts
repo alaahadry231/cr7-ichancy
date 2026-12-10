@@ -16,13 +16,18 @@ async function syncWithTelegram(pkg: any, action: "create" | "update_status") {
 
   const statusMap = { won: "🟢 رابح", lost: "🔴 خاسر", pending: "🟡 قيد الانتظار" };
   const statusText = statusMap[pkg.result_status as keyof typeof statusMap] || "قيد الانتظار";
-  
+
+  // إضافة سبب الخسارة (إذا كان موجوداً)
+  const lossReasonText = pkg.result_status === "lost" && pkg.loss_reason
+    ? `\n📝 **سبب الخسارة:** ${pkg.loss_reason}`
+    : "";
+
   const messageText = `
 🏆 **${pkg.name}**
 📊 الريت: ${pkg.rate}
 🔢 عدد الخيارات: ${pkg.options_count}
 🔑 الكود: \`${pkg.code}\`
-📌 الحالة: ${statusText}
+📌 الحالة: ${statusText}${lossReasonText}
   `;
 
   const inlineKeyboard = {
@@ -133,11 +138,9 @@ export async function updatePackage(id: number, formData: any) {
 
 export async function deletePackage(id: number) {
   try {
-    // 1. نجيب البكج عشان نعرف رقم رسالته في تلغرام
     const pkgToDelete = await sql`SELECT telegram_message_id FROM packages WHERE id = ${id}`;
     const messageId = pkgToDelete[0]?.telegram_message_id;
 
-    // 2. إذا في رسالة مرتبطة، نحذفها من القناة
     if (messageId) {
       const botToken = process.env.TELEGRAM_CHANNEL_BOT_TOKEN;
       const channelId = process.env.TELEGRAM_CHANNEL_ID;
@@ -147,19 +150,14 @@ export async function deletePackage(id: number) {
           await fetch(`https://api.telegram.org/bot${botToken}/deleteMessage`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              chat_id: channelId,
-              message_id: messageId,
-            }),
+            body: JSON.stringify({ chat_id: channelId, message_id: messageId }),
           });
         } catch (tgError) {
           console.error("Failed to delete message from Telegram:", tgError);
-          // ما نوقف العملية إذا فشل الحذف من تلغرام
         }
       }
     }
 
-    // 3. نحذف البكج من قاعدة البيانات
     await sql`DELETE FROM packages WHERE id = ${id}`;
     
     revalidatePath("/admin/packages");
@@ -171,11 +169,17 @@ export async function deletePackage(id: number) {
   }
 }
 
-export async function updatePackageStatus(id: number, status: "pending" | "won" | "lost") {
+export async function updatePackageStatus(
+  id: number,
+  status: "pending" | "won" | "lost",
+  lossReason?: string
+) {
   try {
     await sql`
       UPDATE packages 
-      SET result_status = ${status}, updated_at = NOW()
+      SET result_status = ${status},
+          loss_reason = ${status === "lost" ? lossReason || null : null},
+          updated_at = NOW()
       WHERE id = ${id}
     `;
     

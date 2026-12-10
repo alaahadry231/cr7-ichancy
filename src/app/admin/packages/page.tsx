@@ -55,7 +55,11 @@ export default async function AdminPackagesPage() {
                       </span>
                     </td>
                     <td className="p-4">
-                      <PackageStatusSelector pkgId={pkg.id} currentStatus={pkg.result_status} />
+                      <PackageStatusSelector
+                        pkgId={pkg.id}
+                        currentStatus={pkg.result_status}
+                        currentLossReason={pkg.loss_reason}
+                      />
                     </td>
                     <td className="p-4 flex items-center gap-3">
                       <Link href={`/admin/packages/${pkg.id}/edit`} className="text-primary hover:text-primary-hover transition-colors font-medium">تعديل</Link>
@@ -85,7 +89,11 @@ export default async function AdminPackagesPage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <span>النتيجة:</span>
-                    <PackageStatusSelector pkgId={pkg.id} currentStatus={pkg.result_status} />
+                    <PackageStatusSelector
+                      pkgId={pkg.id}
+                      currentStatus={pkg.result_status}
+                      currentLossReason={pkg.loss_reason}
+                    />
                   </div>
                 </div>
                 <div className="flex items-center justify-end gap-4 border-t border-border pt-3">

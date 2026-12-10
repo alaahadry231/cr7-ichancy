@@ -35,6 +35,10 @@ export default function PackageCard({ pkg }: { pkg: any }) {
                 {pkg.result_status === 'won' ? 'رابح' : pkg.result_status === 'lost' ? 'خاسر' : 'قيد الانتظار'}
               </span>
             )}
+            {/* عرض سبب الخسارة (إذا كانت الحالة "خاسر" والسبب موجود) */}
+            {pkg.result_status === 'lost' && pkg.loss_reason && (
+              <p className="text-xs text-red-400 text-right">{pkg.loss_reason}</p>
+            )}
           </div>
         </div>
         
