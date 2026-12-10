@@ -128,7 +128,19 @@ export default async function Home() {
                     <p className="text-sm text-gray-400">{bot.is_verified ? "موثوق ومعتمد" : "غير معتمد"}</p>
                   </div>
                 </div>
-                <a href={bot.telegram_url} target="_blank" rel="noopener noreferrer" className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white py-2 rounded-lg transition-colors mt-4 font-medium">
+                <a
+                  href={bot.telegram_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => {
+                    fetch("/api/track/bot-click", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({ botId: bot.id }),
+                    }).catch(() => {});
+                  }}
+                  className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white py-2 rounded-lg transition-colors mt-4 font-medium"
+                >
                   الانتقال إلى البوت
                   <ExternalLink size={18} />
                 </a>

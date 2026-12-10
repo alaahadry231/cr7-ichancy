@@ -10,7 +10,6 @@ export default function BotCard({ bot }: { bot: any }) {
     <div className="bg-card border border-border rounded-xl p-5 hover:border-primary/50 transition-colors flex flex-col justify-between h-full">
       <div className="flex items-center gap-4 mb-4">
         
-        {/* الصورة أو الأيقونة البديلة */}
         <div className="w-16 h-16 bg-background rounded-full flex items-center justify-center border border-border shrink-0 overflow-hidden">
           {bot.image_url && !imgError ? (
             <img 
@@ -39,7 +38,6 @@ export default function BotCard({ bot }: { bot: any }) {
         </div>
       </div>
 
-      {/* عرض التفاصيل إذا كانت موجودة */}
       {bot.description && (
         <p className="text-sm text-gray-400 mb-4 line-clamp-2" title={bot.description}>
           {bot.description}
@@ -50,6 +48,13 @@ export default function BotCard({ bot }: { bot: any }) {
         href={bot.telegram_url}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={() => {
+          fetch("/api/track/bot-click", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ botId: bot.id }),
+          }).catch(() => {});
+        }}
         className="w-full flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white py-2 rounded-lg transition-colors mt-4 font-medium"
       >
         الانتقال إلى البوت

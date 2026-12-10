@@ -3,6 +3,7 @@ import { Cairo, Tajawal } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import VisitTracker from "@/components/VisitTracker"; // <--- جديد
 import { Suspense } from "react";
 
 const cairo = Cairo({
@@ -31,17 +32,16 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} ${tajawal.variable} antialiased min-h-screen flex flex-col`}>
         
-        {/* شريط التنقل */}
+        <VisitTracker /> {/* <--- جديد: تتبع الزوار */}
+
         <Suspense fallback={<div className="h-16 border-b border-border bg-background/80"></div>}>
           <Navbar />
         </Suspense>
         
-        {/* محتوى الصفحة */}
         <main className="flex-grow">
           {children}
         </main>
 
-        {/* الفوتر (التذييل) */}
         <Footer />
         
       </body>
