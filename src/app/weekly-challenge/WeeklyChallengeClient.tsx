@@ -67,23 +67,34 @@ export default function WeeklyChallengeClient() {
 // مكون زر تسجيل الدخول بتلغرام
 function TelegramLoginButton({ onAuth }: { onAuth: (user: any) => void }) {
   useEffect(() => {
-    // تحميل سكريبت تلغرام
+    // تعريف دالة الاستقبال على window
+    (window as any).onTelegramAuth = (user: any) => {
+      onAuth(user);
+    };
+
+    // إنشاء سكريبت تلغرام
     const script = document.createElement("script");
     script.src = "https://telegram.org/js/telegram-widget.js?22";
-    script.setAttribute("data-telegram-login", "CR7WeeklyChallengeBot"); // اسم البوت
+    script.setAttribute("data-telegram-login", "CR7WeeklyChallengeBot"); // تأكد من اسم البوت
     script.setAttribute("data-size", "large");
     script.setAttribute("data-radius", "8");
     script.setAttribute("data-onauth", "onTelegramAuth(user)");
     script.setAttribute("data-request-access", "write");
     script.async = true;
 
-    // تعريف دالة الاستقبال
-    (window as any).onTelegramAuth = (user: any) => {
-      onAuth(user);
-    };
+    // إضافة السكريبت إلى الحاوية
+    const container = document.getElementById("telegram-login-container");
+    if (container) {
+      container.innerHTML = ""; // تفريغ الحاوية قبل الإضافة
+      container.appendChild(script);
+    }
 
-    document.body.appendChild(script);
+    // تنظيف
+    return () => {
+      if (container) container.innerHTML = "";
+      delete (window as any).onTelegramAuth;
+    };
   }, []);
 
-  return <div id="telegram-login-container"></div>;
+  return <div id="telegram-login-container" className="flex justify-center" />;
 }
