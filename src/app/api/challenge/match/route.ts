@@ -3,10 +3,10 @@ import { sql } from "@/lib/db";
 
 export async function GET() {
   try {
-    // جلب أحدث مباراة للفعالية (الأقرب في التاريخ)
+    // جلب أقرب مباراة لم تبدأ بعد
     const matches = await sql`
       SELECT * FROM challenge_matches
-      WHERE match_time >= NOW() - INTERVAL '1 day'
+      WHERE match_time > NOW()
       ORDER BY match_time ASC
       LIMIT 1
     `;
