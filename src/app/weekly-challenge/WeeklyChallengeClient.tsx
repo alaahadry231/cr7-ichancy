@@ -35,17 +35,13 @@ export default function WeeklyChallengeClient() {
           <h2 className="text-xl font-bold text-white mb-2">سجل دخولك للمشاركة</h2>
           <p className="text-gray-400 mb-6">استخدم حساب تلغرام الخاص بك للدخول بضغطة واحدة.</p>
           
-          <TelegramLoginButton onAuth={(userData) => {
-            fetch("/api/challenge/auth", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(userData),
-            })
-              .then(res => res.json())
-              .then(data => {
-                if (data.success) setUser(data.user);
-              });
-          }} />
+          <a
+            href="/api/challenge/oidc/start"
+            className="inline-flex items-center justify-center gap-2 bg-[#229ED9] hover:bg-[#1c8dc0] text-white px-8 py-3 rounded-xl font-bold transition-colors"
+          >
+            <Send size={20} />
+            تسجيل الدخول بتلغرام
+          </a>
         </div>
       </div>
     );
@@ -62,39 +58,4 @@ export default function WeeklyChallengeClient() {
       {/* باقي الصفحة (المباراة + التوقع + لوحة الصدارة) رح نضيفها لاحقاً */}
     </div>
   );
-}
-
-// مكون زر تسجيل الدخول بتلغرام
-function TelegramLoginButton({ onAuth }: { onAuth: (user: any) => void }) {
-  useEffect(() => {
-    // تعريف دالة الاستقبال على window
-    (window as any).onTelegramAuth = (user: any) => {
-      onAuth(user);
-    };
-
-    // إنشاء سكريبت تلغرام
-    const script = document.createElement("script");
-    script.src = "https://telegram.org/js/telegram-widget.js?22";
-    script.setAttribute("data-telegram-login", "CR7WeeklyChallengeBot"); // تأكد من اسم البوت
-    script.setAttribute("data-size", "large");
-    script.setAttribute("data-radius", "8");
-    script.setAttribute("data-onauth", "onTelegramAuth(user)");
-    script.setAttribute("data-request-access", "write");
-    script.async = true;
-
-    // إضافة السكريبت إلى الحاوية
-    const container = document.getElementById("telegram-login-container");
-    if (container) {
-      container.innerHTML = ""; // تفريغ الحاوية قبل الإضافة
-      container.appendChild(script);
-    }
-
-    // تنظيف
-    return () => {
-      if (container) container.innerHTML = "";
-      delete (window as any).onTelegramAuth;
-    };
-  }, []);
-
-  return <div id="telegram-login-container" className="flex justify-center" />;
 }
