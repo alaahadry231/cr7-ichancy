@@ -72,7 +72,7 @@ export async function GET(request: Request) {
       return failRedirect("missing_telegram_id");
     }
 
-    const telegramId = Number(telegramIdRaw);
+    const telegramId = String(telegramIdRaw);
     const firstName = String(payload.name || payload.first_name || "مستخدم تيليغرام");
     const username = payload.preferred_username
       ? String(payload.preferred_username)
