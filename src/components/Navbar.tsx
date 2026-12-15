@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Trophy, Bot, Home, Send, Users, User, Menu, X, Calendar, CalendarDays } from "lucide-react";
+import { Trophy, Bot, Home, Send, Users, User, Menu, X, Calendar, CalendarDays, Award } from "lucide-react";
 import NotificationBell from "./NotificationBell";
 
 export default function Navbar() {
@@ -14,6 +14,7 @@ export default function Navbar() {
     { href: "/", label: "الرئيسية", icon: Home },
     { href: "/matches", label: "مباريات اليوم", icon: Calendar },
     { href: "/matches/tomorrow", label: "مباريات الغد", icon: CalendarDays },
+    { href: "/weekly-challenge", label: "تحدي التوقعات", icon: Award },
     { href: "/packages", label: "البكجات الرياضية", icon: Trophy },
     { href: "/bots", label: "البوتات", icon: Bot },
     { href: "/about", label: "من نحن", icon: User },
