@@ -6,6 +6,7 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  FlaskConical,
   PlusCircle,
   RefreshCw,
   Search,
@@ -67,6 +68,7 @@ export default function ChallengeAdminClient() {
   >({});
   const [savingId, setSavingId] = useState<number | null>(null);
   const [addingExtId, setAddingExtId] = useState<string | null>(null);
+  const [addingTest, setAddingTest] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );
@@ -140,6 +142,38 @@ export default function ChallengeAdminClient() {
       setMessage({ type: "error", text: "حدث خطأ أثناء إضافة المباراة" });
     } finally {
       setAddingExtId(null);
+    }
+  };
+
+  const handleAddTestMatch = async () => {
+    setAddingTest(true);
+    setMessage(null);
+    try {
+      const kickoff = new Date(Date.now() + 3 * 60 * 60 * 1000).toISOString();
+      const res = await fetch("/api/challenge/admin/matches", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          external_match_id: `test-${Date.now()}`,
+          home_team: "ريال مدريد",
+          away_team: "برشلونة",
+          home_logo: null,
+          away_logo: null,
+          competition: "مباراة تجريبية",
+          match_time: kickoff,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: "error", text: data.error || "فشل إضافة المباراة التجريبية" });
+      } else {
+        setMessage({ type: "success", text: "تمت إضافة المباراة التجريبية بنجاح (تبدأ بعد 3 ساعات)" });
+        await fetchChallengeData();
+      }
+    } catch {
+      setMessage({ type: "error", text: "حدث خطأ أثناء إضافة المباراة التجريبية" });
+    } finally {
+      setAddingTest(false);
     }
   };
 
@@ -272,21 +306,31 @@ export default function ChallengeAdminClient() {
 
       {/* Section 1: مباريات التحدي المسجلة */}
       <div className="bg-card border border-border rounded-2xl p-6 mb-8">
-        <div className="flex items-center justify-between mb-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <h2 className="text-xl font-bold text-white">مباريات الدورة الحالية ({challengeMatches.length})</h2>
-          <button
-            onClick={fetchChallengeData}
-            className="text-gray-400 hover:text-white p-2 rounded-lg transition-colors cursor-pointer"
-            title="تحديث"
-          >
-            <RefreshCw size={18} className={loadingData ? "animate-spin" : ""} />
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              onClick={handleAddTestMatch}
+              disabled={addingTest}
+              className="bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              <FlaskConical size={15} />
+              {addingTest ? "جاري الإضافة..." : "إضافة مباراة تجريبية"}
+            </button>
+            <button
+              onClick={fetchChallengeData}
+              className="text-gray-400 hover:text-white p-2 rounded-lg transition-colors cursor-pointer"
+              title="تحديث"
+            >
+              <RefreshCw size={18} className={loadingData ? "animate-spin" : ""} />
+            </button>
+          </div>
         </div>
 
         {loadingData ? (
           <p className="text-gray-400 text-sm">جاري التحميل...</p>
         ) : challengeMatches.length === 0 ? (
-          <p className="text-gray-400 text-sm">لم يتم اعتماد أي مباراة في هذه الدورة بعد. اختر مباراة من القائمة بالأسفل.</p>
+          <p className="text-gray-400 text-sm">لم يتم اعتماد أي مباراة في هذه الدورة بعد. اختر مباراة من القائمة بالأسفل أو أضف مباراة تجريبية.</p>
         ) : (
           <div className="space-y-4">
             {challengeMatches.map((m) => (
