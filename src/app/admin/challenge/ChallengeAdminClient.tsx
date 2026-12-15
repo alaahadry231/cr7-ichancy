@@ -12,6 +12,7 @@ import {
   PlusCircle,
   RefreshCw,
   Search,
+  Send,
   Trash2,
   Trophy,
   Users,
@@ -80,6 +81,7 @@ export default function ChallengeAdminClient() {
     Record<number, { home: string; away: string }>
   >({});
   const [savingId, setSavingId] = useState<number | null>(null);
+  const [sharingId, setSharingId] = useState<number | null>(null);
   const [addingExtId, setAddingExtId] = useState<string | null>(null);
   const [addingTest, setAddingTest] = useState(false);
 
@@ -216,6 +218,26 @@ export default function ChallengeAdminClient() {
       setMessage({ type: "error", text: "حدث خطأ أثناء إضافة المباراة التجريبية" });
     } finally {
       setAddingTest(false);
+    }
+  };
+
+  const handleShareToTelegram = async (matchId: number) => {
+    setSharingId(matchId);
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/challenge/admin/matches/${matchId}/share`, {
+        method: "POST",
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: "error", text: data.error || "تعذر إرسال المنشور إلى القناة" });
+      } else {
+        setMessage({ type: "success", text: "تمت مشاركة المباراة على قناة تيليغرام بنجاح!" });
+      }
+    } catch {
+      setMessage({ type: "error", text: "حدث خطأ أثناء المشاركة على تيليغرام" });
+    } finally {
+      setSharingId(null);
     }
   };
 
@@ -456,6 +478,15 @@ export default function ChallengeAdminClient() {
                         className="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                       >
                         {savingId === m.id ? "جاري الحفظ..." : "حفظ النتيجة"}
+                      </button>
+
+                      <button
+                        onClick={() => handleShareToTelegram(m.id)}
+                        disabled={sharingId === m.id}
+                        className="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 transition-colors disabled:opacity-50 cursor-pointer"
+                      >
+                        <Send size={14} />
+                        {sharingId === m.id ? "جاري الإرسال..." : "مشاركة على تيليغرام"}
                       </button>
 
                       <button
