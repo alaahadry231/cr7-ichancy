@@ -33,10 +33,10 @@ export async function POST(
     const updatedMatch = await sql`
       UPDATE challenge_matches
       SET
-        home_score = ${homeScore},
-        away_score = ${awayScore},
+        home_score = ${homeScore}::int,
+        away_score = ${awayScore}::int,
         status = 'finished'
-      WHERE id = ${matchId}
+      WHERE id = ${matchId}::int
       RETURNING *
     `;
 
@@ -49,12 +49,16 @@ export async function POST(
       UPDATE challenge_predictions
       SET
         points_earned = CASE
-          WHEN predicted_home = ${homeScore} AND predicted_away = ${awayScore} THEN 5
-          WHEN SIGN(predicted_home - predicted_away) = SIGN(${homeScore} - ${awayScore}) THEN 2
+          WHEN predicted_home = ${homeScore}::int AND predicted_away = ${awayScore}::int THEN 5
+          WHEN (
+            (${homeScore}::int > ${awayScore}::int AND predicted_home > predicted_away)
+            OR (${homeScore}::int < ${awayScore}::int AND predicted_home < predicted_away)
+            OR (${homeScore}::int = ${awayScore}::int AND predicted_home = predicted_away)
+          ) THEN 2
           ELSE 0
         END,
         updated_at = NOW()
-      WHERE match_id = ${matchId}
+      WHERE match_id = ${matchId}::int
     `;
 
     return NextResponse.json({ success: true, match: updatedMatch[0] });
