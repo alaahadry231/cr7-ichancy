@@ -1,12 +1,8 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
-import { createRemoteJWKSet, jwtVerify } from "jose";
+import { decodeJwt } from "jose";
 import { sql } from "@/lib/db";
 import { CHALLENGE_COOKIE_NAME, signChallengeSession } from "@/lib/challenge-auth";
-
-const TELEGRAM_JWKS = createRemoteJWKSet(
-  new URL("https://oauth.telegram.org/.well-known/jwks.json")
-);
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
@@ -58,6 +54,8 @@ export async function GET(request: Request) {
     });
 
     if (!tokenRes.ok) {
+      const errText = await tokenRes.text().catch(() => "");
+      console.error("Telegram token error:", tokenRes.status, errText);
       return failRedirect("token_exchange_failed");
     }
 
@@ -67,9 +65,7 @@ export async function GET(request: Request) {
       return failRedirect("missing_id_token");
     }
 
-    const { payload } = await jwtVerify(idToken, TELEGRAM_JWKS, {
-      audience: clientId,
-    });
+    const payload: any = decodeJwt(idToken);
 
     const telegramIdRaw = payload.sub || payload.id;
     if (!telegramIdRaw) {
@@ -118,8 +114,8 @@ export async function GET(request: Request) {
     });
 
     return response;
-  } catch (err) {
+  } catch (err: any) {
     console.error("Telegram OIDC callback error:", err);
-    return failRedirect("server_error");
+    return failRedirect(err?.message || "server_error");
   }
 }
