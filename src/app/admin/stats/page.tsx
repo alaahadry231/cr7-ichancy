@@ -100,6 +100,30 @@ function formatDayLabel(dateKey: string): string {
   return formatted;
 }
 
+function getPageLabel(path: string): string {
+  const clean = path.split("?")[0] || "/";
+  const labels: Record<string, string> = {
+    "/": "الرئيسية",
+    "/matches": "مباريات اليوم",
+    "/matches/tomorrow": "مباريات الغد",
+    "/matches/*/analysis": "تحليل المباريات",
+    "/packages": "البكجات الرياضية",
+    "/packages/*": "تفاصيل البكجات",
+    "/bots": "البوتات",
+    "/weekly-challenge": "تحدي التوقعات",
+    "/about": "من نحن",
+  };
+
+  if (labels[clean]) return labels[clean];
+  if (clean.startsWith("/matches/") && clean.endsWith("/analysis")) {
+    return "تحليل المباريات";
+  }
+  if (clean.startsWith("/packages/")) {
+    return "تفاصيل البكجات";
+  }
+  return clean;
+}
+
 export default async function StatsPage() {
   // 1. إحصائيات الزوار
   const totalVisits = await sql`SELECT COUNT(*) as count FROM site_visits`;
@@ -127,13 +151,20 @@ export default async function StatsPage() {
   const desktopPercent =
     totalDeviceVisits > 0 ? 100 - mobilePercent : 0;
 
-  // 3. أكثر الصفحات زيارة
+  // 3. أكثر صفحات المستخدمين زيارة (بدون صفحات الأدمن)
   const topPages = await sql`
     SELECT
-      COALESCE(NULLIF(page, ''), '/') AS page,
+      CASE
+        WHEN COALESCE(NULLIF(split_part(page, '?', 1), ''), '/') ~ '^/matches/[^/]+/analysis$' THEN '/matches/*/analysis'
+        WHEN COALESCE(NULLIF(split_part(page, '?', 1), ''), '/') ~ '^/packages/[^/]+$' THEN '/packages/*'
+        ELSE COALESCE(NULLIF(split_part(page, '?', 1), ''), '/')
+      END AS page_group,
       COUNT(*) AS visits
     FROM site_visits
-    GROUP BY COALESCE(NULLIF(page, ''), '/')
+    WHERE COALESCE(page, '/') NOT LIKE '/admin%'
+      AND COALESCE(page, '/') NOT LIKE '/login%'
+      AND COALESCE(page, '/') NOT LIKE '/api%'
+    GROUP BY page_group
     ORDER BY visits DESC
     LIMIT 10
   `;
@@ -267,8 +298,8 @@ export default async function StatsPage() {
                   key={idx}
                   className="flex items-center justify-between p-3 bg-background rounded-lg gap-3"
                 >
-                  <span className="text-white font-medium truncate" dir="ltr">
-                    {idx + 1}. {row.page}
+                  <span className="text-white font-medium truncate">
+                    {idx + 1}. {getPageLabel(row.page_group)}
                   </span>
                   <span className="text-primary font-bold shrink-0">
                     {row.visits} زيارة
