@@ -6,6 +6,8 @@ import {
   ArrowRight,
   Calendar,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   FlaskConical,
   PlusCircle,
   RefreshCw,
@@ -51,6 +53,17 @@ interface Period {
   is_active: boolean;
 }
 
+interface MatchPrediction {
+  id: number;
+  predicted_home: number;
+  predicted_away: number;
+  points_earned: number;
+  created_at: string;
+  first_name: string;
+  username: string | null;
+  telegram_id: string;
+}
+
 export default function ChallengeAdminClient() {
   const todayStr = new Date().toISOString().split("T")[0];
   const [selectedDate, setSelectedDate] = useState(todayStr);
@@ -69,6 +82,11 @@ export default function ChallengeAdminClient() {
   const [savingId, setSavingId] = useState<number | null>(null);
   const [addingExtId, setAddingExtId] = useState<string | null>(null);
   const [addingTest, setAddingTest] = useState(false);
+
+  const [expandedMatchId, setExpandedMatchId] = useState<number | null>(null);
+  const [matchPredictions, setMatchPredictions] = useState<Record<number, MatchPrediction[]>>({});
+  const [loadingPredsId, setLoadingPredsId] = useState<number | null>(null);
+
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
   );
@@ -121,6 +139,30 @@ export default function ChallengeAdminClient() {
   useEffect(() => {
     fetchSportScoreMatches(selectedDate);
   }, [selectedDate]);
+
+  const handleTogglePredictions = async (matchId: number) => {
+    if (expandedMatchId === matchId) {
+      setExpandedMatchId(null);
+      return;
+    }
+
+    setExpandedMatchId(matchId);
+    setLoadingPredsId(matchId);
+    try {
+      const res = await fetch(`/api/challenge/admin/matches/${matchId}/predictions`);
+      const data = await res.json();
+      if (res.ok) {
+        setMatchPredictions((prev) => ({
+          ...prev,
+          [matchId]: data.predictions || [],
+        }));
+      }
+    } catch {
+      setMessage({ type: "error", text: "تعذر جلب توقعات المشاركين" });
+    } finally {
+      setLoadingPredsId(null);
+    }
+  };
 
   const handleAddMatch = async (match: SportScoreMatch) => {
     setAddingExtId(match.external_match_id);
@@ -201,6 +243,16 @@ export default function ChallengeAdminClient() {
       } else {
         setMessage({ type: "success", text: "تم حفظ النتيجة واحتساب النقاط للمشاركين بنجاح" });
         await fetchChallengeData();
+        if (expandedMatchId === matchId) {
+          const predRes = await fetch(`/api/challenge/admin/matches/${matchId}/predictions`);
+          const predData = await predRes.json();
+          if (predRes.ok) {
+            setMatchPredictions((prev) => ({
+              ...prev,
+              [matchId]: predData.predictions || [],
+            }));
+          }
+        }
       }
     } catch {
       setMessage({ type: "error", text: "حدث خطأ أثناء حفظ النتيجة" });
@@ -333,84 +385,162 @@ export default function ChallengeAdminClient() {
           <p className="text-gray-400 text-sm">لم يتم اعتماد أي مباراة في هذه الدورة بعد. اختر مباراة من القائمة بالأسفل أو أضف مباراة تجريبية.</p>
         ) : (
           <div className="space-y-4">
-            {challengeMatches.map((m) => (
-              <div
-                key={m.id}
-                className="bg-background/60 border border-border rounded-xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-              >
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-xs text-gray-400">
-                    <span>{m.competition || "بطولة"}</span>
-                    <span>•</span>
-                    <span>{new Date(m.match_time).toLocaleString("ar-EG")}</span>
-                    <span>•</span>
-                    <span className="inline-flex items-center gap-1 text-primary">
-                      <Users size={13} />
-                      {m.predictions_count} توقع
-                    </span>
+            {challengeMatches.map((m) => {
+              const isExpanded = expandedMatchId === m.id;
+              const preds = matchPredictions[m.id] || [];
+
+              return (
+                <div
+                  key={m.id}
+                  className="bg-background/60 border border-border rounded-xl p-4 space-y-4"
+                >
+                  <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                        <span>{m.competition || "بطولة"}</span>
+                        <span>•</span>
+                        <span>{new Date(m.match_time).toLocaleString("ar-EG")}</span>
+                        <span>•</span>
+                        <span className="inline-flex items-center gap-1 text-primary font-semibold">
+                          <Users size={13} />
+                          {m.predictions_count} توقع
+                        </span>
+                      </div>
+                      <div className="text-base md:text-lg font-bold text-white flex flex-wrap items-center gap-2">
+                        <span>{m.home_team}</span>
+                        <span className="text-gray-500 text-sm">VS</span>
+                        <span>{m.away_team}</span>
+                        {m.status === "finished" && (
+                          <span className="text-xs bg-green-500/15 text-green-400 border border-green-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
+                            <CheckCircle2 size={12} />
+                            منتهية ({m.home_score} - {m.away_score})
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          min={0}
+                          placeholder={m.home_team}
+                          value={scoreInputs[m.id]?.home ?? ""}
+                          onChange={(e) =>
+                            setScoreInputs((prev) => ({
+                              ...prev,
+                              [m.id]: { ...prev[m.id], home: e.target.value },
+                            }))
+                          }
+                          className="w-16 bg-card border border-border rounded-lg px-2 py-1.5 text-center text-white text-sm focus:border-primary outline-none"
+                        />
+                        <span className="text-gray-400 font-bold">-</span>
+                        <input
+                          type="number"
+                          min={0}
+                          placeholder={m.away_team}
+                          value={scoreInputs[m.id]?.away ?? ""}
+                          onChange={(e) =>
+                            setScoreInputs((prev) => ({
+                              ...prev,
+                              [m.id]: { ...prev[m.id], away: e.target.value },
+                            }))
+                          }
+                          className="w-16 bg-card border border-border rounded-lg px-2 py-1.5 text-center text-white text-sm focus:border-primary outline-none"
+                        />
+                      </div>
+
+                      <button
+                        onClick={() => handleSaveResult(m.id)}
+                        disabled={savingId === m.id}
+                        className="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                      >
+                        {savingId === m.id ? "جاري الحفظ..." : "حفظ النتيجة"}
+                      </button>
+
+                      <button
+                        onClick={() => handleTogglePredictions(m.id)}
+                        className="bg-card hover:border-primary border border-border text-gray-200 px-3 py-1.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <Users size={14} className="text-primary" />
+                        عرض التوقعات
+                        {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                      </button>
+
+                      <button
+                        onClick={() => handleDeleteMatch(m.id)}
+                        className="p-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
+                        title="حذف المباراة"
+                      >
+                        <Trash2 size={18} />
+                      </button>
+                    </div>
                   </div>
-                  <div className="text-base md:text-lg font-bold text-white flex items-center gap-2">
-                    <span>{m.home_team}</span>
-                    <span className="text-gray-500 text-sm">VS</span>
-                    <span>{m.away_team}</span>
-                    {m.status === "finished" && (
-                      <span className="text-xs bg-green-500/15 text-green-400 border border-green-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
-                        <CheckCircle2 size={12} />
-                        منتهية ({m.home_score} - {m.away_score})
-                      </span>
-                    )}
-                  </div>
+
+                  {/* Expanded Predictions Table */}
+                  {isExpanded && (
+                    <div className="border-t border-border pt-4">
+                      {loadingPredsId === m.id ? (
+                        <p className="text-xs text-gray-400">جاري تحميل التوقعات...</p>
+                      ) : preds.length === 0 ? (
+                        <p className="text-xs text-gray-400">لا توجد توقعات مسجلة لهذه المباراة حتى الآن.</p>
+                      ) : (
+                        <div className="overflow-x-auto">
+                          <table className="w-full text-sm text-right">
+                            <thead>
+                              <tr className="text-xs text-gray-400 border-b border-border">
+                                <th className="py-2 px-3">#</th>
+                                <th className="py-2 px-3">المشارك</th>
+                                <th className="py-2 px-3">تيليغرام</th>
+                                <th className="py-2 px-3">التوقع</th>
+                                <th className="py-2 px-3">الوقت</th>
+                                <th className="py-2 px-3">النقاط</th>
+                              </tr>
+                            </thead>
+                            <tbody className="divide-y divide-border/60">
+                              {preds.map((p, idx) => (
+                                <tr key={p.id} className="hover:bg-card/50">
+                                  <td className="py-2.5 px-3 text-gray-400">{idx + 1}</td>
+                                  <td className="py-2.5 px-3 font-semibold text-white">
+                                    {p.first_name}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-xs text-gray-400" dir="ltr">
+                                    {p.username ? `@${p.username}` : p.telegram_id}
+                                  </td>
+                                  <td className="py-2.5 px-3 font-bold text-primary">
+                                    {p.predicted_home} - {p.predicted_away}
+                                  </td>
+                                  <td className="py-2.5 px-3 text-xs text-gray-400">
+                                    {new Date(p.created_at).toLocaleString("ar-EG")}
+                                  </td>
+                                  <td className="py-2.5 px-3">
+                                    {m.status === "finished" ? (
+                                      <span
+                                        className={`text-xs font-bold px-2 py-0.5 rounded-full ${
+                                          p.points_earned === 5
+                                            ? "bg-green-500/20 text-green-400"
+                                            : p.points_earned === 2
+                                            ? "bg-primary/20 text-primary"
+                                            : "bg-gray-500/20 text-gray-400"
+                                        }`}
+                                      >
+                                        +{p.points_earned}
+                                      </span>
+                                    ) : (
+                                      <span className="text-xs text-gray-500">-</span>
+                                    )}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      )}
+                    </div>
+                  )}
                 </div>
-
-                <div className="flex flex-wrap items-center gap-2">
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="number"
-                      min={0}
-                      placeholder={m.home_team}
-                      value={scoreInputs[m.id]?.home ?? ""}
-                      onChange={(e) =>
-                        setScoreInputs((prev) => ({
-                          ...prev,
-                          [m.id]: { ...prev[m.id], home: e.target.value },
-                        }))
-                      }
-                      className="w-16 bg-card border border-border rounded-lg px-2 py-1.5 text-center text-white text-sm focus:border-primary outline-none"
-                    />
-                    <span className="text-gray-400 font-bold">-</span>
-                    <input
-                      type="number"
-                      min={0}
-                      placeholder={m.away_team}
-                      value={scoreInputs[m.id]?.away ?? ""}
-                      onChange={(e) =>
-                        setScoreInputs((prev) => ({
-                          ...prev,
-                          [m.id]: { ...prev[m.id], away: e.target.value },
-                        }))
-                      }
-                      className="w-16 bg-card border border-border rounded-lg px-2 py-1.5 text-center text-white text-sm focus:border-primary outline-none"
-                    />
-                  </div>
-
-                  <button
-                    onClick={() => handleSaveResult(m.id)}
-                    disabled={savingId === m.id}
-                    className="bg-primary hover:bg-primary/90 text-white px-4 py-1.5 rounded-lg text-sm font-semibold transition-colors disabled:opacity-50 cursor-pointer"
-                  >
-                    {savingId === m.id ? "جاري الحفظ..." : "حفظ النتيجة"}
-                  </button>
-
-                  <button
-                    onClick={() => handleDeleteMatch(m.id)}
-                    className="p-2 text-red-400 hover:bg-red-500/10 rounded-lg transition-colors cursor-pointer"
-                    title="حذف المباراة"
-                  >
-                    <Trash2 size={18} />
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>

@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { getChallengeSession } from "@/lib/challenge-auth";
 
+const LOCK_BEFORE_MS = 15 * 60 * 1000; // 15 دقيقة قبل المباراة
+
 export async function GET() {
   try {
     const periods = await sql`
@@ -22,7 +24,6 @@ export async function GET() {
       });
     }
 
-    // الأولوية للمباراة القادمة/النشطة، وإذا انتهت كل مباريات الدورة نعرض آخر مباراة منتهية
     let matches = await sql`
       SELECT *
       FROM challenge_matches
@@ -51,9 +52,8 @@ export async function GET() {
       });
     }
 
-    const isLocked =
-      match.status === "finished" ||
-      new Date(match.match_time).getTime() <= Date.now();
+    const lockTimeMs = new Date(match.match_time).getTime() - LOCK_BEFORE_MS;
+    const isLocked = match.status === "finished" || Date.now() >= lockTimeMs;
 
     let myPrediction = null;
     const session = await getChallengeSession();

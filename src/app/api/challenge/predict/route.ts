@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { sql } from "@/lib/db";
 import { getChallengeSession } from "@/lib/challenge-auth";
 
+const LOCK_BEFORE_MS = 15 * 60 * 1000; // 15 دقيقة قبل المباراة
+
 export async function POST(request: Request) {
   const session = await getChallengeSession();
   if (!session) {
@@ -44,13 +46,26 @@ export async function POST(request: Request) {
     }
 
     const match = matches[0];
-    if (
-      match.status !== "pending" ||
-      new Date(match.match_time).getTime() <= Date.now()
-    ) {
+    const lockTimeMs = new Date(match.match_time).getTime() - LOCK_BEFORE_MS;
+
+    if (match.status !== "pending" || Date.now() >= lockTimeMs) {
       return NextResponse.json(
-        { error: "تم إغلاق التوقعات لهذه المباراة لأنها بدأت أو انتهت" },
+        { error: "تم إغلاق التوقعات (يُغلق التوقع قبل انطلاق المباراة بـ 15 دقيقة)" },
         { status: 403 }
+      );
+    }
+
+    // منع تعديل التوقع إذا كان مسجلاً مسبقاً
+    const existing = await sql`
+      SELECT id FROM challenge_predictions
+      WHERE match_id = ${matchId} AND user_id = ${session.userId}
+      LIMIT 1
+    `;
+
+    if (existing.length > 0) {
+      return NextResponse.json(
+        { error: "لقد قمت بتثبيت توقعك مسبقاً لهذه المباراة ولا يمكن تعديله" },
+        { status: 409 }
       );
     }
 
@@ -64,10 +79,6 @@ export async function POST(request: Request) {
         updated_at
       )
       VALUES (${matchId}, ${session.userId}, ${predictedHome}, ${predictedAway}, 0, NOW())
-      ON CONFLICT (match_id, user_id) DO UPDATE SET
-        predicted_home = EXCLUDED.predicted_home,
-        predicted_away = EXCLUDED.predicted_away,
-        updated_at = NOW()
       RETURNING id, predicted_home, predicted_away, points_earned, updated_at
     `;
 
