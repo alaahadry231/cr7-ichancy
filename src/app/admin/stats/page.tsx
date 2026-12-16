@@ -109,6 +109,7 @@ function getPageLabel(path: string): string {
     "/matches/*/analysis": "تحليل المباريات",
     "/packages": "البكجات الرياضية",
     "/packages/*": "تفاصيل البكجات",
+    "/our-packages": "بكجاتنا",
     "/bots": "البوتات",
     "/weekly-challenge": "تحدي التوقعات",
     "/about": "من نحن",
