@@ -5,6 +5,18 @@ import { decrypt } from "@/lib/auth";
 
 export async function GET() {
   try {
+    let isEnabled = true;
+    try {
+      const statusRows = await sql`
+        SELECT is_enabled FROM wheel_status WHERE id = 1 LIMIT 1
+      `;
+      if (statusRows.length > 0) {
+        isEnabled = Boolean(statusRows[0].is_enabled);
+      }
+    } catch {
+      isEnabled = true;
+    }
+
     const prizes = await sql`
       SELECT prize_amount, label, color, sort_order
       FROM wheel_settings
@@ -31,7 +43,8 @@ export async function GET() {
             payload.firstName ?? payload.first_name ?? payload.name ?? payload.username ?? "مستخدم تيليغرام"
           );
           const username = payload.username ? String(payload.username) : null;
-          const photoUrl = payload.photoUrl ?? payload.photo_url ? String(payload.photoUrl ?? payload.photo_url) : null;
+          const photoUrl =
+            payload.photoUrl ?? payload.photo_url ? String(payload.photoUrl ?? payload.photo_url) : null;
           if (telegramId || username) {
             user = { telegramId, name, username, photoUrl };
           }
@@ -41,7 +54,7 @@ export async function GET() {
       // المستخدم غير مسجل دخول
     }
 
-    return NextResponse.json({ prizes, user });
+    return NextResponse.json({ isEnabled, prizes, user });
   } catch (error) {
     console.error("GET /api/wheel/config error:", error);
     return NextResponse.json({ error: "تعذر تحميل بيانات العجلة" }, { status: 500 });

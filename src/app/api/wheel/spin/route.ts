@@ -6,6 +6,21 @@ import { decrypt } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    // 0. التحقق من أن صفحة العجلة مفعّلة وليست بوضع الصيانة
+    try {
+      const statusRows = await sql`
+        SELECT is_enabled FROM wheel_status WHERE id = 1 LIMIT 1
+      `;
+      if (statusRows.length > 0 && !statusRows[0].is_enabled) {
+        return NextResponse.json(
+          { error: "عجلة الجوائز قيد التطوير حالياً، يرجى المحاولة لاحقاً." },
+          { status: 503 }
+        );
+      }
+    } catch {
+      // متابعة إذا لم يُنشأ جدول الحالة بعد
+    }
+
     // 1. التحقق الإلزامي من تسجيل الدخول عبر تيليغرام
     const cookieStore = await cookies();
     const token = cookieStore.get("challenge_session")?.value;
@@ -52,7 +67,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "إعدادات العجلة غير جاهزة." }, { status: 500 });
     }
 
-    // 4. تحويل الأوزان إلى أعداد صحيحة × 100 واستخدام crypto.randomInt
+    // 4. اختيار الجائزة بأمان باستخدام crypto.randomInt
     const scaledWeights = settings.map((item: any) =>
       Math.max(0, Math.round(Number(item.weight || 0) * 100))
     );
@@ -75,7 +90,7 @@ export async function POST(request: Request) {
 
     const winningPrize = settings[winnerIndex];
 
-    // 5. استهلاك الكود بشكل ذري (لمنع الاستخدام المزدوج)
+    // 5. استهلاك الكود بشكل ذري
     const updated = await sql`
       UPDATE wheel_codes
       SET

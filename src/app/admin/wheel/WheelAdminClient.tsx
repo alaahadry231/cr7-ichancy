@@ -16,6 +16,7 @@ import {
   Sliders,
   KeyRound,
   User,
+  Power,
 } from "lucide-react";
 
 type WheelSetting = {
@@ -44,6 +45,9 @@ type WheelCode = {
 };
 
 export default function WheelAdminClient() {
+  const [isEnabled, setIsEnabled] = useState(true);
+  const [togglingStatus, setTogglingStatus] = useState(false);
+
   const [settings, setSettings] = useState<WheelSetting[]>([]);
   const [codes, setCodes] = useState<WheelCode[]>([]);
   const [loading, setLoading] = useState(true);
@@ -63,6 +67,7 @@ export default function WheelAdminClient() {
     try {
       const res = await fetch("/api/admin/wheel");
       const data = await res.json();
+      if (typeof data.isEnabled === "boolean") setIsEnabled(data.isEnabled);
       setSettings(data.settings || []);
       setCodes(data.codes || []);
     } catch (err) {
@@ -75,6 +80,25 @@ export default function WheelAdminClient() {
   useEffect(() => {
     fetchData();
   }, []);
+
+  async function handleToggleSiteStatus() {
+    if (togglingStatus) return;
+    setTogglingStatus(true);
+    const next = !isEnabled;
+    try {
+      const res = await fetch("/api/admin/wheel", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ isEnabled: next }),
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setIsEnabled(Boolean(data.isEnabled));
+      }
+    } finally {
+      setTogglingStatus(false);
+    }
+  }
 
   async function handleGenerate(e: React.FormEvent) {
     e.preventDefault();
@@ -173,14 +197,34 @@ export default function WheelAdminClient() {
           </p>
         </div>
 
-        <Link
-          href="/wheel"
-          target="_blank"
-          className="inline-flex items-center gap-2 bg-card border border-border px-4 py-2 rounded-xl text-sm text-gray-200 hover:border-amber-400 hover:text-amber-300 transition-colors"
-        >
-          <ExternalLink size={16} />
-          فتح صفحة العجلة
-        </Link>
+        <div className="flex items-center gap-3 flex-wrap">
+          <button
+            type="button"
+            onClick={handleToggleSiteStatus}
+            disabled={togglingStatus || loading}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold border transition-all disabled:opacity-60 ${
+              isEnabled
+                ? "bg-emerald-500/15 text-emerald-400 border-emerald-500/40 hover:bg-emerald-500/25"
+                : "bg-amber-500/15 text-amber-300 border-amber-400/40 hover:bg-amber-500/25"
+            }`}
+          >
+            {togglingStatus ? (
+              <Loader2 size={16} className="animate-spin" />
+            ) : (
+              <Power size={16} />
+            )}
+            {isEnabled ? "العجلة مفعّلة للزوار (اضغط للإيقاف)" : "وضع الصيانة مفعّل (اضغط للتفعيل)"}
+          </button>
+
+          <Link
+            href="/wheel"
+            target="_blank"
+            className="inline-flex items-center gap-2 bg-card border border-border px-4 py-2.5 rounded-xl text-sm text-gray-200 hover:border-amber-400 hover:text-amber-300 transition-colors"
+          >
+            <ExternalLink size={16} />
+            فتح صفحة العجلة
+          </Link>
+        </div>
       </div>
 
       {/* إحصائيات سريعة */}
@@ -306,7 +350,7 @@ export default function WheelAdminClient() {
                     </span>
                     <input
                       type="number"
-                      step="0.5"
+                      step="0.1"
                       min="0"
                       value={s.weight}
                       onChange={(e) =>

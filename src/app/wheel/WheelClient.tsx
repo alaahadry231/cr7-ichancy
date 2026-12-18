@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import {
   Send,
   Volume2,
@@ -13,6 +14,8 @@ import {
   X,
   Copy,
   Check,
+  Wrench,
+  Home,
 } from "lucide-react";
 
 type PrizeItem = {
@@ -75,6 +78,7 @@ export default function WheelClient() {
     { prize_amount: 75000, label: "75,000", color: "#be123c", sort_order: 5 },
     { prize_amount: 100000, label: "100,000", color: "#ca8a04", sort_order: 6 },
   ]);
+  const [isEnabled, setIsEnabled] = useState(true);
   const [user, setUser] = useState<TelegramUser | null>(null);
   const [loading, setLoading] = useState(true);
   const [code, setCode] = useState("");
@@ -92,6 +96,9 @@ export default function WheelClient() {
     fetch("/api/wheel/config")
       .then((res) => res.json())
       .then((data) => {
+        if (typeof data.isEnabled === "boolean") {
+          setIsEnabled(data.isEnabled);
+        }
         if (Array.isArray(data.prizes) && data.prizes.length > 0) {
           setPrizes(data.prizes);
         }
@@ -123,7 +130,7 @@ export default function WheelClient() {
       osc.start();
       osc.stop(ctx.currentTime + 0.045);
     } catch {
-      // تجاهل أخطاء الصوت
+      // تجاهل
     }
   }
 
@@ -188,6 +195,7 @@ export default function WheelClient() {
       const data = await res.json();
 
       if (!res.ok) {
+        if (res.status === 503) setIsEnabled(false);
         setError(data.error || "تعذر لف العجلة.");
         setSpinning(false);
         return;
@@ -229,6 +237,51 @@ export default function WheelClient() {
     return `https://t.me/AlFares7?text=${encodeURIComponent(msg)}`;
   }
 
+  // شاشة وضع الصيانة والتطوير
+  if (!loading && !isEnabled) {
+    return (
+      <div className="min-h-[calc(100vh-4rem)] bg-[radial-gradient(circle_at_top,#101c3d_0%,#050914_55%,#03060f_100%)] flex items-center justify-center px-4 py-16">
+        <div className="relative w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-amber-400/35 rounded-3xl p-8 text-center shadow-[0_0_60px_rgba(234,179,8,0.12)] space-y-6">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wide whitespace-nowrap">
+            CR7 ICHANCY VIP
+          </div>
+
+          <div className="relative mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-amber-500/20 to-blue-600/10 border border-amber-400/40 flex items-center justify-center shadow-[0_0_30px_rgba(234,179,8,0.2)]">
+            <Wrench className="text-amber-300 animate-pulse" size={40} />
+          </div>
+
+          <div className="space-y-2.5">
+            <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-b from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
+              الصفحة قيد التطوير
+            </h1>
+            <p className="text-gray-300 text-sm leading-relaxed">
+              نعمل حالياً على تحديث وتحسين <span className="text-white font-semibold">عجلة الجوائز</span> لتجربة أفضل وأكثر حماساً. ترقّبوا عودتها قريباً!
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+            <Link
+              href="/"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition-opacity"
+            >
+              <Home size={16} />
+              العودة للرئيسية
+            </Link>
+            <a
+              href="https://t.me/ichancycr7"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-2 bg-white/5 border border-white/15 hover:border-amber-400/50 text-gray-200 font-bold py-3 rounded-xl text-sm transition-colors"
+            >
+              <Send size={16} />
+              تابعنا على تيليغرام
+            </a>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   const segAngle = 360 / (prizes.length || 6);
   const bulbs = Array.from({ length: 24 }, (_, i) => i);
 
@@ -261,7 +314,6 @@ export default function WheelClient() {
 
         {/* العجلة الاحترافية 3D */}
         <div className="relative w-[330px] h-[330px] sm:w-[390px] sm:h-[390px] my-4 select-none">
-          {/* هالة إضاءة خلفية */}
           <div
             className={`absolute inset-0 rounded-full blur-3xl transition-opacity duration-500 ${
               spinning
@@ -270,7 +322,6 @@ export default function WheelClient() {
             }`}
           />
 
-          {/* مؤشر ماسي ذهبي 3D بالأعلى */}
           <div
             key={tickPulse % 2}
             className="absolute -top-5 left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
@@ -293,10 +344,8 @@ export default function WheelClient() {
             </svg>
           </div>
 
-          {/* الإطار المعدني الخارجي ولمبات الـ LED */}
           <div className="relative w-full h-full rounded-full p-4 sm:p-5 bg-gradient-to-b from-[#d4af37] via-[#1f2937] to-[#8a6d1c] shadow-[0_25px_60px_rgba(0,0,0,0.85),inset_0_2px_6px_rgba(255,240,170,0.65)]">
             <div className="relative w-full h-full rounded-full bg-[#0a1020] p-1.5 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] border-2 border-amber-300/60">
-              {/* لمبات LED حول الإطار */}
               {bulbs.map((b) => {
                 const angle = (b * 360) / bulbs.length;
                 const rad = ((angle - 90) * Math.PI) / 180;
@@ -319,7 +368,6 @@ export default function WheelClient() {
                 );
               })}
 
-              {/* قرص العجلة الدوّار */}
               <div
                 className="w-full h-full rounded-full overflow-hidden relative"
                 style={{
@@ -400,10 +448,8 @@ export default function WheelClient() {
                 </svg>
               </div>
 
-              {/* طبقة لمعة زجاجية ثابتة فوق العجلة */}
               <div className="pointer-events-none absolute inset-1.5 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_40%,rgba(0,0,0,0.35)_100%)]" />
 
-              {/* المركز المعدني الذهبي CR7 */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
                 <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-200 via-yellow-500 to-amber-800 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.85)]">
                   <div className="w-full h-full rounded-full bg-[radial-gradient(circle_at_30%_30%,#1e40af,#091229)] border border-amber-300/60 flex items-center justify-center">
@@ -446,7 +492,6 @@ export default function WheelClient() {
             </div>
           ) : (
             <form onSubmit={handleSpin} className="space-y-4">
-              {/* بطاقة المستخدم المسجل */}
               <div className="flex items-center justify-between bg-black/30 border border-white/10 rounded-xl px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
                   {user.photoUrl ? (

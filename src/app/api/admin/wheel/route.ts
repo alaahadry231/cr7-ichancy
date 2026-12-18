@@ -27,6 +27,18 @@ export async function GET() {
   }
 
   try {
+    let isEnabled = true;
+    try {
+      const statusRows = await sql`
+        SELECT is_enabled FROM wheel_status WHERE id = 1 LIMIT 1
+      `;
+      if (statusRows.length > 0) {
+        isEnabled = Boolean(statusRows[0].is_enabled);
+      }
+    } catch {
+      isEnabled = true;
+    }
+
     const settings = await sql`
       SELECT id, prize_amount, label, weight, color, sort_order
       FROM wheel_settings
@@ -41,7 +53,7 @@ export async function GET() {
       ORDER BY is_used ASC, COALESCE(used_at, created_at) DESC
       LIMIT 200
     `;
-    return NextResponse.json({ settings, codes });
+    return NextResponse.json({ isEnabled, settings, codes });
   } catch (error) {
     console.error("GET /api/admin/wheel error:", error);
     return NextResponse.json({ error: "خطأ في الخادم" }, { status: 500 });
@@ -97,5 +109,28 @@ export async function PUT(request: Request) {
   } catch (error) {
     console.error("PUT /api/admin/wheel error:", error);
     return NextResponse.json({ error: "تعذر حفظ النسب" }, { status: 500 });
+  }
+}
+
+export async function PATCH(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+  }
+
+  try {
+    const body = await request.json();
+    const isEnabled = Boolean(body?.isEnabled);
+
+    await sql`
+      INSERT INTO wheel_status (id, is_enabled, updated_at)
+      VALUES (1, ${isEnabled}, NOW())
+      ON CONFLICT (id)
+      DO UPDATE SET is_enabled = ${isEnabled}, updated_at = NOW()
+    `;
+
+    return NextResponse.json({ success: true, isEnabled });
+  } catch (error) {
+    console.error("PATCH /api/admin/wheel error:", error);
+    return NextResponse.json({ error: "تعذر تحديث حالة الصفحة" }, { status: 500 });
   }
 }
