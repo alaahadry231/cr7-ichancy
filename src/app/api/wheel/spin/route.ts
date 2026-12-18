@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { sql } from "@/lib/db";
@@ -51,29 +52,30 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "إعدادات العجلة غير جاهزة." }, { status: 500 });
     }
 
-    // 4. اختيار الجائزة عشوائياً حسب الأوزان (على السيرفر فقط)
-    const totalWeight = settings.reduce(
-      (sum: number, item: any) => sum + Math.max(0, Number(item.weight || 0)),
-      0
+    // 4. تحويل الأوزان إلى أعداد صحيحة × 100 واستخدام crypto.randomInt
+    const scaledWeights = settings.map((item: any) =>
+      Math.max(0, Math.round(Number(item.weight || 0) * 100))
     );
+    const totalWeight = scaledWeights.reduce((sum: number, w: number) => sum + w, 0);
 
     if (totalWeight <= 0) {
       return NextResponse.json({ error: "لم يتم ضبط نسب الجوائز." }, { status: 500 });
     }
 
-    let rand = Math.random() * totalWeight;
-    let winnerIndex = 0;
-    for (let i = 0; i < settings.length; i++) {
-      rand -= Math.max(0, Number(settings[i].weight || 0));
-      if (rand <= 0) {
+    let pick = crypto.randomInt(0, totalWeight);
+    let winnerIndex = scaledWeights.findIndex((w: number) => w > 0);
+    for (let i = 0; i < scaledWeights.length; i++) {
+      if (scaledWeights[i] <= 0) continue;
+      if (pick < scaledWeights[i]) {
         winnerIndex = i;
         break;
       }
+      pick -= scaledWeights[i];
     }
 
     const winningPrize = settings[winnerIndex];
 
-    // 5. استهلاك الكود بشكل ذري (لمنع الاستخدام المزدوج بنفس اللحظة)
+    // 5. استهلاك الكود بشكل ذري (لمنع الاستخدام المزدوج)
     const updated = await sql`
       UPDATE wheel_codes
       SET
@@ -94,7 +96,10 @@ export async function POST(request: Request) {
         SELECT is_used FROM wheel_codes WHERE code = ${rawCode} LIMIT 1
       `;
       if (check.length === 0) {
-        return NextResponse.json({ error: "الكود غير صحيح، تأكد منه وحاول مرة أخرى." }, { status: 404 });
+        return NextResponse.json(
+          { error: "الكود غير صحيح، تأكد منه وحاول مرة أخرى." },
+          { status: 404 }
+        );
       }
       return NextResponse.json({ error: "تم استخدام هذا الكود مسبقاً." }, { status: 409 });
     }
