@@ -10,6 +10,7 @@ import {
   Trophy,
   Users,
   Image as ImageIcon,
+  Gift,
 } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "@/components/admin/LogoutButton";
@@ -75,6 +76,14 @@ export default async function AdminDashboard() {
 
       {/* أزرار الإدارة */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Link href="/admin/wheel" className="bg-card border border-border p-6 rounded-xl hover:border-amber-400 transition-colors flex items-center justify-between group">
+          <div>
+            <h3 className="text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">عجلة الجوائز</h3>
+            <p className="text-gray-400 text-sm">توليد الأكواد، ضبط النسب، ومتابعة الفائزين</p>
+          </div>
+          <Gift size={32} className="text-gray-500 group-hover:text-amber-300 transition-colors" />
+        </Link>
+
         <Link href="/admin/challenge" className="bg-card border border-border p-6 rounded-xl hover:border-primary transition-colors flex items-center justify-between group">
           <div>
             <h3 className="text-xl font-bold text-white mb-1 group-hover:text-primary transition-colors">تحدي التوقعات</h3>

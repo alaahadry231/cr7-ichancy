@@ -16,6 +16,7 @@ import {
   CalendarDays,
   Award,
   Image as ImageIcon,
+  Gift,
 } from "lucide-react";
 import NotificationBell from "./NotificationBell";
 
@@ -28,6 +29,7 @@ export default function Navbar() {
     { href: "/matches", label: "مباريات اليوم", icon: Calendar },
     { href: "/matches/tomorrow", label: "مباريات الغد", icon: CalendarDays },
     { href: "/weekly-challenge", label: "تحدي التوقعات", icon: Award },
+    { href: "/wheel", label: "عجلة الجوائز", icon: Gift },
     { href: "/packages", label: "البكجات الرياضية", icon: Trophy },
     { href: "/our-packages", label: "بكجاتنا", icon: ImageIcon },
     { href: "/bots", label: "البوتات", icon: Bot },
@@ -52,7 +54,7 @@ export default function Navbar() {
         </Link>
 
         {/* روابط التنقل - للكمبيوتر */}
-        <nav className="hidden md:flex items-center gap-6">
+        <nav className="hidden md:flex items-center gap-5">
           {links.map((link) => {
             const Icon = link.icon;
             const isActive = pathname === link.href;
@@ -60,11 +62,11 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-2 text-sm font-medium transition-colors hover:text-primary ${
+                className={`flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary ${
                   isActive ? "text-primary" : "text-gray-400"
                 }`}
               >
-                <Icon size={18} />
+                <Icon size={17} />
                 {link.label}
               </Link>
             );
