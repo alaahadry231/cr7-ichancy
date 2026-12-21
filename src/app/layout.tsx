@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import SnowEffect from "@/components/SnowEffect";
+import SantaSleigh from "@/components/SantaSleigh";
 import { Suspense } from "react";
 
 const cairo = Cairo({
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className={`${cairo.variable} ${tajawal.variable} antialiased min-h-screen flex flex-col`}>
         <ServiceWorkerRegister />
         <SnowEffect />
+        <SantaSleigh />
 
         <Suspense fallback={null}>
           <VisitTracker />

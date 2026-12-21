@@ -57,8 +57,41 @@ h1, h2, h3, h4, h5, h6 {
   will-change: transform;
 }
 
+/* طيران عربة بابا نويل من اليمين إلى اليسار */
+@keyframes santaFly {
+  0% {
+    transform: translate3d(110vw, 18px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate3d(60vw, -8px, 0) rotate(2deg);
+  }
+  60% {
+    transform: translate3d(10vw, 12px, 0) rotate(-2deg);
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-45vw, -16px, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.santa-sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: santaFly 18s linear infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .snowflake {
+  .snowflake,
+  .santa-sleigh {
     display: none;
   }
 }
