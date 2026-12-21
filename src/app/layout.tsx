@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Cairo, Tajawal } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
+import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { Suspense } from "react";
 
 const cairo = Cairo({
@@ -18,9 +19,28 @@ const tajawal = Tajawal({
   weight: ["400", "500", "700"],
 });
 
+export const viewport: Viewport = {
+  themeColor: "#050914",
+};
+
 export const metadata: Metadata = {
   title: "CR7 ICHANCY | البكجات الرياضية، البوتات، وتحليل المباريات",
   description: "منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي.",
+  manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "CR7 ICHANCY",
+  },
 };
 
 export default function RootLayout({
@@ -31,7 +51,8 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} ${tajawal.variable} antialiased min-h-screen flex flex-col`}>
-        
+        <ServiceWorkerRegister />
+
         <Suspense fallback={null}>
           <VisitTracker />
         </Suspense>
@@ -39,13 +60,12 @@ export default function RootLayout({
         <Suspense fallback={<div className="h-16 border-b border-border bg-background/80"></div>}>
           <Navbar />
         </Suspense>
-        
+
         <main className="flex-grow">
           {children}
         </main>
 
         <Footer />
-        
       </body>
     </html>
   );
