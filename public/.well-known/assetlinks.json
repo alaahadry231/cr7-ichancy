@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "app.vercel.cr7_ichancy.twa",
+    "sha256_cert_fingerprints": ["C2:59:D0:EC:4D:06:90:37:B5:EB:4C:4C:C7:1F:6B:3E:5F:56:13:4E:38:62:5F:6E:19:CB:71:2A:11:CC:BF:72"]
+  }
+}]
