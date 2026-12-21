@@ -20,7 +20,7 @@ const tajawal = Tajawal({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#050914",
+  themeColor: "#140507",
 };
 
 export const metadata: Metadata = {

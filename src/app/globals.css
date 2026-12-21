@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05050f;
-  --foreground: #f8fafc;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --card-bg: #111127;
-  --card-border: #2e2e4a;
+  --background: #140507;
+  --foreground: #fdfaf5;
+  --primary: #dc2626;
+  --primary-hover: #b91c1c;
+  --card-bg: #22090d;
+  --card-border: #4a1b22;
 }
 
 @theme inline {
@@ -22,10 +22,12 @@
 
 body {
   background-color: var(--background);
+  background-image: radial-gradient(circle at top center, #2d0b10 0%, #140507 55%, #0d0304 100%);
+  background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-tajawal), sans-serif;
   direction: rtl;
-  overflow-x: hidden; /* لمنع السكرول الأفقي */
+  overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -54,12 +56,11 @@ h1, h2, h3, h4, h5, h6 {
     padding-left: 1rem;
     padding-right: 1rem;
   }
-  
+
   h1 { font-size: 1.75rem; }
   h2 { font-size: 1.5rem; }
   h3 { font-size: 1.25rem; }
-  
-  /* جعل الأزرار أسهل للمس */
+
   button, a {
     -webkit-tap-highlight-color: transparent;
   }

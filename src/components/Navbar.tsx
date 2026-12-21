@@ -43,11 +43,20 @@ export default function Navbar() {
   ];
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-[100] w-full border-b border-border bg-background/85 backdrop-blur-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         
-        {/* الشعار */}
-        <Link href="/" className="flex items-center gap-2 z-50" onClick={() => setIsMobileMenuOpen(false)}>
+        {/* الشعار الجديد */}
+        <Link
+          href="/"
+          className="flex items-center gap-2.5 z-50"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <img
+            src="/icons/icon-192.png"
+            alt="CR7 ICHANCY"
+            className="w-10 h-10 rounded-full object-cover border border-amber-400/50 shadow-[0_0_12px_rgba(220,38,38,0.35)]"
+          />
           <span className="text-xl md:text-2xl font-cairo font-extrabold text-primary">
             CR7 <span className="text-foreground">ICHANCY</span>
           </span>
@@ -63,7 +72,7 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary ${
-                  isActive ? "text-primary" : "text-gray-400"
+                  isActive ? "text-primary" : "text-gray-300"
                 }`}
               >
                 <Icon size={17} />
@@ -79,12 +88,22 @@ export default function Navbar() {
           {socialLinks.map((social, idx) => {
             const Icon = social.icon;
             return (
-              <a key={idx} href={social.href} target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-primary transition-colors" title={social.label}>
+              <a
+                key={idx}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-gray-300 hover:text-primary transition-colors"
+                title={social.label}
+              >
                 <Icon size={20} />
               </a>
             );
           })}
-          <Link href="/admin" className="text-xs text-gray-500 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2">
+          <Link
+            href="/admin"
+            className="text-xs text-gray-300 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2"
+          >
             لوحة التحكم
           </Link>
         </div>
@@ -92,8 +111,8 @@ export default function Navbar() {
         {/* أزرار الموبايل */}
         <div className="flex md:hidden items-center gap-3">
           <NotificationBell />
-          <button 
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)} 
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             className="text-white p-1 z-50 relative"
           >
             {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
@@ -114,7 +133,7 @@ export default function Navbar() {
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                    isActive ? "bg-primary/10 text-primary" : "text-gray-300 hover:bg-card"
+                    isActive ? "bg-primary/15 text-primary" : "text-gray-200 hover:bg-card"
                   }`}
                 >
                   <Icon size={20} />
@@ -124,12 +143,18 @@ export default function Navbar() {
             })}
 
             <div className="border-t border-border pt-4 mt-4">
-              <p className="text-sm text-gray-500 mb-3 px-3">تواصل معنا</p>
+              <p className="text-sm text-gray-400 mb-3 px-3">تواصل معنا</p>
               <div className="flex gap-2 px-3">
                 {socialLinks.map((social, idx) => {
                   const Icon = social.icon;
                   return (
-                    <a key={idx} href={social.href} target="_blank" rel="noopener noreferrer" className="flex-1 bg-card border border-border rounded-lg py-3 flex items-center justify-center text-gray-400 hover:text-primary transition-colors">
+                    <a
+                      key={idx}
+                      href={social.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 bg-card border border-border rounded-lg py-3 flex items-center justify-center text-gray-300 hover:text-primary transition-colors"
+                    >
                       <Icon size={20} />
                     </a>
                   );
@@ -138,7 +163,11 @@ export default function Navbar() {
             </div>
 
             <div className="pt-4 px-3">
-              <Link href="/admin" onClick={() => setIsMobileMenuOpen(false)} className="block text-center bg-card border border-border text-gray-400 py-3 rounded-lg hover:text-primary transition-colors">
+              <Link
+                href="/admin"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="block text-center bg-card border border-border text-gray-300 py-3 rounded-lg hover:text-primary transition-colors"
+              >
                 لوحة التحكم
               </Link>
             </div>
