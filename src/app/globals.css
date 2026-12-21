@@ -35,6 +35,34 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: bold;
 }
 
+/* تساقط الثلج */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 105vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.35) 70%, transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake {
+    display: none;
+  }
+}
+
 /* تحسين شكل شريط التمرير */
 ::-webkit-scrollbar {
   width: 6px;
