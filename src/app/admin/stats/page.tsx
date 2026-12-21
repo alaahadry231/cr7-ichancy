@@ -8,6 +8,7 @@ import {
   Smartphone,
   Monitor,
   FileText,
+  Download,
 } from "lucide-react";
 import { sql } from "@/lib/db";
 
@@ -67,6 +68,25 @@ async function getDailyAnalysisClicks(): Promise<{
       `) as DailyMatchRow[];
       return { rows, groupedByDay: false };
     }
+  }
+}
+
+async function getAppStats() {
+  try {
+    const rows = await sql`
+      SELECT
+        COUNT(DISTINCT COALESCE(NULLIF(device_id, ''), ip)) FILTER (WHERE source = 'app') AS unique_app_users,
+        COUNT(*) FILTER (WHERE source = 'app') AS app_visits,
+        COUNT(*) FILTER (WHERE source = 'web' OR source IS NULL) AS web_visits
+      FROM site_visits
+    `;
+    return {
+      uniqueAppUsers: Number(rows[0]?.unique_app_users || 0),
+      appVisits: Number(rows[0]?.app_visits || 0),
+      webVisits: Number(rows[0]?.web_visits || 0),
+    };
+  } catch {
+    return { uniqueAppUsers: 0, appVisits: 0, webVisits: 0 };
   }
 }
 
@@ -138,7 +158,13 @@ export default async function StatsPage() {
     WHERE ip IS NOT NULL
   `;
 
-  // 2. إحصائيات الأجهزة (موبايل مقابل كمبيوتر)
+  // 2. إحصائيات التطبيق مقابل الموقع
+  const appStats = await getAppStats();
+  const totalSourceVisits = appStats.appVisits + appStats.webVisits;
+  const appPercent =
+    totalSourceVisits > 0 ? Math.round((appStats.appVisits / totalSourceVisits) * 100) : 0;
+
+  // 3. إحصائيات الأجهزة (موبايل مقابل كمبيوتر)
   const deviceStats = await sql`
     SELECT
       COUNT(*) FILTER (WHERE user_agent ~* 'mobile|android|iphone|ipad|ipod') AS mobile_visits,
@@ -150,10 +176,9 @@ export default async function StatsPage() {
   const totalDeviceVisits = mobileVisits + desktopVisits;
   const mobilePercent =
     totalDeviceVisits > 0 ? Math.round((mobileVisits / totalDeviceVisits) * 100) : 0;
-  const desktopPercent =
-    totalDeviceVisits > 0 ? 100 - mobilePercent : 0;
+  const desktopPercent = totalDeviceVisits > 0 ? 100 - mobilePercent : 0;
 
-  // 3. أكثر صفحات المستخدمين زيارة (بدون صفحات الأدمن)
+  // 4. أكثر صفحات المستخدمين زيارة (بدون صفحات الأدمن)
   const topPages = await sql`
     SELECT
       CASE
@@ -171,7 +196,7 @@ export default async function StatsPage() {
     LIMIT 10
   `;
 
-  // 4. إحصائيات نقرات البوتات
+  // 5. إحصائيات نقرات البوتات
   const botClicks = await sql`
     SELECT b.name, COUNT(bc.id) as clicks
     FROM bots b
@@ -181,7 +206,7 @@ export default async function StatsPage() {
     LIMIT 10
   `;
 
-  // 5. إحصائيات نقرات التحليل (يوم بيوم)
+  // 6. إحصائيات نقرات التحليل (يوم بيوم)
   const { rows: analysisClicks, groupedByDay } = await getDailyAnalysisClicks();
 
   const groupedAnalysis = analysisClicks.reduce<
@@ -202,11 +227,11 @@ export default async function StatsPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-2xl md:text-3xl font-bold text-white mb-2">الإحصائيات</h1>
-        <p className="text-gray-400">نظرة على أداء الموقع.</p>
+        <p className="text-gray-400">نظرة على أداء الموقع والتطبيق.</p>
       </div>
 
       {/* إحصائيات الزوار */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-card border border-border rounded-xl p-6">
           <div className="flex items-center justify-between mb-2">
             <p className="text-sm text-gray-400">إجمالي الزيارات</p>
@@ -230,11 +255,21 @@ export default async function StatsPage() {
           </div>
           <p className="text-3xl font-bold text-white">{uniqueVisitors[0]?.count ?? 0}</p>
         </div>
+
+        <div className="bg-card border border-amber-400/40 rounded-xl p-6">
+          <div className="flex items-center justify-between mb-2">
+            <p className="text-sm text-amber-300">مستخدمو التطبيق</p>
+            <Download className="text-amber-400" size={20} />
+          </div>
+          <p className="text-3xl font-bold text-white">{appStats.uniqueAppUsers}</p>
+          <p className="text-xs text-gray-400 mt-1">
+            {appStats.appVisits} فتح للتطبيق ({appPercent}%)
+          </p>
+        </div>
       </div>
 
       {/* الأجهزة المستخدمة + أكثر الصفحات زيارة */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* الأجهزة */}
         <div className="bg-card border border-border rounded-xl p-6">
           <div className="flex items-center gap-2 mb-4">
             <Smartphone className="text-primary" size={20} />
@@ -284,7 +319,6 @@ export default async function StatsPage() {
           )}
         </div>
 
-        {/* أكثر الصفحات زيارة */}
         <div className="bg-card border border-border rounded-xl p-6">
           <div className="flex items-center gap-2 mb-4">
             <FileText className="text-primary" size={20} />
@@ -363,9 +397,7 @@ export default async function StatsPage() {
               >
                 <div className="flex items-center justify-between border-b border-border/50 pb-2">
                   <h3 className="text-sm md:text-base font-bold text-white">
-                    {groupedByDay
-                      ? formatDayLabel(group.dateKey)
-                      : "كل الفترات"}
+                    {groupedByDay ? formatDayLabel(group.dateKey) : "كل الفترات"}
                   </h3>
                   <span className="text-xs font-semibold text-primary bg-primary/10 px-2.5 py-1 rounded-full">
                     إجمالي اليوم: {group.totalClicks} تحليل
