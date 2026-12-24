@@ -1,17 +1,14 @@
 import Link from "next/link";
 import { Wrench } from "lucide-react";
-import { getAdminSession, getJackpotSettings } from "@/lib/jackpot";
+import { getJackpotSettings } from "@/lib/jackpot";
 import JackpotClient from "./JackpotClient";
 
 export const instant = false;
 
 export default async function JackpotPage() {
-  const [settings, isAdmin] = await Promise.all([
-    getJackpotSettings(),
-    getAdminSession(),
-  ]);
+  const settings = await getJackpotSettings();
 
-  if (!settings.is_visible && !isAdmin) {
+  if (!settings.is_visible) {
     return (
       <main
         className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 text-center"
@@ -38,5 +35,5 @@ export default async function JackpotPage() {
     );
   }
 
-  return <JackpotClient isHiddenPreview={!settings.is_visible && isAdmin} />;
+  return <JackpotClient isHiddenPreview={false} />;
 }
