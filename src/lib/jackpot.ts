@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { decrypt } from "@/lib/auth";
+import { getChallengeSession } from "@/lib/challenge-auth";
 import { sql } from "@/lib/db";
 
 export const ADMIN_TELEGRAM_ID = process.env.TELEGRAM_ADMIN_CHAT_ID || "7597432185";
@@ -68,15 +69,12 @@ export async function getAdminSession(): Promise<boolean> {
 }
 
 export async function getTelegramUserSession(): Promise<TelegramSessionUser | null> {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("challenge_session")?.value;
-  if (!token) return null;
-  const payload = await decrypt(token);
-  if (!payload || !payload.telegram_id) return null;
+  const session = await getChallengeSession();
+  if (!session) return null;
   return {
-    telegram_id: String(payload.telegram_id),
-    first_name: String(payload.first_name || "مستخدم"),
-    username: payload.username ? String(payload.username) : null,
+    telegram_id: session.telegramId,
+    first_name: session.firstName,
+    username: session.username,
   };
 }
 
