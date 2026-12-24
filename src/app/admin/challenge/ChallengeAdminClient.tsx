@@ -9,6 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   FlaskConical,
+  PenLine,
   PlusCircle,
   RefreshCw,
   Search,
@@ -84,6 +85,15 @@ export default function ChallengeAdminClient() {
   const [sharingId, setSharingId] = useState<number | null>(null);
   const [addingExtId, setAddingExtId] = useState<string | null>(null);
   const [addingTest, setAddingTest] = useState(false);
+
+  // حقول إضافة مباراة يدوية
+  const [manualHome, setManualHome] = useState("");
+  const [manualAway, setManualAway] = useState("");
+  const [manualHomeLogo, setManualHomeLogo] = useState("");
+  const [manualAwayLogo, setManualAwayLogo] = useState("");
+  const [manualCompetition, setManualCompetition] = useState("");
+  const [manualTime, setManualTime] = useState("");
+  const [addingManual, setAddingManual] = useState(false);
 
   const [expandedMatchId, setExpandedMatchId] = useState<number | null>(null);
   const [matchPredictions, setMatchPredictions] = useState<Record<number, MatchPrediction[]>>({});
@@ -186,6 +196,59 @@ export default function ChallengeAdminClient() {
       setMessage({ type: "error", text: "حدث خطأ أثناء إضافة المباراة" });
     } finally {
       setAddingExtId(null);
+    }
+  };
+
+  const handleAddManualMatch = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setMessage(null);
+
+    if (!manualHome.trim() || !manualAway.trim() || !manualTime) {
+      setMessage({ type: "error", text: "يرجى إدخال اسمي الفريقين وتاريخ ووقت المباراة" });
+      return;
+    }
+
+    const parsedTime = new Date(manualTime);
+    if (Number.isNaN(parsedTime.getTime())) {
+      setMessage({ type: "error", text: "تاريخ ووقت المباراة غير صالح" });
+      return;
+    }
+
+    setAddingManual(true);
+    try {
+      const res = await fetch("/api/challenge/admin/matches", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          external_match_id: `manual-${Date.now()}`,
+          home_team: manualHome.trim(),
+          away_team: manualAway.trim(),
+          home_logo: manualHomeLogo.trim() || null,
+          away_logo: manualAwayLogo.trim() || null,
+          competition: manualCompetition.trim() || null,
+          match_time: parsedTime.toISOString(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMessage({ type: "error", text: data.error || "فشل إضافة المباراة اليدوية" });
+      } else {
+        setMessage({
+          type: "success",
+          text: `تمت إضافة مباراة ${manualHome.trim()} ضد ${manualAway.trim()} بنجاح!`,
+        });
+        setManualHome("");
+        setManualAway("");
+        setManualHomeLogo("");
+        setManualAwayLogo("");
+        setManualCompetition("");
+        setManualTime("");
+        await fetchChallengeData();
+      }
+    } catch {
+      setMessage({ type: "error", text: "حدث خطأ أثناء إضافة المباراة اليدوية" });
+    } finally {
+      setAddingManual(false);
     }
   };
 
@@ -404,7 +467,7 @@ export default function ChallengeAdminClient() {
         {loadingData ? (
           <p className="text-gray-400 text-sm">جاري التحميل...</p>
         ) : challengeMatches.length === 0 ? (
-          <p className="text-gray-400 text-sm">لم يتم اعتماد أي مباراة في هذه الدورة بعد. اختر مباراة من القائمة بالأسفل أو أضف مباراة تجريبية.</p>
+          <p className="text-gray-400 text-sm">لم يتم اعتماد أي مباراة في هذه الدورة بعد. اختر مباراة من القائمة بالأسفل أو أضف مباراة يدوياً.</p>
         ) : (
           <div className="space-y-4">
             {challengeMatches.map((m) => {
@@ -429,8 +492,22 @@ export default function ChallengeAdminClient() {
                         </span>
                       </div>
                       <div className="text-base md:text-lg font-bold text-white flex flex-wrap items-center gap-2">
+                        {m.home_logo && (
+                          <img
+                            src={m.home_logo}
+                            alt={m.home_team}
+                            className="w-6 h-6 rounded-full object-contain bg-white/5"
+                          />
+                        )}
                         <span>{m.home_team}</span>
                         <span className="text-gray-500 text-sm">VS</span>
+                        {m.away_logo && (
+                          <img
+                            src={m.away_logo}
+                            alt={m.away_team}
+                            className="w-6 h-6 rounded-full object-contain bg-white/5"
+                          />
+                        )}
                         <span>{m.away_team}</span>
                         {m.status === "finished" && (
                           <span className="text-xs bg-green-500/15 text-green-400 border border-green-500/30 px-2 py-0.5 rounded-full inline-flex items-center gap-1">
@@ -576,7 +653,115 @@ export default function ChallengeAdminClient() {
         )}
       </div>
 
-      {/* Section 2: اختيار مباراة من SportScore */}
+      {/* Section 2: إضافة مباراة يدوية */}
+      <form
+        onSubmit={handleAddManualMatch}
+        className="bg-card border border-border rounded-2xl p-6 mb-8 space-y-5"
+      >
+        <div className="flex items-center gap-2">
+          <PenLine className="text-primary" size={20} />
+          <h2 className="text-xl font-bold text-white">إضافة مباراة يدوياً</h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* الفريق الأول */}
+          <div className="space-y-3 bg-background/50 border border-border rounded-xl p-4">
+            <label className="block text-sm font-bold text-white">الفريق الأول</label>
+            <input
+              type="text"
+              value={manualHome}
+              onChange={(e) => setManualHome(e.target.value)}
+              placeholder="مثال: الأهلي"
+              required
+              className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+            <input
+              type="url"
+              value={manualHomeLogo}
+              onChange={(e) => setManualHomeLogo(e.target.value)}
+              placeholder="رابط صورة شعار الفريق الأول (اختياري)"
+              dir="ltr"
+              className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+            {manualHomeLogo.trim() && (
+              <div className="flex items-center gap-2 pt-1">
+                <img
+                  src={manualHomeLogo.trim()}
+                  alt="معاينة الفريق الأول"
+                  className="w-10 h-10 rounded-full object-contain bg-white/5 border border-border"
+                />
+                <span className="text-xs text-gray-400">معاينة شعار الفريق الأول</span>
+              </div>
+            )}
+          </div>
+
+          {/* الفريق الثاني */}
+          <div className="space-y-3 bg-background/50 border border-border rounded-xl p-4">
+            <label className="block text-sm font-bold text-white">الفريق الثاني</label>
+            <input
+              type="text"
+              value={manualAway}
+              onChange={(e) => setManualAway(e.target.value)}
+              placeholder="مثال: الزمالك"
+              required
+              className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+            <input
+              type="url"
+              value={manualAwayLogo}
+              onChange={(e) => setManualAwayLogo(e.target.value)}
+              placeholder="رابط صورة شعار الفريق الثاني (اختياري)"
+              dir="ltr"
+              className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+            {manualAwayLogo.trim() && (
+              <div className="flex items-center gap-2 pt-1">
+                <img
+                  src={manualAwayLogo.trim()}
+                  alt="معاينة الفريق الثاني"
+                  className="w-10 h-10 rounded-full object-contain bg-white/5 border border-border"
+                />
+                <span className="text-xs text-gray-400">معاينة شعار الفريق الثاني</span>
+              </div>
+            )}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs text-gray-400 mb-1.5">اسم البطولة / الدوري (اختياري)</label>
+            <input
+              type="text"
+              value={manualCompetition}
+              onChange={(e) => setManualCompetition(e.target.value)}
+              placeholder="مثال: الدوري المصري / كأس العرب"
+              className="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs text-gray-400 mb-1.5">تاريخ ووقت بداية المباراة</label>
+            <input
+              type="datetime-local"
+              value={manualTime}
+              onChange={(e) => setManualTime(e.target.value)}
+              required
+              className="w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-primary outline-none"
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={addingManual}
+          className="bg-primary hover:bg-primary/90 text-white font-bold px-6 py-2.5 rounded-xl text-sm inline-flex items-center gap-2 transition-colors disabled:opacity-50 cursor-pointer"
+        >
+          <PlusCircle size={18} />
+          {addingManual ? "جاري الإضافة..." : "اعتماد المباراة اليدوية"}
+        </button>
+      </form>
+
+      {/* Section 3: اختيار مباراة من SportScore */}
       <div className="bg-card border border-border rounded-2xl p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
           <h2 className="text-xl font-bold text-white">اختيار مباراة من جدول المباريات</h2>
