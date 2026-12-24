@@ -11,6 +11,7 @@ import {
   Users,
   Image as ImageIcon,
   Gift,
+  Coins,
 } from "lucide-react";
 import Link from "next/link";
 import LogoutButton from "@/components/admin/LogoutButton";
@@ -76,6 +77,14 @@ export default async function AdminDashboard() {
 
       {/* أزرار الإدارة */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Link href="/admin/jackpot" className="bg-card border border-border p-6 rounded-xl hover:border-amber-400 transition-colors flex items-center justify-between group">
+          <div>
+            <h3 className="text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">جاكبوت التوقعات</h3>
+            <p className="text-gray-400 text-sm">أكواد التحويل، الإيداعات، وتشغيل أو إيقاف الصفحة</p>
+          </div>
+          <Coins size={32} className="text-gray-500 group-hover:text-amber-300 transition-colors" />
+        </Link>
+
         <Link href="/admin/wheel" className="bg-card border border-border p-6 rounded-xl hover:border-amber-400 transition-colors flex items-center justify-between group">
           <div>
             <h3 className="text-xl font-bold text-white mb-1 group-hover:text-amber-300 transition-colors">عجلة الجوائز</h3>
