@@ -43,7 +43,7 @@ export default function JackpotDepositModal({
       .catch(() => {});
   }, []);
 
-  if (!status || (!status.isVisible && !status.isAdmin)) {
+  if (!status || !status.isVisible) {
     return null;
   }
 
