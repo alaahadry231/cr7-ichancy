@@ -5,6 +5,10 @@ import { sql } from "@/lib/db";
 
 export const ADMIN_TELEGRAM_ID = process.env.TELEGRAM_ADMIN_CHAT_ID || "7597432185";
 
+function getBotToken(): string | undefined {
+  return process.env.TELEGRAM_CHANNEL_BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN;
+}
+
 export type PaymentMethod = "sham_cash" | "syriatel_cash";
 export type DepositStatus = "pending" | "approved" | "rejected";
 
@@ -157,9 +161,9 @@ export async function sendTelegramDepositNotification(deposit: {
   amount: number;
   transaction_ref: string;
 }): Promise<number | null> {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const token = getBotToken();
   if (!token) {
-    console.error("TELEGRAM_BOT_TOKEN is missing in environment variables");
+    console.error("Telegram bot token is missing in environment variables");
     return null;
   }
 
@@ -204,7 +208,7 @@ export async function sendTelegramDepositNotification(deposit: {
 }
 
 export async function answerTelegramCallback(callbackQueryId: string, text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const token = getBotToken();
   if (!token) return;
   await fetch(`https://api.telegram.org/bot${token}/answerCallbackQuery`, {
     method: "POST",
@@ -218,7 +222,7 @@ export async function answerTelegramCallback(callbackQueryId: string, text: stri
 }
 
 export async function editTelegramMessageText(messageId: number, text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const token = getBotToken();
   if (!token) return;
   const htmlText = text
     .replace(/\*([^*]+)\*/g, "<b>$1</b>")
