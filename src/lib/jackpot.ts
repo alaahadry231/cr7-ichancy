@@ -43,6 +43,13 @@ export interface JackpotDepositRow {
   reviewed_at: string | null;
 }
 
+function escapeHtml(text: string): string {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function parseCodes(raw: unknown): string[] {
   if (Array.isArray(raw)) {
     return raw.map((x) => String(x).trim()).filter(Boolean).slice(0, 2);
@@ -151,19 +158,22 @@ export async function sendTelegramDepositNotification(deposit: {
   transaction_ref: string;
 }): Promise<number | null> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  if (!token) return null;
+  if (!token) {
+    console.error("TELEGRAM_BOT_TOKEN is missing in environment variables");
+    return null;
+  }
 
   const methodLabel = formatPaymentMethodAr(deposit.payment_method);
-  const usernameLine = deposit.username ? `@${deposit.username}` : "بدون يوزر";
+  const usernameLine = deposit.username ? `@${escapeHtml(deposit.username)}` : "بدون يوزر";
   const text = [
-    "💰 *طلب إيداع جديد في جاكبوت التوقعات*",
+    "💰 <b>طلب إيداع جديد في جاكبوت التوقعات</b>",
     "",
-    `🆔 رقم الطلب: \`#${deposit.id}\``,
-    `👤 المستخدم: *${deposit.user_name.replace(/[*_`[\]]/g, "")}* (${usernameLine})`,
-    `🔢 Telegram ID: \`${deposit.telegram_id}\``,
-    `💳 طريقة الدفع: *${methodLabel}*`,
-    `💵 المبلغ: *${formatSyp(deposit.amount)} ل.س قديمة*`,
-    `🧾 رقم العملية: \`${deposit.transaction_ref}\``,
+    `🆔 رقم الطلب: <code>#${deposit.id}</code>`,
+    `👤 المستخدم: <b>${escapeHtml(deposit.user_name)}</b> (${usernameLine})`,
+    `🔢 Telegram ID: <code>${escapeHtml(deposit.telegram_id)}</code>`,
+    `💳 طريقة الدفع: <b>${methodLabel}</b>`,
+    `💵 المبلغ: <b>${formatSyp(deposit.amount)} ل.س قديمة</b>`,
+    `🧾 رقم العملية: <code>${escapeHtml(deposit.transaction_ref)}</code>`,
   ].join("\n");
 
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
@@ -172,7 +182,7 @@ export async function sendTelegramDepositNotification(deposit: {
     body: JSON.stringify({
       chat_id: ADMIN_TELEGRAM_ID,
       text,
-      parse_mode: "Markdown",
+      parse_mode: "HTML",
       reply_markup: {
         inline_keyboard: [
           [
@@ -184,7 +194,11 @@ export async function sendTelegramDepositNotification(deposit: {
     }),
   });
 
-  if (!res.ok) return null;
+  if (!res.ok) {
+    const errText = await res.text();
+    console.error("Telegram sendMessage failed:", res.status, errText);
+    return null;
+  }
   const data = await res.json();
   return data?.result?.message_id ?? null;
 }
@@ -206,14 +220,20 @@ export async function answerTelegramCallback(callbackQueryId: string, text: stri
 export async function editTelegramMessageText(messageId: number, text: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) return;
-  await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
+  const htmlText = text
+    .replace(/\*([^*]+)\*/g, "<b>$1</b>")
+    .replace(/`([^`]+)`/g, "<code>$1</code>");
+  const res = await fetch(`https://api.telegram.org/bot${token}/editMessageText`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: ADMIN_TELEGRAM_ID,
       message_id: messageId,
-      text,
-      parse_mode: "Markdown",
+      text: htmlText,
+      parse_mode: "HTML",
     }),
   });
+  if (!res.ok) {
+    console.error("Telegram editMessageText failed:", res.status, await res.text());
+  }
 }
