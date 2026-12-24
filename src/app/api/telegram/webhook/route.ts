@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { ImageResponse } from "next/og";
+import React from "react";
 import { put } from "@vercel/blob";
 import sharp from "sharp";
 import { sql } from "@/lib/db";
@@ -11,76 +13,6 @@ import {
   getJackpotTotal,
   PaymentMethod,
 } from "@/lib/jackpot";
-
-function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
-
-function buildJackpotSvg(total: number, first: string, second: string, third: string): Buffer {
-  const prize1 = Math.round(total * 0.5);
-  const prize2 = Math.round(total * 0.3);
-  const prize3 = total - prize1 - prize2;
-
-  const totalText = `TOTAL: ${formatSyp(total)} SYP`;
-  const svg = `
-<svg width="1344" height="756" viewBox="0 0 1344 756" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#000000" flood-opacity="0.85"/>
-    </filter>
-  </defs>
-
-  <!-- الشارة العلوية للمبلغ الإجمالي -->
-  <text x="671" y="295" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="27" font-weight="bold" fill="#FCE59B" letter-spacing="0.5" filter="url(#shadow)">
-    ${escapeXml(totalText)}
-  </text>
-
-  <!-- المركز الأول (الوسط - ذهبي 50%) -->
-  <text x="671" y="640" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="26" font-weight="bold" fill="#FFFDF7" filter="url(#shadow)">
-    ${escapeXml(`#1 ${first}`)}
-  </text>
-  <text x="671" y="675" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="23" font-weight="bold" fill="#F8D27C" filter="url(#shadow)">
-    ${escapeXml(`${formatSyp(prize1)} SYP`)}
-  </text>
-
-  <!-- المركز الثاني (اليسار - فضي 30%) -->
-  <text x="493" y="656" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="21" font-weight="bold" fill="#F5F7FA" filter="url(#shadow)">
-    ${escapeXml(`#2 ${second}`)}
-  </text>
-  <text x="493" y="684" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="19" font-weight="bold" fill="#E9D49C" filter="url(#shadow)">
-    ${escapeXml(`${formatSyp(prize2)} SYP`)}
-  </text>
-
-  <!-- المركز الثالث (اليمين - برونزي 20%) -->
-  <text x="852" y="658" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="21" font-weight="bold" fill="#F5F7FA" filter="url(#shadow)">
-    ${escapeXml(`#3 ${third}`)}
-  </text>
-  <text x="852" y="685" text-anchor="middle" dominant-baseline="central"
-    font-family="DejaVu Sans, Liberation Sans, Arial, sans-serif"
-    font-size="19" font-weight="bold" fill="#E9C98E" filter="url(#shadow)">
-    ${escapeXml(`${formatSyp(prize3)} SYP`)}
-  </text>
-</svg>`.trim();
-
-  return Buffer.from(svg);
-}
 
 function parseJackpotCommand(text: string): {
   total: number;
@@ -105,6 +37,183 @@ function parseJackpotCommand(text: string): {
     second: parts[2],
     third: parts[3],
   };
+}
+
+async function renderJackpotOverlay(
+  total: number,
+  first: string,
+  second: string,
+  third: string
+): Promise<Buffer> {
+  const prize1 = Math.round(total * 0.5);
+  const prize2 = Math.round(total * 0.3);
+  const prize3 = total - prize1 - prize2;
+
+  const h = React.createElement;
+
+  const overlay = h(
+    "div",
+    {
+      style: {
+        width: "1344px",
+        height: "756px",
+        display: "flex",
+        position: "relative",
+        backgroundColor: "transparent",
+      },
+    },
+    // الشارة العلوية للمبلغ الإجمالي
+    h(
+      "div",
+      {
+        style: {
+          position: "absolute",
+          left: "496px",
+          top: "272px",
+          width: "350px",
+          height: "46px",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          color: "#FCE59B",
+          fontSize: "26px",
+          fontWeight: 700,
+          textShadow: "0 2px 6px rgba(0,0,0,0.9)",
+        },
+      },
+      `TOTAL: ${formatSyp(total)} SYP`
+    ),
+    // المركز الأول (الوسط - ذهبي 50%)
+    h(
+      "div",
+      {
+        style: {
+          position: "absolute",
+          left: "576px",
+          top: "620px",
+          width: "190px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "4px",
+        },
+      },
+      h(
+        "div",
+        {
+          style: {
+            color: "#FFFDF7",
+            fontSize: "25px",
+            fontWeight: 700,
+            textShadow: "0 2px 6px rgba(0,0,0,0.95)",
+          },
+        },
+        `#1 ${first}`
+      ),
+      h(
+        "div",
+        {
+          style: {
+            color: "#F8D27C",
+            fontSize: "21px",
+            fontWeight: 700,
+            textShadow: "0 2px 6px rgba(0,0,0,0.95)",
+          },
+        },
+        `${formatSyp(prize1)} SYP`
+      )
+    ),
+    // المركز الثاني (اليسار - فضي 30%)
+    h(
+      "div",
+      {
+        style: {
+          position: "absolute",
+          left: "408px",
+          top: "638px",
+          width: "170px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "3px",
+        },
+      },
+      h(
+        "div",
+        {
+          style: {
+            color: "#F5F7FA",
+            fontSize: "20px",
+            fontWeight: 700,
+            textShadow: "0 2px 5px rgba(0,0,0,0.95)",
+          },
+        },
+        `#2 ${second}`
+      ),
+      h(
+        "div",
+        {
+          style: {
+            color: "#E9D49C",
+            fontSize: "18px",
+            fontWeight: 700,
+            textShadow: "0 2px 5px rgba(0,0,0,0.95)",
+          },
+        },
+        `${formatSyp(prize2)} SYP`
+      )
+    ),
+    // المركز الثالث (اليمين - برونزي 20%)
+    h(
+      "div",
+      {
+        style: {
+          position: "absolute",
+          left: "767px",
+          top: "640px",
+          width: "170px",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "3px",
+        },
+      },
+      h(
+        "div",
+        {
+          style: {
+            color: "#F5F7FA",
+            fontSize: "20px",
+            fontWeight: 700,
+            textShadow: "0 2px 5px rgba(0,0,0,0.95)",
+          },
+        },
+        `#3 ${third}`
+      ),
+      h(
+        "div",
+        {
+          style: {
+            color: "#E9C98E",
+            fontSize: "18px",
+            fontWeight: 700,
+            textShadow: "0 2px 5px rgba(0,0,0,0.95)",
+          },
+        },
+        `${formatSyp(prize3)} SYP`
+      )
+    )
+  );
+
+  const imgResponse = new ImageResponse(overlay, {
+    width: 1344,
+    height: 756,
+  });
+
+  return Buffer.from(await imgResponse.arrayBuffer());
 }
 
 export async function POST(req: NextRequest) {
@@ -295,7 +404,7 @@ export async function POST(req: NextRequest) {
       }
 
       const templateBuffer = Buffer.from(await tplRes.arrayBuffer());
-      const svgOverlay = buildJackpotSvg(
+      const overlayPng = await renderJackpotOverlay(
         parsed.total,
         parsed.first,
         parsed.second,
@@ -304,7 +413,7 @@ export async function POST(req: NextRequest) {
 
       const finalImage = await sharp(templateBuffer)
         .resize(1344, 756)
-        .composite([{ input: svgOverlay, top: 0, left: 0 }])
+        .composite([{ input: overlayPng, top: 0, left: 0 }])
         .jpeg({ quality: 92 })
         .toBuffer();
 
