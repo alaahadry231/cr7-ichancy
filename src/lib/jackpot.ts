@@ -112,9 +112,11 @@ export async function getJackpotSettings(): Promise<JackpotSettings> {
 
 export async function getJackpotTotal(): Promise<number> {
   const rows = await sql`
-    SELECT COALESCE(SUM(amount), 0) AS total
-    FROM jackpot_deposits
-    WHERE status = 'approved'
+    SELECT COALESCE(SUM(d.amount), 0) AS total
+    FROM jackpot_deposits d
+    LEFT JOIN jackpot_settings s ON s.id = 1
+    WHERE d.status = 'approved'
+      AND (s.fund_reset_at IS NULL OR d.reviewed_at > s.fund_reset_at)
   `;
   return Number(rows[0]?.total || 0);
 }
@@ -130,6 +132,9 @@ export async function getJackpotLeaderboard(): Promise<JackpotLeaderboardRow[]> 
       COUNT(p.id)::int AS predictions_count
     FROM challenge_users u
     INNER JOIN challenge_predictions p ON p.user_id = u.id
+    INNER JOIN challenge_matches m ON m.id = p.match_id
+    INNER JOIN challenge_periods cp ON cp.id = m.period_id
+    WHERE cp.is_active = TRUE
     GROUP BY u.id, u.telegram_id, u.first_name, u.username
     HAVING COALESCE(SUM(p.points_earned), 0) > 0
     ORDER BY total_points DESC, exact_hits DESC, predictions_count ASC

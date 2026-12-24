@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Eye, EyeOff, Save, XCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, Eye, EyeOff, RotateCcw, Save, XCircle } from "lucide-react";
 
 interface Deposit {
   id: number;
@@ -23,6 +23,7 @@ export default function JackpotAdminClient() {
   const [totalAmount, setTotalAmount] = useState(0);
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [saving, setSaving] = useState(false);
+  const [resetting, setResetting] = useState(false);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
@@ -77,6 +78,28 @@ export default function JackpotAdminClient() {
     }
   };
 
+  const handleResetFund = async () => {
+    const confirmed = window.confirm(
+      "هل أنت متأكد من تصفير صندوق الجاكبوت إلى 0 بعد تسليم المبلغ؟ (سيبقى سجل الإيداعات القديم محفوظاً)"
+    );
+    if (!confirmed) return;
+
+    setResetting(true);
+    setMessage(null);
+    try {
+      const res = await fetch("/api/jackpot/admin/reset", { method: "POST" });
+      const data = await res.json();
+      if (res.ok) {
+        setTotalAmount(0);
+        setMessage({ type: "success", text: "تم تصفير صندوق الجاكبوت إلى 0 بنجاح!" });
+      } else {
+        setMessage({ type: "error", text: data.error || "تعذر تصفير الصندوق" });
+      }
+    } finally {
+      setResetting(false);
+    }
+  };
+
   const handleDepositAction = async (id: number, action: "approve" | "reject") => {
     setMessage(null);
     const res = await fetch(`/api/jackpot/admin/deposits/${id}`, {
@@ -109,11 +132,22 @@ export default function JackpotAdminClient() {
           </Link>
           <h1 className="text-2xl font-black text-amber-400">إدارة جاكبوت التوقعات</h1>
         </div>
-        <div className="rounded-2xl border border-amber-400/40 bg-[#22090d] px-4 py-2 text-center">
-          <p className="text-[11px] text-neutral-400">الصندوق الحالي</p>
-          <p className="font-mono text-lg font-black text-amber-400">
-            {new Intl.NumberFormat("en-US").format(totalAmount)} ل.س
-          </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="rounded-2xl border border-amber-400/40 bg-[#22090d] px-4 py-2 text-center">
+            <p className="text-[11px] text-neutral-400">الصندوق الحالي</p>
+            <p className="font-mono text-lg font-black text-amber-400">
+              {new Intl.NumberFormat("en-US").format(totalAmount)} ل.س
+            </p>
+          </div>
+          <button
+            type="button"
+            disabled={resetting}
+            onClick={handleResetFund}
+            className="inline-flex items-center gap-1.5 rounded-xl border border-red-500/50 bg-red-600/20 px-4 py-3 text-xs font-bold text-red-200 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
+          >
+            <RotateCcw className="h-4 w-4" />
+            {resetting ? "جاري التصفير..." : "تصفير الصندوق"}
+          </button>
         </div>
       </div>
 
@@ -132,9 +166,9 @@ export default function JackpotAdminClient() {
       <section className="mb-8 rounded-3xl border border-[#4a1b22] bg-[#22090d] p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-lg font-bold">ظهور الصفحة وزر الإيداع للمستخدمين</h2>
+            <h2 className="text-lg font-bold">حالة صفحة الجاكبوت وزر الإيداع</h2>
             <p className="text-xs text-neutral-400">
-              خليها مخفية لحتى تتأكد إنو كل شي تمام وتضيف الأكواد.
+              لما تكون مطفية، بتظهر للمستخدمين شاشة "قيد التجهيز" وبيختفي زر الإيداع.
             </p>
           </div>
           <button
@@ -148,7 +182,7 @@ export default function JackpotAdminClient() {
             }`}
           >
             {isVisible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
-            {isVisible ? "ظاهرة للمستخدمين" : "مخفية عن المستخدمين"}
+            {isVisible ? "مفعّلة للمستخدمين" : "وضع الصيانة (متوقفة)"}
           </button>
         </div>
 
