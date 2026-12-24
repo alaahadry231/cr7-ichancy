@@ -2,7 +2,16 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Eye, EyeOff, RotateCcw, Save, XCircle } from "lucide-react";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  RotateCcw,
+  Save,
+  Trash2,
+  XCircle,
+} from "lucide-react";
 
 interface Deposit {
   id: number;
@@ -24,6 +33,7 @@ export default function JackpotAdminClient() {
   const [deposits, setDeposits] = useState<Deposit[]>([]);
   const [saving, setSaving] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(
     null
@@ -116,6 +126,29 @@ export default function JackpotAdminClient() {
       await loadAdminData();
     } else {
       setMessage({ type: "error", text: data.error || "تعذر تحديث الطلب" });
+    }
+  };
+
+  const handleDeleteDeposit = async (id: number) => {
+    const confirmed = window.confirm(`هل أنت متأكد من حذف عملية الإيداع #${id} نهائياً؟`);
+    if (!confirmed) return;
+
+    setDeletingId(id);
+    setMessage(null);
+    try {
+      const res = await fetch(`/api/jackpot/admin/deposits/${id}`, {
+        method: "DELETE",
+      });
+      const data = await res.json();
+      if (res.ok) {
+        setDeposits((prev) => prev.filter((d) => d.id !== id));
+        setTotalAmount(Number(data.totalAmount || 0));
+        setMessage({ type: "success", text: `تم حذف العملية #${id} بنجاح` });
+      } else {
+        setMessage({ type: "error", text: data.error || "تعذر حذف العملية" });
+      }
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -262,36 +295,49 @@ export default function JackpotAdminClient() {
                   </p>
                 </div>
 
-                {d.status === "pending" ? (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => handleDepositAction(d.id, "approve")}
-                      className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+                <div className="flex items-center gap-2">
+                  {d.status === "pending" ? (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => handleDepositAction(d.id, "approve")}
+                        className="inline-flex items-center gap-1 rounded-xl bg-emerald-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-emerald-500"
+                      >
+                        <CheckCircle2 className="h-3.5 w-3.5" />
+                        موافقة
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleDepositAction(d.id, "reject")}
+                        className="inline-flex items-center gap-1 rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-500"
+                      >
+                        <XCircle className="h-3.5 w-3.5" />
+                        رفض
+                      </button>
+                    </>
+                  ) : (
+                    <span
+                      className={`rounded-full px-3 py-1 text-xs font-bold ${
+                        d.status === "approved"
+                          ? "bg-emerald-500/20 text-emerald-300"
+                          : "bg-red-500/20 text-red-300"
+                      }`}
                     >
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      موافقة
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleDepositAction(d.id, "reject")}
-                      className="inline-flex items-center gap-1 rounded-xl bg-red-600 px-3 py-1.5 text-xs font-bold text-white hover:bg-red-500"
-                    >
-                      <XCircle className="h-3.5 w-3.5" />
-                      رفض
-                    </button>
-                  </div>
-                ) : (
-                  <span
-                    className={`rounded-full px-3 py-1 text-xs font-bold ${
-                      d.status === "approved"
-                        ? "bg-emerald-500/20 text-emerald-300"
-                        : "bg-red-500/20 text-red-300"
-                    }`}
+                      {d.status === "approved" ? "معتمد" : "مرفوض"}
+                    </span>
+                  )}
+
+                  <button
+                    type="button"
+                    disabled={deletingId === d.id}
+                    onClick={() => handleDeleteDeposit(d.id)}
+                    className="inline-flex items-center gap-1 rounded-xl border border-red-500/40 bg-red-500/10 px-2.5 py-1.5 text-xs font-bold text-red-300 transition hover:bg-red-600 hover:text-white disabled:opacity-50"
+                    title="حذف العملية"
                   >
-                    {d.status === "approved" ? "معتمد" : "مرفوض"}
-                  </span>
-                )}
+                    <Trash2 className="h-3.5 w-3.5" />
+                    حذف
+                  </button>
+                </div>
               </div>
             ))}
           </div>

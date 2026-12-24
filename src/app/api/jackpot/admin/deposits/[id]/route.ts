@@ -43,3 +43,37 @@ export async function POST(
     return NextResponse.json({ error: "تعذر تحديث حالة الطلب" }, { status: 500 });
   }
 }
+
+export async function DELETE(
+  _req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  const isAdmin = await getAdminSession();
+  if (!isAdmin) {
+    return NextResponse.json({ error: "غير مصرح" }, { status: 401 });
+  }
+
+  try {
+    const { id } = await context.params;
+    const depositId = Number(id);
+    if (!Number.isFinite(depositId)) {
+      return NextResponse.json({ error: "رقم طلب غير صالح" }, { status: 400 });
+    }
+
+    const deleted = await sql`
+      DELETE FROM jackpot_deposits
+      WHERE id = ${depositId}
+      RETURNING id
+    `;
+
+    if (!deleted.length) {
+      return NextResponse.json({ error: "الطلب غير موجود" }, { status: 404 });
+    }
+
+    const totalAmount = await getJackpotTotal();
+    return NextResponse.json({ success: true, totalAmount });
+  } catch (err) {
+    console.error("DELETE /api/jackpot/admin/deposits/[id] error:", err);
+    return NextResponse.json({ error: "تعذر حذف العملية" }, { status: 500 });
+  }
+}
