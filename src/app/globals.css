@@ -1,28 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  --background: #140507;
-  --foreground: #fdfaf5;
-  --primary: #dc2626;
-  --primary-hover: #b91c1c;
-  --card-bg: #22090d;
-  --card-border: #4a1b22;
+  --background: #0a0a0d;
+  --surface: #111216;
+  --card-bg: #16171e;
+  --card-border: #262730;
+  --foreground: #ffffff;
+  --text-secondary: #b3b3bc;
+  --text-muted: #71717a;
+  --primary: #ff1e38;
+  --primary-hover: #ff3b52;
+  --primary-dark: #a80f24;
+  --neon-glow: rgba(255, 30, 56, 0.35);
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
+  --color-primary-dark: var(--primary-dark);
   --color-card: var(--card-bg);
   --color-border: var(--card-border);
+  --color-silver: var(--text-secondary);
+  --color-muted: var(--text-muted);
   --font-cairo: var(--font-cairo);
   --font-tajawal: var(--font-tajawal);
 }
 
 body {
   background-color: var(--background);
-  background-image: radial-gradient(circle at top center, #2d0b10 0%, #140507 55%, #0d0304 100%);
+  background-image: radial-gradient(
+    circle at top center,
+    rgba(168, 15, 36, 0.22) 0%,
+    #0a0a0d 55%,
+    #070709 100%
+  );
   background-attachment: fixed;
   color: var(--foreground);
   font-family: var(--font-tajawal), sans-serif;
@@ -30,70 +44,25 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-cairo), sans-serif;
   font-weight: bold;
+  color: var(--foreground);
 }
 
-/* تساقط الثلج */
-@keyframes snowfall {
-  0% {
-    transform: translate3d(0, -10px, 0);
-  }
-  100% {
-    transform: translate3d(var(--drift, 20px), 105vh, 0);
-  }
+/* كلاسات مساعدة جاهزة لتوهج النيون الأحمر */
+.neon-glow {
+  box-shadow: 0 0 18px var(--neon-glow);
 }
 
-.snowflake {
-  position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.35) 70%, transparent 100%);
-  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
-  animation-name: snowfall;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
-
-/* طيران عربة بابا نويل من اليمين إلى اليسار */
-@keyframes santaFly {
-  0% {
-    transform: translate3d(110vw, 18px, 0) rotate(-3deg);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.95;
-  }
-  30% {
-    transform: translate3d(60vw, -8px, 0) rotate(2deg);
-  }
-  60% {
-    transform: translate3d(10vw, 12px, 0) rotate(-2deg);
-  }
-  88% {
-    opacity: 0.95;
-  }
-  100% {
-    transform: translate3d(-45vw, -16px, 0) rotate(2deg);
-    opacity: 0;
-  }
-}
-
-.santa-sleigh {
-  position: absolute;
-  top: 0;
-  left: 0;
-  animation: santaFly 18s linear infinite;
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snowflake,
-  .santa-sleigh {
-    display: none;
-  }
+.neon-border {
+  border-color: var(--primary);
+  box-shadow: 0 0 14px var(--neon-glow);
 }
 
 /* تحسين شكل شريط التمرير */
@@ -118,11 +87,18 @@ h1, h2, h3, h4, h5, h6 {
     padding-right: 1rem;
   }
 
-  h1 { font-size: 1.75rem; }
-  h2 { font-size: 1.5rem; }
-  h3 { font-size: 1.25rem; }
+  h1 {
+    font-size: 1.75rem;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
 
-  button, a {
+  button,
+  a {
     -webkit-tap-highlight-color: transparent;
   }
 }
