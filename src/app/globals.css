@@ -44,18 +44,13 @@ body {
   overflow-x: hidden;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-cairo), sans-serif;
   font-weight: bold;
   color: var(--foreground);
 }
 
-/* كلاسات مساعدة جاهزة لتوهج النيون الأحمر */
+/* توهج النيون الأحمر */
 .neon-glow {
   box-shadow: 0 0 18px var(--neon-glow);
 }
@@ -63,6 +58,67 @@ h6 {
 .neon-border {
   border-color: var(--primary);
   box-shadow: 0 0 14px var(--neon-glow);
+}
+
+/* تساقط الثلج */
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -10px, 0);
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 105vh, 0);
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffffff 0%, rgba(255, 255, 255, 0.35) 70%, transparent 100%);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.45);
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+/* طيران عربة بابا نويل من اليمين إلى اليسار */
+@keyframes santaFly {
+  0% {
+    transform: translate3d(110vw, 18px, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  30% {
+    transform: translate3d(60vw, -8px, 0) rotate(2deg);
+  }
+  60% {
+    transform: translate3d(10vw, 12px, 0) rotate(-2deg);
+  }
+  88% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(-45vw, -16px, 0) rotate(2deg);
+    opacity: 0;
+  }
+}
+
+.santa-sleigh {
+  position: absolute;
+  top: 0;
+  left: 0;
+  animation: santaFly 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowflake,
+  .santa-sleigh {
+    display: none;
+  }
 }
 
 /* تحسين شكل شريط التمرير */
@@ -87,18 +143,11 @@ h6 {
     padding-right: 1rem;
   }
 
-  h1 {
-    font-size: 1.75rem;
-  }
-  h2 {
-    font-size: 1.5rem;
-  }
-  h3 {
-    font-size: 1.25rem;
-  }
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
 
-  button,
-  a {
+  button, a {
     -webkit-tap-highlight-color: transparent;
   }
 }
