@@ -98,7 +98,7 @@ export default function JackpotDepositModal({
           setFeedback(null);
           setOpen(true);
         }}
-        className={`inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-600 px-5 py-3 text-sm font-bold text-[#140507] shadow-lg shadow-amber-900/30 transition hover:brightness-110 ${className}`}
+        className={`inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-amber-500 to-yellow-600 px-5 py-3 text-sm font-bold text-[#08121b] shadow-lg shadow-amber-900/30 transition hover:brightness-110 ${className}`}
       >
         <Wallet className="h-4 w-4" />
         {buttonLabel}
@@ -109,11 +109,11 @@ export default function JackpotDepositModal({
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           dir="rtl"
         >
-          <div className="relative w-full max-w-md rounded-3xl border border-[#4a1b22] bg-[#22090d] p-6 text-[#fdfaf5] shadow-2xl">
+          <div className="relative w-full max-w-md rounded-3xl border border-[#1e3b52] bg-[#22090d] p-6 text-[#fdfaf5] shadow-2xl">
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="absolute left-4 top-4 rounded-full border border-[#4a1b22] p-1.5 text-neutral-300 hover:bg-[#3a1218]"
+              className="absolute left-4 top-4 rounded-full border border-[#1e3b52] p-1.5 text-neutral-300 hover:bg-[#3a1218]"
               aria-label="إغلاق"
             >
               <X className="h-4 w-4" />
@@ -141,7 +141,7 @@ export default function JackpotDepositModal({
                     className={`rounded-xl border px-3 py-2.5 text-sm font-bold transition ${
                       method === "sham_cash"
                         ? "border-amber-400 bg-amber-500/20 text-amber-300"
-                        : "border-[#4a1b22] bg-[#140507] text-neutral-300"
+                        : "border-[#1e3b52] bg-[#08121b] text-neutral-300"
                     }`}
                   >
                     شام كاش
@@ -152,14 +152,14 @@ export default function JackpotDepositModal({
                     className={`rounded-xl border px-3 py-2.5 text-sm font-bold transition ${
                       method === "syriatel_cash"
                         ? "border-amber-400 bg-amber-500/20 text-amber-300"
-                        : "border-[#4a1b22] bg-[#140507] text-neutral-300"
+                        : "border-[#1e3b52] bg-[#08121b] text-neutral-300"
                     }`}
                   >
                     سيريتل كاش
                   </button>
                 </div>
 
-                <div className="rounded-2xl border border-[#4a1b22] bg-[#140507] p-3">
+                <div className="rounded-2xl border border-[#1e3b52] bg-[#08121b] p-3">
                   <p className="mb-2 text-xs font-semibold text-neutral-300">
                     أكواد التحويل المتاحة ({method === "sham_cash" ? "شام كاش" : "سيريتل كاش"}):
                   </p>
@@ -170,7 +170,7 @@ export default function JackpotDepositModal({
                       {codes.map((code, idx) => (
                         <div
                           key={`${code}-${idx}`}
-                          className="flex items-center justify-between gap-2 rounded-xl border border-[#4a1b22] bg-[#22090d] px-3 py-2"
+                          className="flex items-center justify-between gap-2 rounded-xl border border-[#1e3b52] bg-[#22090d] px-3 py-2"
                         >
                           <span className="font-mono text-sm text-amber-300" dir="ltr">
                             {code}
@@ -209,7 +209,7 @@ export default function JackpotDepositModal({
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
                     placeholder="مثال: 25000"
-                    className="w-full rounded-xl border border-[#4a1b22] bg-[#140507] px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400"
+                    className="w-full rounded-xl border border-[#1e3b52] bg-[#08121b] px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400"
                   />
                 </div>
 
@@ -223,7 +223,7 @@ export default function JackpotDepositModal({
                     value={transactionRef}
                     onChange={(e) => setTransactionRef(e.target.value)}
                     placeholder="أدخل رقم العملية الذي وصلك"
-                    className="w-full rounded-xl border border-[#4a1b22] bg-[#140507] px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400"
+                    className="w-full rounded-xl border border-[#1e3b52] bg-[#08121b] px-3 py-2.5 text-sm text-white outline-none focus:border-amber-400"
                   />
                 </div>
 

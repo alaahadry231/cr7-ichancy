@@ -196,7 +196,7 @@ export default function JackpotAdminClient() {
         </div>
       )}
 
-      <section className="mb-8 rounded-3xl border border-[#4a1b22] bg-[#22090d] p-6">
+      <section className="mb-8 rounded-3xl border border-[#1e3b52] bg-[#22090d] p-6">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 className="text-lg font-bold">حالة صفحة الجاكبوت وزر الإيداع</h2>
@@ -220,39 +220,39 @@ export default function JackpotAdminClient() {
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2 rounded-2xl border border-[#4a1b22] bg-[#140507] p-4">
+          <div className="space-y-2 rounded-2xl border border-[#1e3b52] bg-[#08121b] p-4">
             <h3 className="text-sm font-bold text-amber-400">أكواد شام كاش (كود أو تنين)</h3>
             <input
               type="text"
               value={shamCodes[0]}
               onChange={(e) => setShamCodes([e.target.value, shamCodes[1]])}
               placeholder="كود شام كاش الأول"
-              className="w-full rounded-xl border border-[#4a1b22] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
+              className="w-full rounded-xl border border-[#1e3b52] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />
             <input
               type="text"
               value={shamCodes[1]}
               onChange={(e) => setShamCodes([shamCodes[0], e.target.value])}
               placeholder="كود شام كاش الثاني (اختياري)"
-              className="w-full rounded-xl border border-[#4a1b22] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
+              className="w-full rounded-xl border border-[#1e3b52] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />
           </div>
 
-          <div className="space-y-2 rounded-2xl border border-[#4a1b22] bg-[#140507] p-4">
+          <div className="space-y-2 rounded-2xl border border-[#1e3b52] bg-[#08121b] p-4">
             <h3 className="text-sm font-bold text-amber-400">أكواد سيريتل كاش (كود أو تنين)</h3>
             <input
               type="text"
               value={syriatelCodes[0]}
               onChange={(e) => setSyriatelCodes([e.target.value, syriatelCodes[1]])}
               placeholder="كود سيريتل كاش الأول"
-              className="w-full rounded-xl border border-[#4a1b22] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
+              className="w-full rounded-xl border border-[#1e3b52] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />
             <input
               type="text"
               value={syriatelCodes[1]}
               onChange={(e) => setSyriatelCodes([syriatelCodes[0], e.target.value])}
               placeholder="كود سيريتل كاش الثاني (اختياري)"
-              className="w-full rounded-xl border border-[#4a1b22] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
+              className="w-full rounded-xl border border-[#1e3b52] bg-[#22090d] px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />
           </div>
         </div>
@@ -268,7 +268,7 @@ export default function JackpotAdminClient() {
         </button>
       </section>
 
-      <section className="rounded-3xl border border-[#4a1b22] bg-[#22090d] p-6">
+      <section className="rounded-3xl border border-[#1e3b52] bg-[#22090d] p-6">
         <h2 className="mb-4 text-lg font-bold">سجل الإيداعات</h2>
         {loading ? (
           <p className="py-6 text-center text-sm text-neutral-400">جاري التحميل...</p>
@@ -279,7 +279,7 @@ export default function JackpotAdminClient() {
             {deposits.map((d) => (
               <div
                 key={d.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#4a1b22] bg-[#140507] p-4"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#1e3b52] bg-[#08121b] p-4"
               >
                 <div className="space-y-0.5 text-xs">
                   <p className="text-sm font-extrabold text-white">

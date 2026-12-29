@@ -51,7 +51,7 @@ export default function JackpotClient({
         </div>
       )}
 
-      <section className="relative overflow-hidden rounded-3xl border border-amber-500/40 bg-gradient-to-b from-[#2d0b10] to-[#140507] p-8 text-center shadow-2xl">
+      <section className="relative overflow-hidden rounded-3xl border border-amber-500/40 bg-gradient-to-b from-[#2d0b10] to-[#08121b] p-8 text-center shadow-2xl">
         <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-500/20 text-amber-400">
           <Trophy className="h-8 w-8" />
         </div>
@@ -62,7 +62,7 @@ export default function JackpotClient({
           إجمالي المبلغ المتجمع حالياً في صندوق الجاكبوت من إيداعات المشاركين المعتمدة
         </p>
 
-        <div className="mx-auto mb-6 max-w-md rounded-2xl border border-amber-400/50 bg-[#140507]/90 px-6 py-5 shadow-inner">
+        <div className="mx-auto mb-6 max-w-md rounded-2xl border border-amber-400/50 bg-[#08121b]/90 px-6 py-5 shadow-inner">
           <p className="mb-1 text-xs font-semibold text-neutral-400">رصيد الصندوق الحالي</p>
           <p className="font-mono text-4xl font-black tracking-wide text-amber-400 sm:text-5xl">
             {loading ? "..." : formatAmount(totalAmount)}
@@ -74,14 +74,14 @@ export default function JackpotClient({
           <JackpotDepositModal buttonLabel="إيداع مبلغ في الصندوق" />
           <Link
             href="/weekly-challenge"
-            className="inline-flex items-center justify-center rounded-2xl border border-[#4a1b22] bg-[#22090d] px-5 py-3 text-sm font-bold text-white transition hover:border-amber-400/50"
+            className="inline-flex items-center justify-center rounded-2xl border border-[#1e3b52] bg-[#22090d] px-5 py-3 text-sm font-bold text-white transition hover:border-amber-400/50"
           >
             الانتقال لتحدي التوقعات
           </Link>
           <button
             type="button"
             onClick={loadData}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#4a1b22] bg-[#22090d] px-4 py-3 text-sm font-bold text-neutral-200 hover:bg-[#331015]"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1e3b52] bg-[#22090d] px-4 py-3 text-sm font-bold text-neutral-200 hover:bg-[#331015]"
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
             تحديث
@@ -89,13 +89,13 @@ export default function JackpotClient({
         </div>
       </section>
 
-      <section className="mt-8 rounded-3xl border border-[#4a1b22] bg-[#22090d] p-6 shadow-xl">
+      <section className="mt-8 rounded-3xl border border-[#1e3b52] bg-[#22090d] p-6 shadow-xl">
         <div className="mb-5 flex items-center justify-between">
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-[#fdfaf5]">
             <Award className="h-5 w-5 text-amber-400" />
             ترتيب أصحاب النقاط
           </h2>
-          <span className="rounded-full bg-[#140507] px-3 py-1 text-xs font-bold text-neutral-300">
+          <span className="rounded-full bg-[#08121b] px-3 py-1 text-xs font-bold text-neutral-300">
             {leaderboard.length} مشارك
           </span>
         </div>
@@ -117,7 +117,7 @@ export default function JackpotClient({
                   ? "border-neutral-300/40 bg-neutral-300/10"
                   : rank === 3
                   ? "border-orange-500/40 bg-orange-500/10"
-                  : "border-[#4a1b22] bg-[#140507]";
+                  : "border-[#1e3b52] bg-[#08121b]";
 
               return (
                 <div
@@ -125,7 +125,7 @@ export default function JackpotClient({
                   className={`flex items-center justify-between gap-3 rounded-2xl border px-4 py-3 ${rankStyle}`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#140507] text-sm font-black text-amber-400">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#08121b] text-sm font-black text-amber-400">
                       {rank <= 3 ? <Medal className="h-5 w-5" /> : rank}
                     </div>
                     <div>
