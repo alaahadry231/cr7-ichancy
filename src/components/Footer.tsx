@@ -10,7 +10,7 @@ export default function Footer() {
           {/* معلومات الموقع */}
           <div>
             <span className="text-xl font-cairo font-extrabold text-primary">
-              CR7 <span className="text-foreground">ICHANCY</span>
+              AshrafTek <span className="text-foreground">Ichancy</span>
             </span>
             <p className="text-gray-500 text-sm mt-3 leading-relaxed">
               منصتك الأولى للبكجات الرياضية والبوتات المعتمدة. اكتشف، جرب، واربح معنا!
@@ -46,7 +46,7 @@ export default function Footer() {
         </div>
         
         <div className="border-t border-border pt-6 text-center text-xs text-gray-500">
-          © 2026 CR7 ICHANCY. جميع الحقوق محفوظة.
+          © 2026 AshrafTek Ichancy. جميع الحقوق محفوظة.
         </div>
       </div>
     </footer>

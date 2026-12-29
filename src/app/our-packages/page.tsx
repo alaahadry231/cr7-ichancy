@@ -3,7 +3,7 @@ export const instant = false;
 import OurPackagesClient from "./OurPackagesClient";
 
 export const metadata = {
-  title: "بكجاتنا | CR7 ICHANCY",
+  title: "بكجاتنا | AshrafTek Ichancy",
   description: "شاهد صور البكجات الرابحة وتفاعل معها بالإعجاب والتعليق.",
 };
 

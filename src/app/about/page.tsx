@@ -7,12 +7,12 @@ export default function AboutPage() {
         <h1 className="text-4xl font-bold text-white mb-4">
           من <span className="text-primary">نحن</span>
         </h1>
-        <p className="text-gray-400 text-lg">تعرّف على منصة CR7 ICHANCY</p>
+        <p className="text-gray-400 text-lg">تعرّف على منصة AshrafTek Ichancy</p>
       </div>
 
       <div className="bg-card border border-border rounded-2xl p-8 mb-8">
         <p className="text-gray-300 leading-relaxed text-lg mb-6">
-          مرحباً بك في <span className="text-primary font-bold">CR7 ICHANCY</span>، منصتك الأولى والموثوقة لأفضل البكجات الرياضية وأحدث البوتات المعتمدة. 
+          مرحباً بك في <span className="text-primary font-bold">AshrafTek Ichancy</span>، منصتك الأولى والموثوقة لأفضل البكجات الرياضية وأحدث البوتات المعتمدة. 
           نحن نسعى دائماً لتقديم أفضل تجربة للمستخدم العربي، من خلال توفير محتوى حصري، وبوتات موثوقة، وتوقعات رياضية دقيقة.
         </p>
         <p className="text-gray-300 leading-relaxed text-lg">

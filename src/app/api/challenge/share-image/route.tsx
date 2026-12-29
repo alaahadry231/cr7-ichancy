@@ -69,7 +69,7 @@ export async function GET(request: Request) {
               fontWeight: 700,
             }}
           >
-            CR7 ICHANCY • تحدي التوقعات اليومي
+            AshrafTek Ichancy • تحدي التوقعات اليومي
           </div>
 
           {/* Competition & Time */}

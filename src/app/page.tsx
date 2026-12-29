@@ -17,7 +17,7 @@ export default async function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 blur-[120px] rounded-full -z-10" />
         
         <h1 className="text-4xl md:text-6xl font-cairo font-extrabold text-white mb-6 leading-tight">
-          أهلاً بك في <span className="text-primary">CR7 ICHANCY</span>
+          أهلاً بك في <span className="text-primary">AshrafTek Ichancy</span>
         </h1>
         <p className="text-lg md:text-xl text-gray-400 max-w-2xl mb-10 font-tajawal leading-relaxed">
           منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي. اكتشف، توقع، واربح معنا!

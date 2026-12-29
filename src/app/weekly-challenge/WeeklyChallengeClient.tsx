@@ -192,7 +192,7 @@ export default function WeeklyChallengeClient() {
           <div>
             <div className="inline-flex items-center gap-2 bg-primary/15 text-primary text-xs font-bold px-3 py-1 rounded-full mb-3">
               <Sparkles size={14} />
-              فعالية CR7 ICHANCY
+              فعالية AshrafTek Ichancy
             </div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-white mb-2">
               تحدي التوقعات اليومي

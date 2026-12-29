@@ -56,11 +56,11 @@ export default function Navbar() {
         >
           <img
             src="/icons/icon-192.png"
-            alt="CR7 ICHANCY"
+            alt="AshrafTek Ichancy"
             className="w-10 h-10 rounded-full object-cover border border-amber-400/50 shadow-[0_0_12px_rgba(220,38,38,0.35)]"
           />
           <span className="text-xl md:text-2xl font-cairo font-extrabold text-primary">
-            CR7 <span className="text-foreground">ICHANCY</span>
+            AshrafTek <span className="text-foreground">Ichancy</span>
           </span>
         </Link>
 

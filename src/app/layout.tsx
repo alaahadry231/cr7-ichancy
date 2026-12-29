@@ -26,7 +26,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "CR7 ICHANCY | البكجات الرياضية، البوتات، وتحليل المباريات",
+  title: "AshrafTek Ichancy | البكجات الرياضية، البوتات، وتحليل المباريات",
   description: "منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي.",
   manifest: "/manifest.json",
   icons: {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "CR7 ICHANCY",
+    title: "AshrafTek Ichancy",
   },
 };
 

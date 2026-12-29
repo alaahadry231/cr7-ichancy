@@ -243,7 +243,7 @@ export default function WheelClient() {
       <div className="min-h-[calc(100vh-4rem)] bg-[radial-gradient(circle_at_top,#101c3d_0%,#050914_55%,#03060f_100%)] flex items-center justify-center px-4 py-16">
         <div className="relative w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-amber-400/35 rounded-3xl p-8 text-center shadow-[0_0_60px_rgba(234,179,8,0.12)] space-y-6">
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wide whitespace-nowrap">
-            CR7 ICHANCY VIP
+            AshrafTek Ichancy VIP
           </div>
 
           <div className="relative mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-amber-500/20 to-blue-600/10 border border-amber-400/40 flex items-center justify-center shadow-[0_0_30px_rgba(234,179,8,0.2)]">
@@ -301,7 +301,7 @@ export default function WheelClient() {
 
           <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
             <Sparkles size={13} />
-            <span>CR7 ICHANCY VIP</span>
+            <span>AshrafTek Ichancy VIP</span>
           </div>
 
           <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-b from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">
@@ -580,7 +580,7 @@ export default function WheelClient() {
                 {winResult.prizeLabel}
               </h3>
               <p className="text-xs text-gray-400 mt-2">
-                لقد فزت بهذه الجائزة من عجلة CR7 ICHANCY
+                لقد فزت بهذه الجائزة من عجلة AshrafTek Ichancy
               </p>
             </div>
 
