@@ -87,7 +87,7 @@ export default function NewNotificationPage() {
             value={formData.external_url}
             onChange={(e) => setFormData({ ...formData, external_url: e.target.value })}
             className="w-full bg-background border border-border rounded-lg px-3 py-2 text-white focus:outline-none focus:border-primary"
-            placeholder="https://t.me/AlFares7"
+            placeholder="https://t.me/AshrafTek_Ichancy"
           />
           <p className="text-xs text-gray-500 mt-1">
             إذا حطيت رابط هنا، بيظهر زر في الإشعار يودي لهالرابط (مثلاً محادثة تلغرام).

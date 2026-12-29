@@ -32,13 +32,13 @@ export default function Footer() {
           <div>
             <h3 className="text-white font-bold mb-4">تواصل معنا</h3>
             <div className="flex gap-4">
-              <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="قناة التلغرام">
+              <a href="https://t.me/AshrafTek_Ichancy1" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="قناة التلغرام">
                 <Send size={18} />
               </a>
-              <a href="https://t.me/group_cr7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="كروب التلغرام">
+              <a href="https://t.me/AshrafTek_Ichancy2" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="كروب التلغرام">
                 <Users size={18} />
               </a>
-              <a href="https://t.me/AlFares7" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="حساب المطور">
+              <a href="https://t.me/AshrafTek_Ichancy" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-card border border-border flex items-center justify-center text-gray-400 hover:text-primary hover:border-primary transition-all" title="حساب المطور">
                 <User size={18} />
               </a>
             </div>

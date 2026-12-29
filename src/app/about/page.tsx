@@ -47,15 +47,15 @@ export default function AboutPage() {
       <div className="bg-card border border-border rounded-2xl p-8 text-center">
         <h2 className="text-2xl font-bold text-white mb-6">تواصل معنا</h2>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <a href="https://t.me/ichancycr7" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
+          <a href="https://t.me/AshrafTek_Ichancy1" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
             <Send size={18} />
             قناة التلغرام
           </a>
-          <a href="https://t.me/group_cr7" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
+          <a href="https://t.me/AshrafTek_Ichancy2" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
             <Users size={18} />
             كروب التلغرام
           </a>
-          <a href="https://t.me/AlFares7" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
+          <a href="https://t.me/AshrafTek_Ichancy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 bg-card hover:bg-card-border text-white border border-border px-6 py-3 rounded-lg transition-colors w-full sm:w-auto justify-center">
             <User size={18} />
             حساب المطور
           </a>
@@ -77,7 +77,7 @@ export default function AboutPage() {
         </p>
 
         <a
-          href="https://t.me/AlFares7"
+          href="https://t.me/AshrafTek_Ichancy"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-3 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-[var(--primary)]/20"

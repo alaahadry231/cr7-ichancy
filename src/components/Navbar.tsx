@@ -39,9 +39,9 @@ export default function Navbar() {
   ];
 
   const socialLinks = [
-    { href: "https://t.me/ichancycr7", icon: Send, label: "قناة التلغرام" },
-    { href: "https://t.me/group_cr7", icon: Users, label: "كروب التلغرام" },
-    { href: "https://t.me/AlFares7", icon: User, label: "حساب المطور" },
+    { href: "https://t.me/AshrafTek_Ichancy1", icon: Send, label: "قناة التلغرام" },
+    { href: "https://t.me/AshrafTek_Ichancy2", icon: Users, label: "كروب التلغرام" },
+    { href: "https://t.me/AshrafTek_Ichancy", icon: User, label: "حساب المطور" },
   ];
 
   return (

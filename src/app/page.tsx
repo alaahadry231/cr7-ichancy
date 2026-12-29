@@ -154,7 +154,7 @@ export default async function Home() {
           </p>
 
           <a
-            href="https://t.me/AlFares7"
+            href="https://t.me/AshrafTek_Ichancy"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 bg-[var(--primary)] hover:bg-[var(--primary-hover)] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:scale-105 shadow-lg shadow-[var(--primary)]/20"

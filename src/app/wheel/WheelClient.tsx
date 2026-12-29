@@ -234,7 +234,7 @@ export default function WheelClient() {
   function buildClaimUrl(result: WinResult) {
     const account = result.winnerUsername ? `@${result.winnerUsername}` : result.winnerName;
     const msg = `مرحباً، ربحت جائزة ${result.prizeLabel} من عجلة الجوائز VIP! 🎉\nالكود: ${result.code}\nحسابي: ${account}`;
-    return `https://t.me/AlFares7?text=${encodeURIComponent(msg)}`;
+    return `https://t.me/AshrafTek_Ichancy?text=${encodeURIComponent(msg)}`;
   }
 
   // شاشة وضع الصيانة والتطوير
@@ -268,7 +268,7 @@ export default function WheelClient() {
               العودة للرئيسية
             </Link>
             <a
-              href="https://t.me/ichancycr7"
+              href="https://t.me/AshrafTek_Ichancy1"
               target="_blank"
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-2 bg-white/5 border border-white/15 hover:border-amber-400/50 text-gray-200 font-bold py-3 rounded-xl text-sm transition-colors"
