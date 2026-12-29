@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "AshrafTek Ichancy | البكجات الرياضية، البوتات، وتحليل المباريات",
-  description: "منصتك الأولى لأفضل البكجات الرياضية الموثوقة، أحدث البوتات المعتمدة، وتحليل مباريات اليوم بالذكاء الاصطناعي.",
+  description: "منصتك الرياضية المتكاملة: مباريات اليوم وتحليلها، بكجات ومعرض نتائج رابحة، بوتات معتمدة، تحدي وجاكبوت التوقعات، وعجلة الجوائز.",
   manifest: "/manifest.json",
   icons: {
     icon: [

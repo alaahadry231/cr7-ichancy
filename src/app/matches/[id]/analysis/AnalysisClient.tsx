@@ -187,9 +187,9 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
     <div className="container mx-auto max-w-3xl px-4 py-8" dir="rtl">
       <div className="overflow-hidden rounded-3xl border border-border bg-surface shadow-2xl">
         {/* الترويسة */}
-        <div className="flex items-center justify-between border-b border-border px-6 py-4">
+        <div className="flex items-center justify-between border-b border-border px-5 py-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-primary/35 bg-primary/10 text-primary">
               <Sparkles size={20} />
             </div>
             <div>
@@ -206,7 +206,7 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
           </Link>
         </div>
 
-        <div className="space-y-5 p-6">
+        <div className="space-y-5 p-4 sm:p-6">
           {prediction.warning && (
             <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-300">
               <AlertTriangle className="mt-0.5 shrink-0" size={16} />
@@ -215,43 +215,57 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
           )}
 
           {/* بطاقة النتيجة المتوقعة + xG + أرجح النتائج */}
-          <div className="rounded-2xl border border-primary/35 bg-gradient-to-b from-card to-background p-5 shadow-[0_0_24px_rgba(56,189,248,0.1)]">
-            <div className="grid grid-cols-3 items-center gap-3 text-center">
-              <div>
-                <p className="font-cairo text-sm font-bold text-white md:text-base">
+          <div className="rounded-2xl border border-primary/35 bg-gradient-to-b from-card to-background p-4 sm:p-5 shadow-[0_0_24px_rgba(56,189,248,0.1)]">
+            <div className="grid grid-cols-2 items-center gap-3 text-center sm:grid-cols-[1fr_auto_1fr] sm:gap-4">
+              {/* المضيف (يمين في RTL) */}
+              <div className="order-1 rounded-xl bg-surface/50 px-2 py-2.5 sm:bg-transparent sm:p-0">
+                <p className="font-cairo text-sm font-bold leading-snug text-white sm:text-base">
                   {match.homeTeam}
                 </p>
                 {prediction.homeStats && (
-                  <p className="mt-1 text-[11px] text-silver">
+                  <p className="mt-1 whitespace-nowrap text-[11px] text-silver" dir="ltr">
                     <span className="text-emerald-400">{prediction.homeStats.wins}W</span>{" "}
                     <span className="text-amber-300">{prediction.homeStats.draws}D</span>{" "}
                     <span className="text-rose-400">{prediction.homeStats.losses}L</span>
                   </p>
                 )}
-              </div>
-
-              <div className="rounded-2xl border border-border bg-surface px-4 py-3">
-                <p className="mb-1 text-[11px] font-semibold text-primary">النتيجة المتوقعة</p>
-                <p className="font-mono text-3xl font-black text-white md:text-4xl" dir="ltr">
-                  {prediction.predictedHomeScore} <span className="text-primary">-</span>{" "}
-                  {prediction.predictedAwayScore}
-                </p>
-                <p className="mt-1 font-mono text-[11px] text-silver" dir="ltr">
-                  xG: {prediction.expectedHomeGoals} - {prediction.expectedAwayGoals}
+                <p className="mt-1 whitespace-nowrap font-mono text-[11px] text-emerald-400" dir="ltr">
+                  xG: {prediction.expectedHomeGoals}
                 </p>
               </div>
 
-              <div>
-                <p className="font-cairo text-sm font-bold text-white md:text-base">
+              {/* صندوق النتيجة (عرض كامل تحت الفريقين على الموبايل، وسط على الكمبيوتر) */}
+              <div className="order-3 col-span-2 rounded-2xl border border-border bg-surface px-6 py-3 sm:order-2 sm:col-span-1 sm:min-w-[165px]">
+                <p className="mb-1 whitespace-nowrap text-[11px] font-semibold text-primary">
+                  النتيجة المتوقعة
+                </p>
+                <p
+                  className="whitespace-nowrap font-mono text-3xl font-black tracking-wide text-white sm:text-4xl"
+                  dir="ltr"
+                >
+                  {prediction.predictedAwayScore} <span className="mx-1 text-primary">-</span>{" "}
+                  {prediction.predictedHomeScore}
+                </p>
+                <p className="mt-1 whitespace-nowrap font-mono text-[11px] text-silver" dir="ltr">
+                  xG: {prediction.expectedAwayGoals} - {prediction.expectedHomeGoals}
+                </p>
+              </div>
+
+              {/* الضيف (يسار في RTL) */}
+              <div className="order-2 rounded-xl bg-surface/50 px-2 py-2.5 sm:order-3 sm:bg-transparent sm:p-0">
+                <p className="font-cairo text-sm font-bold leading-snug text-white sm:text-base">
                   {match.awayTeam}
                 </p>
                 {prediction.awayStats && (
-                  <p className="mt-1 text-[11px] text-silver">
+                  <p className="mt-1 whitespace-nowrap text-[11px] text-silver" dir="ltr">
                     <span className="text-emerald-400">{prediction.awayStats.wins}W</span>{" "}
                     <span className="text-amber-300">{prediction.awayStats.draws}D</span>{" "}
                     <span className="text-rose-400">{prediction.awayStats.losses}L</span>
                   </p>
                 )}
+                <p className="mt-1 whitespace-nowrap font-mono text-[11px] text-primary" dir="ltr">
+                  xG: {prediction.expectedAwayGoals}
+                </p>
               </div>
             </div>
 
@@ -261,7 +275,7 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
                 {poissonInsights.topScores.map((s) => (
                   <span
                     key={s.label}
-                    className="rounded-lg border border-border bg-surface px-2.5 py-1 font-mono font-bold text-white"
+                    className="whitespace-nowrap rounded-lg border border-border bg-surface px-2.5 py-1 font-mono font-bold text-white"
                     dir="ltr"
                   >
                     {s.label} <span className="text-primary">({s.pct}%)</span>
@@ -329,7 +343,7 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
           {/* التوصية الإحصائية */}
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-primary/10 px-5 py-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/20 text-primary">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/20 text-primary">
                 <Target size={20} />
               </div>
               <div>
@@ -351,8 +365,8 @@ export default function AnalysisClient({ params }: { params: Promise<{ id: strin
               </h3>
               <ul className="space-y-2 text-xs leading-relaxed text-silver">
                 <li>
-                  • الأهداف المتوقعة (xG): <span className="text-white font-bold">{match.homeTeam}</span> ({prediction.expectedHomeGoals}) مقابل{" "}
-                  <span className="text-white font-bold">{match.awayTeam}</span> ({prediction.expectedAwayGoals}).
+                  • الأهداف المتوقعة (xG): <span className="font-bold text-white">{match.homeTeam}</span> ({prediction.expectedHomeGoals}) مقابل{" "}
+                  <span className="font-bold text-white">{match.awayTeam}</span> ({prediction.expectedAwayGoals}).
                 </li>
                 <li>
                   • أقرب 3 نتائج محتملة:{" "}
