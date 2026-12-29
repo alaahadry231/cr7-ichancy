@@ -8,169 +8,160 @@ import {
   Bot,
   Home,
   Send,
-  Users,
   User,
   Menu,
   X,
   Calendar,
-  CalendarDays,
   Award,
   Image as ImageIcon,
   Gift,
   Coins,
+  Shield,
 } from "lucide-react";
 import NotificationBell from "./NotificationBell";
+
+const links = [
+  { href: "/", label: "الرئيسية", icon: Home },
+  { href: "/matches", label: "المباريات", icon: Calendar },
+  { href: "/weekly-challenge", label: "التحدي", icon: Award },
+  { href: "/jackpot", label: "الجاكبوت", icon: Coins },
+  { href: "/wheel", label: "العجلة", icon: Gift },
+  { href: "/packages", label: "البكجات", icon: Trophy },
+  { href: "/our-packages", label: "بكجاتنا", icon: ImageIcon },
+  { href: "/bots", label: "البوتات", icon: Bot },
+  { href: "/about", label: "من نحن", icon: User },
+];
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const links = [
-    { href: "/", label: "الرئيسية", icon: Home },
-    { href: "/matches", label: "مباريات اليوم", icon: Calendar },
-    { href: "/matches/tomorrow", label: "مباريات الغد", icon: CalendarDays },
-    { href: "/weekly-challenge", label: "تحدي التوقعات", icon: Award },
-    { href: "/jackpot", label: "الجاكبوت", icon: Coins },
-    { href: "/wheel", label: "عجلة الجوائز", icon: Gift },
-    { href: "/packages", label: "البكجات الرياضية", icon: Trophy },
-    { href: "/our-packages", label: "بكجاتنا", icon: ImageIcon },
-    { href: "/bots", label: "البوتات", icon: Bot },
-    { href: "/about", label: "من نحن", icon: User },
-  ];
-
-  const socialLinks = [
-    { href: "https://t.me/AshrafTek_Ichancy1", icon: Send, label: "قناة التلغرام" },
-    { href: "https://t.me/AshrafTek_Ichancy2", icon: Users, label: "كروب التلغرام" },
-    { href: "https://t.me/AshrafTek_Ichancy", icon: User, label: "حساب المطور" },
-  ];
-
   return (
     <header className="sticky top-0 z-[100] w-full border-b border-border bg-background/85 backdrop-blur-md">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
-        
-        {/* الشعار الجديد */}
+      <div className="container mx-auto flex h-16 items-center justify-between gap-3 px-4">
+        {/* الشعار */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 z-50"
+          className="z-50 flex shrink-0 items-center gap-2.5"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <img
             src="/icons/icon-192.png"
             alt="AshrafTek Ichancy"
-            className="w-10 h-10 rounded-full object-cover border border-amber-400/50 shadow-[0_0_12px_rgba(220,38,38,0.35)]"
+            className="h-10 w-10 rounded-full border border-primary/60 object-cover shadow-[0_0_14px_rgba(56,189,248,0.4)]"
           />
-          <span className="text-xl md:text-2xl font-cairo font-extrabold text-primary">
-            AshrafTek <span className="text-foreground">Ichancy</span>
-          </span>
+          <div className="flex flex-col leading-tight">
+            <span className="font-cairo text-sm font-extrabold tracking-wide text-white sm:text-base">
+              ASHRAF TEK
+            </span>
+            <span className="text-[11px] font-semibold text-primary">
+              Ichancy
+            </span>
+          </div>
         </Link>
 
         {/* روابط التنقل - للكمبيوتر */}
-        <nav className="hidden md:flex items-center gap-4">
+        <nav className="hidden items-center gap-1 lg:flex">
           {links.map((link) => {
-            const Icon = link.icon;
-            const isActive = pathname === link.href;
+            const isActive =
+              link.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(link.href);
             return (
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center gap-1.5 text-sm font-medium transition-colors hover:text-primary whitespace-nowrap ${
-                  isActive ? "text-primary" : "text-gray-300"
+                className={`whitespace-nowrap rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-all xl:text-sm ${
+                  isActive
+                    ? "border-primary/40 bg-primary/15 text-primary shadow-[0_0_12px_rgba(56,189,248,0.18)]"
+                    : "border-transparent text-silver hover:bg-card hover:text-white"
                 }`}
               >
-                <Icon size={17} />
                 {link.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* أيقونات التواصل والإشعارات - للكمبيوتر */}
-        <div className="hidden md:flex items-center gap-3">
+        {/* الإشعارات، الإدارة، والقناة - للكمبيوتر */}
+        <div className="hidden shrink-0 items-center gap-2 md:flex">
           <NotificationBell />
-          {socialLinks.map((social, idx) => {
-            const Icon = social.icon;
-            return (
-              <a
-                key={idx}
-                href={social.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-primary transition-colors"
-                title={social.label}
-              >
-                <Icon size={20} />
-              </a>
-            );
-          })}
           <Link
             href="/admin"
-            className="text-xs text-gray-300 hover:text-primary transition-colors border border-border px-3 py-1.5 rounded-md hover:border-primary mr-2"
+            title="لوحة التحكم"
+            className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-card text-silver transition hover:border-primary/50 hover:text-primary"
           >
-            لوحة التحكم
+            <Shield size={17} />
           </Link>
+          <a
+            href="https://t.me/AshrafTek_Ichancy1"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-bold text-[#08121b] shadow-[0_0_16px_rgba(56,189,248,0.35)] transition hover:bg-primary-hover"
+          >
+            <Send size={14} />
+            القناة
+          </a>
         </div>
 
         {/* أزرار الموبايل */}
-        <div className="flex md:hidden items-center gap-3">
+        <div className="flex items-center gap-2.5 md:hidden">
           <NotificationBell />
           <button
+            type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="text-white p-1 z-50 relative"
+            className="relative z-50 rounded-lg border border-border bg-card p-1.5 text-white"
+            aria-label="القائمة"
           >
-            {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            {isMobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
 
       {/* القائمة الجانبية للموبايل */}
       {isMobileMenuOpen && (
-        <div className="md:hidden absolute top-16 right-0 w-full h-[calc(100vh-4rem)] bg-background z-50 border-t border-border overflow-y-auto pb-20">
-          <div className="p-4 space-y-2">
+        <div className="absolute right-0 top-16 z-50 h-[calc(100vh-4rem)] w-full overflow-y-auto border-t border-border bg-background pb-20 md:hidden">
+          <div className="space-y-2 p-4">
             {links.map((link) => {
               const Icon = link.icon;
-              const isActive = pathname === link.href;
+              const isActive =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className={`flex items-center gap-3 p-3 rounded-lg transition-colors ${
-                    isActive ? "bg-primary/15 text-primary" : "text-gray-200 hover:bg-card"
+                  className={`flex items-center gap-3 rounded-xl border p-3 transition ${
+                    isActive
+                      ? "border-primary/40 bg-primary/15 text-primary"
+                      : "border-transparent text-silver hover:bg-card hover:text-white"
                   }`}
                 >
-                  <Icon size={20} />
-                  <span className="font-medium">{link.label}</span>
+                  <Icon size={19} />
+                  <span className="font-semibold">{link.label}</span>
                 </Link>
               );
             })}
 
-            <div className="border-t border-border pt-4 mt-4">
-              <p className="text-sm text-gray-400 mb-3 px-3">تواصل معنا</p>
-              <div className="flex gap-2 px-3">
-                {socialLinks.map((social, idx) => {
-                  const Icon = social.icon;
-                  return (
-                    <a
-                      key={idx}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 bg-card border border-border rounded-lg py-3 flex items-center justify-center text-gray-300 hover:text-primary transition-colors"
-                    >
-                      <Icon size={20} />
-                    </a>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="pt-4 px-3">
+            <div className="mt-4 grid grid-cols-2 gap-2 border-t border-border pt-4">
+              <a
+                href="https://t.me/AshrafTek_Ichancy1"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-[#08121b]"
+              >
+                <Send size={16} />
+                القناة
+              </a>
               <Link
                 href="/admin"
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="block text-center bg-card border border-border text-gray-300 py-3 rounded-lg hover:text-primary transition-colors"
+                className="flex items-center justify-center gap-2 rounded-xl border border-border bg-card py-3 text-sm font-bold text-white"
               >
-                لوحة التحكم
+                <Shield size={16} />
+                الإدارة
               </Link>
             </div>
           </div>
