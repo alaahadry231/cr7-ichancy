@@ -5,8 +5,6 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import VisitTracker from "@/components/VisitTracker";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
-import SnowEffect from "@/components/SnowEffect";
-import SantaSleigh from "@/components/SantaSleigh";
 import { Suspense } from "react";
 
 const cairo = Cairo({
@@ -22,7 +20,7 @@ const tajawal = Tajawal({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#140507",
+  themeColor: "#08121b",
 };
 
 export const metadata: Metadata = {
@@ -54,8 +52,6 @@ export default function RootLayout({
     <html lang="ar" dir="rtl">
       <body className={`${cairo.variable} ${tajawal.variable} antialiased min-h-screen flex flex-col`}>
         <ServiceWorkerRegister />
-        <SnowEffect />
-        <SantaSleigh />
 
         <Suspense fallback={null}>
           <VisitTracker />
