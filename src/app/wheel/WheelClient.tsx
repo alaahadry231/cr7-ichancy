@@ -75,7 +75,7 @@ export default function WheelClient() {
     { prize_amount: 15000, label: "15,000", color: "#0f172a", sort_order: 2 },
     { prize_amount: 25000, label: "25,000", color: "#0f766e", sort_order: 3 },
     { prize_amount: 50000, label: "50,000", color: "#6d28d9", sort_order: 4 },
-    { prize_amount: 75000, label: "75,000", color: "#be123c", sort_order: 5 },
+    { prize_amount: 75000, label: "75,000", color: "#0284c7", sort_order: 5 },
     { prize_amount: 100000, label: "100,000", color: "#ca8a04", sort_order: 6 },
   ]);
   const [isEnabled, setIsEnabled] = useState(true);
@@ -129,9 +129,7 @@ export default function WheelClient() {
       gain.connect(ctx.destination);
       osc.start();
       osc.stop(ctx.currentTime + 0.045);
-    } catch {
-      // تجاهل
-    }
+    } catch {}
   }
 
   function playWinFanfare() {
@@ -153,9 +151,7 @@ export default function WheelClient() {
         osc.start(ctx.currentTime + i * 0.11);
         osc.stop(ctx.currentTime + i * 0.11 + 0.48);
       });
-    } catch {
-      // تجاهل
-    }
+    } catch {}
   }
 
   function startTickSequence() {
@@ -237,48 +233,46 @@ export default function WheelClient() {
     return `https://t.me/AshrafTek_Ichancy?text=${encodeURIComponent(msg)}`;
   }
 
-  // شاشة وضع الصيانة والتطوير
+  // شاشة وضع الصيانة والتطوير (نفس ألوان الموقع الأزرق السماوي والكحلي)
   if (!loading && !isEnabled) {
     return (
-      <div className="min-h-[calc(100vh-4rem)] bg-[radial-gradient(circle_at_top,#101c3d_0%,#050914_55%,#03060f_100%)] flex items-center justify-center px-4 py-16">
-        <div className="relative w-full max-w-md bg-slate-900/80 backdrop-blur-xl border border-amber-400/35 rounded-3xl p-8 text-center shadow-[0_0_60px_rgba(234,179,8,0.12)] space-y-6">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wide whitespace-nowrap">
+      <main
+        className="mx-auto flex min-h-[70vh] max-w-xl flex-col items-center justify-center px-4 text-center"
+        dir="rtl"
+      >
+        <div className="w-full rounded-3xl border border-primary/35 bg-surface/95 p-8 shadow-[0_0_32px_rgba(56,189,248,0.15)]">
+          <div className="mb-4 inline-flex items-center rounded-full border border-primary/35 bg-primary/10 px-4 py-1 text-xs font-bold text-primary">
             AshrafTek Ichancy VIP
           </div>
-
-          <div className="relative mx-auto w-24 h-24 rounded-full bg-gradient-to-b from-amber-500/20 to-blue-600/10 border border-amber-400/40 flex items-center justify-center shadow-[0_0_30px_rgba(234,179,8,0.2)]">
-            <Wrench className="text-amber-300 animate-pulse" size={40} />
+          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full border border-primary/40 bg-primary/10 text-primary shadow-[0_0_20px_rgba(56,189,248,0.2)]">
+            <Wrench className="h-7 w-7" />
           </div>
-
-          <div className="space-y-2.5">
-            <h1 className="text-2xl md:text-3xl font-extrabold bg-gradient-to-b from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
-              الصفحة قيد التطوير
-            </h1>
-            <p className="text-gray-300 text-sm leading-relaxed">
-              نعمل حالياً على تحديث وتحسين <span className="text-white font-semibold">عجلة الجوائز</span> لتجربة أفضل وأكثر حماساً. ترقّبوا عودتها قريباً!
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <h1 className="mb-2 font-cairo text-2xl font-black text-white">
+            عجلة الجوائز قيد التطوير
+          </h1>
+          <p className="mb-7 text-sm leading-relaxed text-silver">
+            نعمل حالياً على تحديث وتحسين <span className="font-semibold text-white">عجلة الجوائز</span> لتجربة أفضل وأكثر حماساً. ترقّبوا عودتها قريباً!
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <Link
               href="/"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:opacity-90 text-white font-bold py-3 rounded-xl text-sm transition-opacity"
+              className="inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 text-sm font-extrabold text-[#08121b] shadow-[0_0_18px_rgba(56,189,248,0.35)] transition hover:bg-primary-hover"
             >
-              <Home size={16} />
+              <Home className="h-4 w-4" />
               العودة للرئيسية
             </Link>
             <a
               href="https://t.me/AshrafTek_Ichancy1"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 bg-white/5 border border-white/15 hover:border-amber-400/50 text-gray-200 font-bold py-3 rounded-xl text-sm transition-colors"
+              className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-5 py-2.5 text-sm font-bold text-white transition hover:border-primary/50 hover:text-primary"
             >
-              <Send size={16} />
+              <Send className="h-4 w-4 text-primary" />
               تابعنا على تيليغرام
             </a>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -286,90 +280,88 @@ export default function WheelClient() {
   const bulbs = Array.from({ length: 24 }, (_, i) => i);
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] bg-[radial-gradient(circle_at_top,#101c3d_0%,#050914_55%,#03060f_100%)] py-10 px-4">
-      <div className="container mx-auto max-w-xl flex flex-col items-center">
+    <div className="min-h-[calc(100vh-4rem)] px-4 py-10">
+      <div className="container mx-auto flex max-w-xl flex-col items-center">
         {/* الترويسة */}
-        <div className="text-center mb-6 space-y-2 relative w-full">
+        <div className="relative mb-6 w-full space-y-2 text-center">
           <button
             type="button"
             onClick={() => setSoundEnabled((s) => !s)}
-            className="absolute left-0 top-0 p-2 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-amber-300 transition-colors"
+            className="absolute left-0 top-0 rounded-full border border-border bg-card p-2 text-silver transition-colors hover:text-primary"
             title={soundEnabled ? "كتم الصوت" : "تشغيل الصوت"}
           >
             {soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
           </button>
 
-          <div className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-bold tracking-wide">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-primary/35 bg-primary/10 px-4 py-1 text-xs font-bold tracking-wide text-primary">
             <Sparkles size={13} />
             <span>AshrafTek Ichancy VIP</span>
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-b from-amber-200 via-yellow-400 to-amber-600 bg-clip-text text-transparent">
+          <h1 className="font-cairo text-3xl font-extrabold text-white md:text-4xl">
             عجلة الجوائز
           </h1>
-          <p className="text-gray-400 text-sm">
+          <p className="text-sm text-silver">
             سجّل دخولك بتيليغرام، أدخل الكود الخاص بك ولف العجلة لتربح!
           </p>
         </div>
 
-        {/* العجلة الاحترافية 3D */}
-        <div className="relative w-[330px] h-[330px] sm:w-[390px] sm:h-[390px] my-4 select-none">
+        {/* العجلة 3D */}
+        <div className="relative my-4 h-[330px] w-[330px] select-none sm:h-[390px] sm:w-[390px]">
           <div
             className={`absolute inset-0 rounded-full blur-3xl transition-opacity duration-500 ${
               spinning
-                ? "bg-gradient-to-tr from-blue-600/40 via-amber-400/35 to-purple-600/40 opacity-100"
-                : "bg-gradient-to-tr from-blue-600/25 via-amber-500/15 to-blue-500/25 opacity-80"
+                ? "bg-gradient-to-tr from-sky-500/40 via-cyan-300/35 to-blue-600/40 opacity-100"
+                : "bg-gradient-to-tr from-sky-500/25 via-cyan-400/15 to-blue-600/25 opacity-80"
             }`}
           />
 
           <div
             key={tickPulse % 2}
-            className="absolute -top-5 left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
+            className="absolute -top-5 left-1/2 z-30 -translate-x-1/2 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]"
           >
             <svg width="46" height="58" viewBox="0 0 46 58">
               <defs>
-                <linearGradient id="goldPointerL" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#fef08a" />
-                  <stop offset="50%" stopColor="#eab308" />
-                  <stop offset="100%" stopColor="#854d0e" />
+                <linearGradient id="cyanPointerL" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#bae6fd" />
+                  <stop offset="50%" stopColor="#38bdf8" />
+                  <stop offset="100%" stopColor="#0369a1" />
                 </linearGradient>
-                <linearGradient id="goldPointerR" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stopColor="#fde047" />
-                  <stop offset="100%" stopColor="#713f12" />
+                <linearGradient id="cyanPointerR" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#7dd3fc" />
+                  <stop offset="100%" stopColor="#0c4a6e" />
                 </linearGradient>
               </defs>
-              <polygon points="23,2 40,22 23,55" fill="url(#goldPointerR)" stroke="#451a03" strokeWidth="1" />
-              <polygon points="23,2 6,22 23,55" fill="url(#goldPointerL)" stroke="#451a03" strokeWidth="1" />
-              <polygon points="23,8 30,22 23,44 16,22" fill="rgba(255,255,255,0.22)" />
+              <polygon points="23,2 40,22 23,55" fill="url(#cyanPointerR)" stroke="#082f49" strokeWidth="1" />
+              <polygon points="23,2 6,22 23,55" fill="url(#cyanPointerL)" stroke="#082f49" strokeWidth="1" />
+              <polygon points="23,8 30,22 23,44 16,22" fill="rgba(255,255,255,0.28)" />
             </svg>
           </div>
 
-          <div className="relative w-full h-full rounded-full p-4 sm:p-5 bg-gradient-to-b from-[#d4af37] via-[#1f2937] to-[#8a6d1c] shadow-[0_25px_60px_rgba(0,0,0,0.85),inset_0_2px_6px_rgba(255,240,170,0.65)]">
-            <div className="relative w-full h-full rounded-full bg-[#0a1020] p-1.5 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)] border-2 border-amber-300/60">
+          <div className="relative h-full w-full rounded-full bg-gradient-to-b from-[#38bdf8] via-[#0e1824] to-[#0369a1] p-4 shadow-[0_25px_60px_rgba(0,0,0,0.85),inset_0_2px_6px_rgba(186,230,253,0.55)] sm:p-5">
+            <div className="relative h-full w-full rounded-full border-2 border-sky-300/60 bg-[#08121b] p-1.5 shadow-[inset_0_0_20px_rgba(0,0,0,0.9)]">
               {bulbs.map((b) => {
                 const angle = (b * 360) / bulbs.length;
                 const rad = ((angle - 90) * Math.PI) / 180;
                 const dist = 48.2;
                 const left = 50 + dist * Math.cos(rad);
                 const top = 50 + dist * Math.sin(rad);
-                const isActive = spinning
-                  ? (b + tickPulse) % 3 === 0
-                  : b % 2 === 0;
+                const isActive = spinning ? (b + tickPulse) % 3 === 0 : b % 2 === 0;
                 return (
                   <span
                     key={b}
                     style={{ left: `${left}%`, top: `${top}%` }}
-                    className={`absolute -translate-x-1/2 -translate-y-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full z-20 transition-all duration-150 ${
+                    className={`absolute z-20 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all duration-150 sm:h-3 sm:w-3 ${
                       isActive
-                        ? "bg-amber-200 shadow-[0_0_10px_#fde047,0_0_16px_#f59e0b]"
-                        : "bg-slate-600/80 shadow-inner"
+                        ? "bg-sky-200 shadow-[0_0_10px_#7dd3fc,0_0_16px_#38bdf8]"
+                        : "bg-slate-700/80 shadow-inner"
                     }`}
                   />
                 );
               })}
 
               <div
-                className="w-full h-full rounded-full overflow-hidden relative"
+                className="relative h-full w-full overflow-hidden rounded-full"
                 style={{
                   transform: `rotate(${rotation}deg)`,
                   transition: spinning
@@ -377,32 +369,32 @@ export default function WheelClient() {
                     : "none",
                 }}
               >
-                <svg viewBox="0 0 400 400" className="w-full h-full">
+                <svg viewBox="0 0 400 400" className="h-full w-full">
                   <defs>
                     <radialGradient id="grad-sapphire" cx="50%" cy="35%" r="75%">
-                      <stop offset="0%" stopColor="#3b82f6" />
-                      <stop offset="65%" stopColor="#1e3a8a" />
-                      <stop offset="100%" stopColor="#0b1739" />
+                      <stop offset="0%" stopColor="#38bdf8" />
+                      <stop offset="65%" stopColor="#0284c7" />
+                      <stop offset="100%" stopColor="#082f49" />
                     </radialGradient>
                     <radialGradient id="grad-obsidian" cx="50%" cy="35%" r="75%">
-                      <stop offset="0%" stopColor="#334155" />
-                      <stop offset="65%" stopColor="#0f172a" />
-                      <stop offset="100%" stopColor="#020617" />
+                      <stop offset="0%" stopColor="#1e3a52" />
+                      <stop offset="65%" stopColor="#0e1824" />
+                      <stop offset="100%" stopColor="#08121b" />
                     </radialGradient>
                     <radialGradient id="grad-emerald" cx="50%" cy="35%" r="75%">
-                      <stop offset="0%" stopColor="#14b8a6" />
+                      <stop offset="0%" stopColor="#2dd4bf" />
                       <stop offset="65%" stopColor="#0f766e" />
                       <stop offset="100%" stopColor="#042f2e" />
                     </radialGradient>
                     <radialGradient id="grad-amethyst" cx="50%" cy="35%" r="75%">
-                      <stop offset="0%" stopColor="#a855f7" />
-                      <stop offset="65%" stopColor="#6d28d9" />
-                      <stop offset="100%" stopColor="#2e1065" />
+                      <stop offset="0%" stopColor="#60a5fa" />
+                      <stop offset="65%" stopColor="#1d4ed8" />
+                      <stop offset="100%" stopColor="#0b1f4d" />
                     </radialGradient>
                     <radialGradient id="grad-ruby" cx="50%" cy="35%" r="75%">
-                      <stop offset="0%" stopColor="#f43f5e" />
-                      <stop offset="65%" stopColor="#9f1239" />
-                      <stop offset="100%" stopColor="#4c0519" />
+                      <stop offset="0%" stopColor="#06b6d4" />
+                      <stop offset="65%" stopColor="#0e7490" />
+                      <stop offset="100%" stopColor="#083344" />
                     </radialGradient>
                     <radialGradient id="grad-gold" cx="50%" cy="35%" r="75%">
                       <stop offset="0%" stopColor="#fef08a" />
@@ -423,7 +415,7 @@ export default function WheelClient() {
                         <path
                           d={wedgePath(200, 200, 198, startDeg, endDeg)}
                           fill={`url(#${gradId})`}
-                          stroke="#d4af37"
+                          stroke="#7dd3fc"
                           strokeWidth="2.5"
                         />
                         <text
@@ -450,11 +442,11 @@ export default function WheelClient() {
 
               <div className="pointer-events-none absolute inset-1.5 rounded-full bg-[radial-gradient(circle_at_30%_22%,rgba(255,255,255,0.22)_0%,rgba(255,255,255,0.03)_40%,rgba(0,0,0,0.35)_100%)]" />
 
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-200 via-yellow-500 to-amber-800 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.85)]">
-                  <div className="w-full h-full rounded-full bg-[radial-gradient(circle_at_30%_30%,#1e40af,#091229)] border border-amber-300/60 flex items-center justify-center">
-                    <span className="text-xl sm:text-2xl font-black tracking-wider bg-gradient-to-b from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent drop-shadow">
-                      CR7
+              <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center">
+                <div className="h-20 w-20 rounded-full bg-gradient-to-b from-sky-200 via-sky-500 to-sky-900 p-1.5 shadow-[0_8px_24px_rgba(0,0,0,0.85)] sm:h-24 sm:w-24">
+                  <div className="flex h-full w-full items-center justify-center rounded-full border border-sky-200/70 bg-[radial-gradient(circle_at_30%_30%,#0e4c75,#08121b)]">
+                    <span className="bg-gradient-to-b from-white via-sky-200 to-sky-400 bg-clip-text text-2xl font-black tracking-wider text-transparent drop-shadow sm:text-3xl">
+                      AT
                     </span>
                   </div>
                 </div>
@@ -464,27 +456,27 @@ export default function WheelClient() {
         </div>
 
         {/* بطاقة تسجيل الدخول أو إدخال الكود */}
-        <div className="w-full mt-6 bg-slate-900/75 backdrop-blur-xl border border-blue-500/30 rounded-2xl p-6 shadow-[0_0_40px_rgba(37,99,235,0.12)]">
+        <div className="mt-6 w-full rounded-2xl border border-primary/30 bg-surface/90 p-6 shadow-[0_0_40px_rgba(56,189,248,0.1)] backdrop-blur-xl">
           {loading ? (
             <div className="flex justify-center py-6">
-              <Loader2 className="animate-spin text-amber-400" size={28} />
+              <Loader2 className="animate-spin text-primary" size={28} />
             </div>
           ) : !user ? (
-            <div className="text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-blue-500/15 border border-blue-400/30 flex items-center justify-center mx-auto text-blue-400">
+            <div className="space-y-4 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-primary">
                 <Lock size={22} />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-white mb-1">
+                <h2 className="mb-1 text-lg font-bold text-white">
                   سجّل دخولك عبر تيليغرام للمتابعة
                 </h2>
-                <p className="text-xs text-gray-400">
+                <p className="text-xs text-silver">
                   التسجيل مطلوب لتوثيق اسمك عند الفوز وتسليمك جائزتك بسهولة.
                 </p>
               </div>
               <a
                 href="/api/challenge/oidc/start"
-                className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-3.5 rounded-xl shadow-[0_8px_24px_rgba(37,99,235,0.35)] transition-all"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-extrabold text-[#08121b] shadow-[0_8px_24px_rgba(56,189,248,0.35)] transition-all hover:bg-primary-hover"
               >
                 <Send size={18} />
                 تسجيل الدخول عبر تيليغرام
@@ -492,58 +484,58 @@ export default function WheelClient() {
             </div>
           ) : (
             <form onSubmit={handleSpin} className="space-y-4">
-              <div className="flex items-center justify-between bg-black/30 border border-white/10 rounded-xl px-3.5 py-2.5">
+              <div className="flex items-center justify-between rounded-xl border border-border bg-background/70 px-3.5 py-2.5">
                 <div className="flex items-center gap-2.5">
                   {user.photoUrl ? (
                     <img
                       src={user.photoUrl}
                       alt={user.name}
-                      className="w-9 h-9 rounded-full object-cover border border-amber-400/40"
+                      className="h-9 w-9 rounded-full border border-primary/40 object-cover"
                     />
                   ) : (
-                    <div className="w-9 h-9 rounded-full bg-blue-600/20 flex items-center justify-center text-blue-400">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/15 text-primary">
                       <User size={18} />
                     </div>
                   )}
                   <div>
-                    <p className="text-sm font-bold text-white leading-tight">{user.name}</p>
+                    <p className="text-sm font-bold leading-tight text-white">{user.name}</p>
                     {user.username && (
-                      <p className="text-xs text-blue-400" dir="ltr">
+                      <p className="text-xs text-primary" dir="ltr">
                         @{user.username}
                       </p>
                     )}
                   </div>
                 </div>
-                <span className="text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
+                <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] text-emerald-400">
                   موثّق
                 </span>
               </div>
 
               {error && (
-                <div className="bg-red-500/10 border border-red-500/30 text-red-400 text-sm px-4 py-3 rounded-xl text-center">
+                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-center text-sm text-rose-300">
                   {error}
                 </div>
               )}
 
               <div>
-                <label className="block text-xs text-gray-400 mb-1.5 text-center">
+                <label className="mb-1.5 block text-center text-xs text-silver">
                   أدخل كود السحب الخاص بك (صالح لمرة واحدة)
                 </label>
                 <input
                   type="text"
                   value={code}
                   onChange={(e) => setCode(e.target.value.toUpperCase())}
-                  placeholder="CR7-XXXX-XXXX"
+                  placeholder="AT-XXXX-XXXX"
                   dir="ltr"
                   disabled={spinning}
-                  className="w-full text-center tracking-[0.2em] font-mono text-lg bg-[#050914] border border-blue-500/40 rounded-xl px-4 py-3.5 text-amber-200 placeholder:text-slate-600 focus:outline-none focus:border-amber-400 disabled:opacity-60"
+                  className="w-full rounded-xl border border-primary/40 bg-background px-4 py-3.5 text-center font-mono text-lg tracking-[0.2em] text-sky-200 placeholder:text-slate-600 focus:border-primary focus:outline-none disabled:opacity-60"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={spinning}
-                className="w-full bg-gradient-to-b from-blue-500 via-blue-600 to-blue-800 border border-amber-300/60 hover:brightness-110 text-white font-extrabold text-lg py-3.5 rounded-xl shadow-[0_10px_28px_rgba(37,99,235,0.4)] transition-all disabled:opacity-60 flex items-center justify-center gap-2"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 text-lg font-extrabold text-[#08121b] shadow-[0_10px_28px_rgba(56,189,248,0.35)] transition-all hover:bg-primary-hover disabled:opacity-60"
               >
                 {spinning ? (
                   <>
@@ -561,33 +553,35 @@ export default function WheelClient() {
 
       {/* نافذة الفوز */}
       {winResult && (
-        <div className="fixed inset-0 z-[200] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="relative w-full max-w-sm bg-gradient-to-b from-[#0f1c3d] to-[#070d1e] border border-amber-400/50 rounded-3xl p-7 text-center shadow-[0_0_60px_rgba(234,179,8,0.28)] space-y-5">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+          <div className="relative w-full max-w-sm space-y-5 rounded-3xl border border-primary/50 bg-gradient-to-b from-[#0e2236] to-[#08121b] p-7 text-center shadow-[0_0_60px_rgba(56,189,248,0.28)]">
             <button
               onClick={() => setWinResult(null)}
-              className="absolute top-4 left-4 text-gray-400 hover:text-white"
+              className="absolute left-4 top-4 text-silver hover:text-white"
             >
               <X size={20} />
             </button>
 
-            <div className="w-20 h-20 rounded-full bg-amber-400/15 border-2 border-amber-400 flex items-center justify-center mx-auto text-amber-300 shadow-[0_0_30px_rgba(234,179,8,0.35)]">
+            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full border-2 border-primary bg-primary/15 text-primary shadow-[0_0_30px_rgba(56,189,248,0.35)]">
               <Trophy size={40} />
             </div>
 
             <div>
-              <p className="text-amber-300 text-sm font-bold mb-1">ألف مبروك يا {winResult.winnerName}!</p>
-              <h3 className="text-4xl font-black bg-gradient-to-b from-amber-100 via-yellow-300 to-amber-500 bg-clip-text text-transparent">
+              <p className="mb-1 text-sm font-bold text-primary">
+                ألف مبروك يا {winResult.winnerName}!
+              </p>
+              <h3 className="text-4xl font-black text-white">
                 {winResult.prizeLabel}
               </h3>
-              <p className="text-xs text-gray-400 mt-2">
+              <p className="mt-2 text-xs text-silver">
                 لقد فزت بهذه الجائزة من عجلة AshrafTek Ichancy
               </p>
             </div>
 
-            <div className="bg-black/40 border border-white/10 rounded-xl p-3 flex items-center justify-between gap-2">
-              <span className="text-xs text-gray-400">الكود المستخدم:</span>
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-border bg-black/40 p-3">
+              <span className="text-xs text-silver">الكود المستخدم:</span>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-sm font-bold text-amber-200" dir="ltr">
+                <span className="font-mono text-sm font-bold text-sky-200" dir="ltr">
                   {winResult.code}
                 </span>
                 <button
@@ -596,7 +590,7 @@ export default function WheelClient() {
                     setCopiedCode(true);
                     setTimeout(() => setCopiedCode(false), 1800);
                   }}
-                  className="text-gray-400 hover:text-amber-300"
+                  className="text-silver hover:text-primary"
                 >
                   {copiedCode ? <Check size={15} className="text-emerald-400" /> : <Copy size={15} />}
                 </button>
@@ -607,7 +601,7 @@ export default function WheelClient() {
               href={buildClaimUrl(winResult)}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-amber-500 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-slate-950 font-extrabold py-3.5 rounded-xl shadow-[0_10px_24px_rgba(234,179,8,0.35)] transition-all"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3.5 font-extrabold text-[#08121b] shadow-[0_10px_24px_rgba(56,189,248,0.35)] transition-all hover:bg-primary-hover"
             >
               <Send size={18} />
               تواصل معنا لاستلام جائزتك
