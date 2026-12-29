@@ -43,7 +43,7 @@ function computePoissonInsights(xgHome: number, xgAway: number) {
 
   scores.sort((x, y) => y.prob - x.prob);
   const topScores = scores.slice(0, 3).map((s) => ({
-    label: `${s.home} - ${s.away}`,
+    label: `${s.away} - ${s.home}`,
     pct: Math.round(s.prob * 100),
   }));
 
