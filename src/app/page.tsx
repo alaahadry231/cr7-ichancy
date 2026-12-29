@@ -126,7 +126,7 @@ export default async function Home() {
           </p>
 
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-silver md:text-base">
-            تابع أقوى البكجات اليومية، جداول المباريات، التحديات، ومعرض النتائج الموثقة على تيليغرام.
+            تابع مباريات اليوم والغد وتحليلها، أقوى البكجات اليومية ونتائجها الموثقة، بوتات تيليغرام، تحدي وجاكبوت التوقعات، وعجلة الجوائز في مكان واحد.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
