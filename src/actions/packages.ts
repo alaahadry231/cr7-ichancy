@@ -44,7 +44,7 @@ async function syncWithTelegram(pkg: any, action: "create" | "update_status") {
         body: JSON.stringify({
           chat_id: channelId,
           text: messageText,
-          parse_mode: "Markdown",
+          parse_mode: "HTML",
           reply_markup: inlineKeyboard,
         }),
       });
@@ -62,7 +62,7 @@ async function syncWithTelegram(pkg: any, action: "create" | "update_status") {
             chat_id: channelId,
             message_id: pkg.telegram_message_id,
             text: messageText,
-            parse_mode: "Markdown",
+            parse_mode: "HTML",
             reply_markup: inlineKeyboard,
           }),
         });
